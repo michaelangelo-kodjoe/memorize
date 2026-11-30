@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0e0c26;
+  --color-panel: #1a1740;
+  --color-raised: #241f55;
+  --color-line: #342e72;
+  --color-ink: #f3f1ff;
+  --color-dim: #aaa4d8;
+  --color-accent: #fbbf24;
+  --color-on-accent: #1d1400;
+  --color-good: #4ade80;
+  --color-bad: #fb7185;
+  --color-wm: #2dd4bf;
+  --color-spatial: #a78bfa;
+  --color-faces: #fb923c;
+  --color-facts: #38bdf8;
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  /* Type scale: 12 / 13 / 15 / 17 / 22 / 32 */
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 22px;
+  --text-3xl: 32px;
+  --radius-clay: 20px;
+}
+
+:root {
+  color-scheme: dark;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Base rules sit in the base layer so Tailwind utilities (a later layer) can override them. */
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body { margin: 0; overscroll-behavior-y: none; }
+  button { cursor: pointer; font: inherit; color: inherit; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+}
+[hidden] { display: none !important; }
+
+@layer components {
+/* Soft "clay" surfaces: rounded, inner highlight plus drop shadow. */
+.clay {
+  background: var(--color-panel);
+  border-radius: var(--radius-clay);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+.clay-raised {
+  background: var(--color-raised);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 4px 12px rgb(0 0 0 / 0.3);
+}
+.press { transition: transform 150ms ease-out, filter 150ms ease-out; }
+.press:active:not(:disabled) { transform: scale(0.96); filter: brightness(0.92); }
+
+.safe-bottom { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.safe-top { padding-top: max(12px, env(safe-area-inset-top)); }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.allow-motion) *, html:not(.allow-motion) *::before, html:not(.allow-motion) *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

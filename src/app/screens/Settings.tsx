@@ -1,0 +1,96 @@
+import { useRef, useState } from 'react'
+import { pickData, useStore, type Settings as SettingsT } from '../../store/store'
+import { downloadBackup, parseBackup } from '../../lib/backup'
+import { Button, Card, SectionLabel, Sheet } from '../../ui/ui'
+import { Field } from './Decks'
+
+export function Settings({ onAbout }: { onAbout: () => void }) {
+  const settings = useStore((s) => s.settings)
+  const profile = useStore((s) => s.profile)
+  const { setSettings, setProfile, replaceAll, resetAll } = useStore.getState()
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const [resetOpen, setResetOpen] = useState(false)
+
+  const onFile = async (f: File | undefined) => {
+    if (!f) return
+    try {
+      const data = parseBackup(await f.text())
+      replaceAll(data)
+      setMsg({ ok: true, text: `Restored ${data.sessions.length} sessions and ${data.cards.length} cards.` })
+    } catch (e) {
+      setMsg({ ok: false, text: (e as Error).message + ' Nothing was changed.' })
+    }
+    if (fileRef.current) fileRef.current.value = ''
+  }
+
+  return (
+    <div data-testid="screen-settings">
+      <h1 className="font-display text-3xl font-bold">Settings</h1>
+
+      <SectionLabel>Profile</SectionLabel>
+      <Card>
+        <Field label="Your name" value={profile.name} onChange={(v) => setProfile({ name: v })} testId="settings-name" />
+      </Card>
+
+      <SectionLabel>Workout</SectionLabel>
+      <Card>
+        <div className="font-extrabold mb-2" id="len-label">Games per workout</div>
+        <Segmented<SettingsT['sessionLength']>
+          labelledBy="len-label" testId="session-length"
+          options={[[2, '2 · 5 min'], [3, '3 · 10 min'], [5, '5 · 15 min']]}
+          value={settings.sessionLength} onChange={(v) => setSettings({ sessionLength: v })} />
+      </Card>
+
+      <SectionLabel>Display</SectionLabel>
+      <Card>
+        <div className="font-extrabold mb-2" id="motion-label">Reduce motion</div>
+        <Segmented<SettingsT['reducedMotion']>
+          labelledBy="motion-label" testId="reduced-motion"
+          options={[['system', 'System'], ['on', 'On'], ['off', 'Off']]}
+          value={settings.reducedMotion} onChange={(v) => setSettings({ reducedMotion: v })} />
+      </Card>
+
+      <SectionLabel>Your Data</SectionLabel>
+      <Card>
+        <p className="text-sm text-dim font-semibold mb-3">Everything is stored only on this device. Export a backup to keep it safe or move it to another device.</p>
+        <div className="flex gap-2">
+          <Button variant="secondary" className="flex-1" onClick={() => downloadBackup(pickData(useStore.getState()))} data-testid="export">Export</Button>
+          <Button variant="secondary" className="flex-1" onClick={() => fileRef.current?.click()} data-testid="import">Import</Button>
+          <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => onFile(e.target.files?.[0])} data-testid="import-file" />
+        </div>
+        {msg && <p role="status" className={`mt-3 text-sm font-bold ${msg.ok ? 'text-good' : 'text-bad'}`} data-testid="import-msg">{msg.text}</p>}
+      </Card>
+
+      <SectionLabel>About</SectionLabel>
+      <Card className="!p-0">
+        <button className="press w-full text-left p-4 min-h-11 font-extrabold" onClick={onAbout} data-testid="open-about">How Memorize Works</button>
+      </Card>
+
+      <Button variant="danger" className="w-full mt-6" onClick={() => setResetOpen(true)} data-testid="reset">Reset All Data</Button>
+
+      <Sheet open={resetOpen} title="Reset All Data?" onClose={() => setResetOpen(false)}>
+        <p className="text-dim font-semibold mb-5">This deletes your scores, history, decks and cards from this device. It cannot be undone. Export a backup first if you might want it back.</p>
+        <div className="flex gap-2">
+          <Button variant="secondary" className="flex-1" onClick={() => setResetOpen(false)}>Cancel</Button>
+          <Button className="flex-1 !bg-bad" onClick={() => { resetAll(); setResetOpen(false) }} data-testid="reset-confirm">Delete Everything</Button>
+        </div>
+      </Sheet>
+    </div>
+  )
+}
+
+function Segmented<T extends string | number>({ options, value, onChange, labelledBy, testId }: {
+  options: [T, string][]; value: T; onChange: (v: T) => void; labelledBy: string; testId?: string
+}) {
+  return (
+    <div role="radiogroup" aria-labelledby={labelledBy} className="grid gap-1 p-1 rounded-2xl bg-black/30" style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }} data-testid={testId}>
+      {options.map(([v, label]) => (
+        <button key={String(v)} role="radio" aria-checked={v === value} onClick={() => onChange(v)}
+          className={`press min-h-11 rounded-xl text-sm font-extrabold ${v === value ? 'bg-accent text-on-accent' : 'text-dim'}`}>
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}

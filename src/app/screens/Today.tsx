@@ -1,0 +1,128 @@
+import { useMemo } from 'react'
+import { useStore, dueCards, type GameStat } from '../../store/store'
+import { AREAS, AREA_INFO, type Area, type GameId } from '../../engine/types'
+import { pickWorkout } from '../../engine/scheduler'
+import { daysBetween, today } from '../../engine/dates'
+import { currentStreak } from '../../engine/streak'
+import { overallScore } from '../../engine/scoring'
+import { GAMES, GAMES_BY_AREA } from '../../games/registry'
+import { Button, Card, ProgressBar, SectionLabel } from '../../ui/ui'
+import { IconFlame, IconPlay } from '../../ui/icons'
+
+export function useWorkoutPlan(): GameId[] {
+  const settings = useStore((s) => s.settings)
+  const areas = useStore((s) => s.areas)
+  const games = useStore((s) => s.games)
+  const cards = useStore((s) => s.cards)
+  const day = today()
+  const due = dueCards(cards, day).length
+  return useMemo(() => pickWorkout({
+    day,
+    count: settings.sessionLength,
+    gamesByArea: GAMES_BY_AREA,
+    lastTrained: Object.fromEntries(AREAS.map((a) => [a, areas[a]?.lastTrained])),
+    areaScores: Object.fromEntries(AREAS.map((a) => [a, areas[a]?.score])),
+    lastPlayed: Object.fromEntries(Object.entries(games).map(([k, v]) => [k, v?.lastPlayed])),
+    dueCards: due,
+  }), [day, settings.sessionLength, areas, games, due])
+}
+
+export function sinceLabel(last: string | undefined, day: string): string {
+  if (!last) return 'Not yet'
+  const d = daysBetween(last, day)
+  if (d <= 0) return 'Today'
+  if (d === 1) return 'Yesterday'
+  return `${d} days ago`
+}
+
+/** Area level = highest current level among the area's games. */
+export function areaLevel(area: Area, games: Partial<Record<GameId, GameStat>>): number {
+  const lv = GAMES_BY_AREA[area].filter((g) => g !== 'decks').map((g) => games[g]?.level ?? 1)
+  return lv.length ? Math.max(...lv) : 1
+}
+
+function greeting() {
+  const h = new Date().getHours()
+  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
+}
+
+export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void; onDecks: () => void }) {
+  const profile = useStore((s) => s.profile)
+  const areas = useStore((s) => s.areas)
+  const games = useStore((s) => s.games)
+  const cards = useStore((s) => s.cards)
+  const sessions = useStore((s) => s.sessions)
+  const streakData = useStore((s) => s.streak)
+  const day = today()
+  const plan = useWorkoutPlan()
+  const due = dueCards(cards, day).length
+  const streak = currentStreak(streakData, day)
+  const overall = overallScore(Object.fromEntries(AREAS.map((a) => [a, areas[a]?.score])))
+  const trainedToday = sessions.some((x) => x.day === day && x.kind === 'workout')
+  const learned = cards.filter((c) => c.reps >= 2).length
+
+  return (
+    <div data-testid="screen-today">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-dim font-bold">{greeting()}{profile.name ? `, ${profile.name}` : ''}</p>
+          <h1 className="font-display text-3xl font-bold">Today</h1>
+        </div>
+        <div className="clay-raised px-3 min-h-11 flex items-center gap-1.5 font-extrabold" data-testid="streak" aria-label={`${streak} day streak`}>
+          <IconFlame size={20} className={streak > 0 ? 'text-accent' : 'text-dim'} /> {streak}
+        </div>
+      </div>
+
+      <Card className="mt-5">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <div className="text-xs font-extrabold tracking-[0.12em] uppercase text-dim">Memory Score</div>
+            <div className="font-display text-[48px] leading-tight font-bold text-accent" data-testid="overall-score">{overall}</div>
+          </div>
+          <div className="text-right text-sm text-dim font-bold">
+            {trainedToday ? 'Workout done today' : `${plan.length} games · about ${plan.length * 3} min`}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-1.5 mt-3 mb-4" data-testid="plan-chips">
+          {plan.map((g) => (
+            <span key={g} className="text-sm font-bold px-2.5 py-1 rounded-full bg-black/25" style={{ color: AREA_INFO[GAMES[g].area].color }}>
+              {GAMES[g].title}
+            </span>
+          ))}
+        </div>
+        <Button className="w-full h-14 text-lg flex items-center justify-center gap-2" onClick={() => onStart(plan)} data-testid="start-workout">
+          <IconPlay size={18} /> {trainedToday ? 'Train Again' : 'Start Workout'}
+        </Button>
+      </Card>
+
+      <SectionLabel>Brain Map</SectionLabel>
+      <div className="grid grid-cols-2 gap-3" data-testid="brain-map">
+        {AREAS.map((a) => {
+          const st = areas[a]
+          const since = sinceLabel(st?.lastTrained, day)
+          return (
+            <Card key={a} className="!p-3.5" data-testid={`area-${a}`}>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: AREA_INFO[a].color }} />
+                <span className="font-extrabold text-sm leading-tight">{AREA_INFO[a].name}</span>
+              </div>
+              <div className="font-display text-xl font-semibold" data-testid={`area-level-${a}`}>
+                {a === 'facts' ? `${learned} learned` : `Level ${areaLevel(a, games)}`}
+              </div>
+              <div className="my-2"><ProgressBar value={(st?.score ?? 0) / 1000} color={AREA_INFO[a].color} label={`${AREA_INFO[a].name} score`} /></div>
+              <div className={`text-sm font-bold ${since === 'Today' ? 'text-good' : 'text-dim'}`} data-testid={`area-since-${a}`}>{since}</div>
+            </Card>
+          )
+        })}
+      </div>
+
+      <Card className="mt-3 flex items-center justify-between gap-3">
+        <div>
+          <div className="font-extrabold">Flashcards</div>
+          <div className="text-sm text-dim font-bold" data-testid="due-count">{due} due today</div>
+        </div>
+        <Button variant="secondary" onClick={onDecks}>Open Decks</Button>
+      </Card>
+    </div>
+  )
+}

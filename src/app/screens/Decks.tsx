@@ -1,0 +1,189 @@
+import { useState } from 'react'
+import { useStore, dueCards } from '../../store/store'
+import { today } from '../../engine/dates'
+import type { Card as CardT } from '../../engine/srs'
+import { Button, Card, SectionLabel, Sheet } from '../../ui/ui'
+import { IconBack, IconEdit, IconPlus, IconTrash } from '../../ui/icons'
+
+export function Decks({ onReview }: { onReview: () => void }) {
+  const decks = useStore((s) => s.decks)
+  const cards = useStore((s) => s.cards)
+  const addDeck = useStore((s) => s.addDeck)
+  const [openDeck, setOpenDeck] = useState<string | null>(null)
+  const [newOpen, setNewOpen] = useState(false)
+  const [name, setName] = useState('')
+  const day = today()
+  const due = dueCards(cards, day).length
+
+  if (openDeck && decks.some((d) => d.id === openDeck)) {
+    return <DeckDetail id={openDeck} onBack={() => setOpenDeck(null)} />
+  }
+
+  return (
+    <div data-testid="screen-decks">
+      <h1 className="font-display text-3xl font-bold">Decks</h1>
+      <p className="text-dim font-bold mt-1">Your own flashcards, spaced out so you review just before you forget.</p>
+
+      <Card className="mt-5 flex items-center justify-between gap-3">
+        <div>
+          <div className="font-display text-xl font-semibold" data-testid="decks-due">{due} due</div>
+          <div className="text-sm text-dim font-bold">{cards.length} cards in {decks.length} {decks.length === 1 ? 'deck' : 'decks'}</div>
+        </div>
+        <Button disabled={due === 0} onClick={onReview} data-testid="review-due">Review</Button>
+      </Card>
+
+      <SectionLabel>Your Decks</SectionLabel>
+      {decks.length === 0 && (
+        <Card className="text-center !py-8" data-testid="decks-empty">
+          <p className="font-extrabold mb-1">No decks yet</p>
+          <p className="text-sm text-dim font-semibold mb-4">Make one for names of people you meet, a new language, phone numbers or a speech.</p>
+        </Card>
+      )}
+      <div className="space-y-3">
+        {decks.map((d) => {
+          const dc = cards.filter((c) => c.deckId === d.id)
+          const dd = dueCards(dc, day).length
+          return (
+            <Card key={d.id} className="!p-0">
+              <button className="press w-full text-left p-4 min-h-11 flex justify-between items-center gap-3"
+                onClick={() => setOpenDeck(d.id)} data-testid="deck-row">
+                <span className="min-w-0">
+                  <span className="block font-display text-lg font-semibold truncate">{d.name}</span>
+                  <span className="block text-sm text-dim font-bold">{dc.length} cards</span>
+                </span>
+                {dd > 0 && <span className="text-sm font-extrabold text-facts shrink-0">{dd} due</span>}
+              </button>
+            </Card>
+          )
+        })}
+      </div>
+      <Button variant="secondary" className="w-full mt-3 flex items-center justify-center gap-2" onClick={() => { setName(''); setNewOpen(true) }} data-testid="new-deck">
+        <IconPlus size={20} /> New Deck
+      </Button>
+
+      <Sheet open={newOpen} title="New Deck" onClose={() => setNewOpen(false)}>
+        <form onSubmit={(e) => {
+          e.preventDefault()
+          if (!name.trim()) return
+          const id = addDeck(name)
+          setNewOpen(false)
+          setOpenDeck(id)
+        }}>
+          <Field label="Deck name" value={name} onChange={setName} placeholder="e.g. People at work" testId="deck-name" />
+          <Button type="submit" className="w-full mt-4" disabled={!name.trim()} data-testid="deck-create">Create Deck</Button>
+        </form>
+      </Sheet>
+    </div>
+  )
+}
+
+function DeckDetail({ id, onBack }: { id: string; onBack: () => void }) {
+  const deck = useStore((s) => s.decks.find((d) => d.id === id))
+  // Select the stable array, then filter; a filtering selector would return a new array every render.
+  const allCards = useStore((s) => s.cards)
+  const cards = allCards.filter((c) => c.deckId === id)
+  const { addCard, editCard, deleteCard, renameDeck, deleteDeck } = useStore.getState()
+  const [editing, setEditing] = useState<CardT | 'new' | null>(null)
+  const [front, setFront] = useState('')
+  const [back, setBack] = useState('')
+  const [renameOpen, setRenameOpen] = useState(false)
+  const [deckName, setDeckName] = useState(deck?.name ?? '')
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const day = today()
+  if (!deck) return null
+
+  const openEditor = (c: CardT | 'new') => {
+    setEditing(c)
+    setFront(c === 'new' ? '' : c.front)
+    setBack(c === 'new' ? '' : c.back)
+  }
+  const save = (another: boolean) => {
+    if (!front.trim() || !back.trim()) return
+    if (editing === 'new') addCard(id, front, back)
+    else if (editing) editCard(editing.id, front, back)
+    if (another && editing === 'new') { setFront(''); setBack('') } else setEditing(null)
+  }
+
+  return (
+    <div data-testid="deck-detail">
+      <button className="press min-h-11 -ml-2 pr-3 flex items-center gap-1 text-dim font-bold" onClick={onBack}>
+        <IconBack /> Decks
+      </button>
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="font-display text-3xl font-bold truncate">{deck.name}</h1>
+        <button className="press min-h-11 min-w-11 grid place-items-center text-dim" aria-label="Rename deck" onClick={() => { setDeckName(deck.name); setRenameOpen(true) }}>
+          <IconEdit />
+        </button>
+      </div>
+      <p className="text-dim font-bold">{cards.length} cards · {dueCards(cards, day).length} due</p>
+
+      <Button className="w-full mt-4 flex items-center justify-center gap-2" onClick={() => openEditor('new')} data-testid="add-card">
+        <IconPlus size={20} /> Add Card
+      </Button>
+
+      <SectionLabel>Cards</SectionLabel>
+      {cards.length === 0 && <p className="text-dim font-semibold">No cards yet. Put a question or cue on the front and the answer on the back.</p>}
+      <div className="space-y-2">
+        {cards.map((c) => (
+          <Card key={c.id} className="!p-0 flex items-stretch" data-testid="card-row">
+            <button className="press flex-1 min-w-0 text-left p-3 min-h-11" onClick={() => openEditor(c)}>
+              <span className="block font-extrabold truncate">{c.front}</span>
+              <span className="block text-sm text-dim font-semibold truncate">{c.back}</span>
+              <span className="block text-xs text-dim font-bold mt-0.5">{c.due <= day ? 'Due now' : `Next ${c.due}`}</span>
+            </button>
+            <button className="press min-w-11 px-3 grid place-items-center text-bad" aria-label={`Delete card ${c.front}`} onClick={() => deleteCard(c.id)} data-testid="card-delete">
+              <IconTrash size={20} />
+            </button>
+          </Card>
+        ))}
+      </div>
+
+      <Button variant="danger" className="w-full mt-6" onClick={() => setConfirmDelete(true)}>Delete Deck</Button>
+
+      <Sheet open={editing !== null} title={editing === 'new' ? 'Add Card' : 'Edit Card'} onClose={() => setEditing(null)}>
+        <form onSubmit={(e) => { e.preventDefault(); save(false) }}>
+          <Field label="Front (cue)" value={front} onChange={setFront} placeholder="e.g. Tall guy from accounting" testId="card-front-input" multiline />
+          <div className="h-3" />
+          <Field label="Back (answer)" value={back} onChange={setBack} placeholder="e.g. Marcus, likes cycling" testId="card-back-input" multiline />
+          <div className="flex gap-2 mt-4">
+            {editing === 'new' && (
+              <Button type="button" variant="secondary" className="flex-1" disabled={!front.trim() || !back.trim()} onClick={() => save(true)} data-testid="card-save-another">
+                Save + Next
+              </Button>
+            )}
+            <Button type="submit" className="flex-1" disabled={!front.trim() || !back.trim()} data-testid="card-save">Save</Button>
+          </div>
+        </form>
+      </Sheet>
+
+      <Sheet open={renameOpen} title="Rename Deck" onClose={() => setRenameOpen(false)}>
+        <form onSubmit={(e) => { e.preventDefault(); renameDeck(id, deckName); setRenameOpen(false) }}>
+          <Field label="Deck name" value={deckName} onChange={setDeckName} />
+          <Button type="submit" className="w-full mt-4" disabled={!deckName.trim()}>Save</Button>
+        </form>
+      </Sheet>
+
+      <Sheet open={confirmDelete} title="Delete Deck?" onClose={() => setConfirmDelete(false)}>
+        <p className="text-dim font-semibold mb-5">This deletes “{deck.name}” and its {cards.length} cards. This cannot be undone.</p>
+        <div className="flex gap-2">
+          <Button variant="secondary" className="flex-1" onClick={() => setConfirmDelete(false)}>Cancel</Button>
+          <Button className="flex-1 !bg-bad" onClick={() => { onBack(); deleteDeck(id) }} data-testid="deck-delete-confirm">Delete</Button>
+        </div>
+      </Sheet>
+    </div>
+  )
+}
+
+export function Field({ label, value, onChange, placeholder, testId, multiline }: {
+  label: string; value: string; onChange: (v: string) => void; placeholder?: string; testId?: string; multiline?: boolean
+}) {
+  const cls = 'w-full mt-1 rounded-xl bg-black/30 border border-line px-3 py-2.5 text-base font-semibold min-h-11 placeholder:text-dim/60'
+  return (
+    <label className="block">
+      <span className="text-sm font-extrabold text-dim">{label}</span>
+      {multiline
+        ? <textarea className={`${cls} resize-none`} rows={2} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} data-testid={testId} maxLength={300} />
+        : <input className={cls} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} data-testid={testId} maxLength={60} />}
+    </label>
+  )
+}
