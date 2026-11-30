@@ -207,7 +207,8 @@ export async function runWorkout(page: Page, skill: Skill = 1) {
 
 /** Play every game in an open runner, then press Done on the summary. */
 export async function playRunner(page: Page, skill: Skill = 1) {
-  for (let guard = 0; guard < 12; guard++) {
+  // Each game takes up to 4 passes (intro, play, result, breather); 5-game workouts need about 20.
+  for (let guard = 0; guard < 30; guard++) {
     await page.waitForSelector('[data-testid="game-intro"], [data-testid="summary"], [data-testid="breather"], [data-testid="game-result"]', { timeout: 30_000 })
     if (await page.getByTestId('summary').count()) break
     if (await page.getByTestId('breather').count()) { await page.getByTestId('breather-skip').click().catch(() => null); continue }

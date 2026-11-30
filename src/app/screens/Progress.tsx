@@ -73,20 +73,20 @@ export function Progress() {
             <div key={g.id} className="flex justify-between py-2.5">
               <span className="font-bold">{g.title}</span>
               <span className="font-extrabold text-dim">
-                {st ? <>Best <span className="text-ink">Lv {st.peak}</span> · {st.plays} plays</> : 'Not played'}
+                {st ? <>Now Lv {st.level} · peak <span className="text-ink">Lv {st.peak}</span> · {st.plays} {st.plays === 1 ? 'play' : 'plays'}</> : 'Not played'}
               </span>
             </div>
           )
         })}
         <div className="flex justify-between py-2.5">
           <span className="font-bold">Longest streak</span>
-          <span className="font-extrabold">{streak.best} days</span>
+          <span className="font-extrabold">{streak.best} {streak.best === 1 ? 'day' : 'days'}</span>
         </div>
       </Card>
 
       <SectionLabel>Last {WEEKS} Weeks</SectionLabel>
       <Card data-testid="heatmap">
-        <div className="grid grid-flow-col grid-rows-7 gap-1 justify-start" aria-label={`Trained on ${trainedDays.size} days`}>
+        <div className="grid grid-flow-col grid-rows-7 gap-1 justify-start" role="img" aria-label={`Trained on ${trainedDays.size} days in the last ${WEEKS} weeks`}>
           {Array.from({ length: WEEKS * 7 }, (_, i) => {
             const d = addDays(day, i - (WEEKS * 7 - 1))
             const on = trainedDays.has(d)

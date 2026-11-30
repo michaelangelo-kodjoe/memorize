@@ -1,9 +1,10 @@
 import { rng, sample } from '../../engine/util'
 
-export const MAX_LEVEL = 16
+export const MAX_LEVEL = 11
 
 export function gridConfig(level: number) {
-  const count = 3 + Math.floor((level - 1) / 1.5)
+  // Every level adds one tile, so each level up is really harder.
+  const count = 2 + level
   const size = count <= 4 ? 3 : count <= 7 ? 4 : count <= 10 ? 5 : 6
   return { count, size, showMs: 900 + count * 180 }
 }

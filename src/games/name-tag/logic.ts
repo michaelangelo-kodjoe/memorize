@@ -1,6 +1,6 @@
 import { rng, sample, shuffle } from '../../engine/util'
 
-export const MAX_LEVEL = 8
+export const MAX_LEVEL = 6
 
 export const FIRST_NAMES = [
   'Ava', 'Ben', 'Carla', 'Deon', 'Elena', 'Farid', 'Grace', 'Hiro', 'Ines', 'Jamal', 'Kira', 'Liam', 'Maya',
@@ -18,7 +18,7 @@ export interface Person {
   detail?: string
 }
 
-/** Level 1: 3 people. Each level adds one, up to 8. Details from level 4. */
+/** Level 1: 3 people. Each level adds one, up to 8 at level 6. Details from level 4. */
 export function nameConfig(level: number) {
   return { people: Math.min(8, 2 + level), withDetail: level >= 4, studyMsPerPerson: 3500 }
 }

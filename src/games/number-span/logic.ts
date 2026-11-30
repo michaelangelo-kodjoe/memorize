@@ -1,11 +1,11 @@
 import { rng } from '../../engine/util'
 
-export const MAX_LEVEL = 20
+export const MAX_LEVEL = 18
 
-/** Levels 1-10: forward, 3..12 digits. Levels 11-20: backward, 3..12 digits. */
+/** Levels 1-10: forward, 3..12 digits. Levels 11-18: backward, 5..12 digits. */
 export function spanConfig(level: number) {
   const backward = level > 10
-  const length = 3 + ((level - 1) % 10)
+  const length = backward ? 5 + (level - 11) : 2 + level
   return { length, backward, showMs: Math.max(550, 900 - length * 20), gapMs: 250 }
 }
 

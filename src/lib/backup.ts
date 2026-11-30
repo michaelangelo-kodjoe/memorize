@@ -28,8 +28,16 @@ export function parseBackup(text: string): Data {
   for (const k of arrays) {
     if (!Array.isArray(d[k])) throw new Error(`Backup is missing "${k}".`)
   }
-  if (typeof d.profile !== 'object' || typeof d.settings !== 'object') {
+  if (typeof d.profile !== 'object' || typeof d.settings !== 'object' || !d.profile || !d.settings) {
     throw new Error('Backup is missing profile or settings.')
+  }
+  const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null
+  const str = (x: unknown) => typeof x === 'string'
+  const num = (x: unknown) => typeof x === 'number' && Number.isFinite(x)
+  if (!d.sessions!.every((x) => isObj(x) && str(x.day) && Array.isArray(x.results))) throw new Error('Backup has a damaged session.')
+  if (!d.decks!.every((x) => isObj(x) && str(x.id) && str(x.name))) throw new Error('Backup has a damaged deck.')
+  if (!d.cards!.every((x) => isObj(x) && str(x.id) && str(x.deckId) && str(x.front) && str(x.back) && str(x.due) && num(x.ease) && num(x.interval))) {
+    throw new Error('Backup has a damaged card.')
   }
   const base = emptyData()
   return {

@@ -107,6 +107,7 @@ test('R12 R3 decks: create, add, edit, delete, review, due later', async ({ page
   await page.getByTestId('card-save').click()
   await expect(page.getByText('hi', { exact: true })).toBeVisible()
   await page.getByTestId('card-delete').last().click()
+  await page.getByTestId('card-delete-confirm').click()
   await expect(page.getByTestId('card-row')).toHaveCount(2)
 
   // Review: both due today.
@@ -151,6 +152,8 @@ test('R15 backup export, reset, import restores identical data; bad file rejecte
   await page.getByTestId('import-file').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"nope":1}') })
   await expect(page.getByTestId('import-msg')).toContainText('not a Memorize backup')
   await page.getByTestId('import-file').setInputFiles(file!)
+  await expect(page.getByRole('dialog')).toContainText('replaces everything')
+  await page.getByTestId('import-confirm').click()
   await expect(page.getByTestId('import-msg')).toContainText('Restored 1 sessions')
   const after = await readStore(page)
   expect(after).toEqual(before)
@@ -235,4 +238,41 @@ test('R25 about explains what games can and cannot do', async ({ page }) => {
   await page.getByTestId('open-about').click()
   await expect(page.getByTestId('about')).toContainText('Games train the games')
   await expect(page.getByTestId('about')).toContainText('spaced repetition')
+})
+
+test('regression: typing key by key in a sheet keeps focus (beta D1)', async ({ page }) => {
+  await setup(page, { onboarded: true })
+  await page.goto('/')
+  await page.getByTestId('tab-decks').click()
+  await page.getByTestId('new-deck').click()
+  await page.getByTestId('deck-name').click()
+  await page.keyboard.type('Work people')
+  await expect(page.getByTestId('deck-name')).toHaveValue('Work people')
+  await page.getByTestId('deck-create').click()
+  await page.getByTestId('add-card').click()
+  await page.getByTestId('card-front-input').click()
+  await page.keyboard.type('¿Dónde está?')
+  await expect(page.getByTestId('card-front-input')).toHaveValue('¿Dónde está?')
+})
+
+test('regression: Enter on a focused number key types it, not submits (beta D2)', async ({ page }) => {
+  await setup(page, { onboarded: true, scale: 0.3 })
+  await page.goto('/')
+  await page.getByTestId('tab-games').click()
+  await page.getByTestId('play-number-span').click()
+  await page.getByTestId('game-start').click()
+  await page.getByTestId('span-answer').waitFor({ timeout: 15_000 })
+  await page.getByTestId('key-5').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('span-answer')).toHaveText('5')
+})
+
+test('regression: arrow keys move settings radio groups (beta D14)', async ({ page }) => {
+  await setup(page, { onboarded: true })
+  await page.goto('/')
+  await page.getByTestId('tab-settings').click()
+  await page.getByTestId('session-length').getByRole('radio', { checked: true }).focus()
+  await page.keyboard.press('ArrowRight')
+  expect((await readStore(page)).settings.sessionLength).toBe(5)
+  await expect(page.getByTestId('session-length').getByRole('radio', { name: /^5/ })).toBeFocused()
 })

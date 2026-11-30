@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { pickData, useStore, type Settings as SettingsT } from '../../store/store'
+import { pickData, useStore, type Data, type Settings as SettingsT } from '../../store/store'
 import { downloadBackup, parseBackup } from '../../lib/backup'
 import { Button, Card, SectionLabel, Sheet } from '../../ui/ui'
 import { Field } from './Decks'
@@ -11,13 +11,13 @@ export function Settings({ onAbout }: { onAbout: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [resetOpen, setResetOpen] = useState(false)
+  const [pending, setPending] = useState<Data | null>(null)
 
   const onFile = async (f: File | undefined) => {
     if (!f) return
     try {
-      const data = parseBackup(await f.text())
-      replaceAll(data)
-      setMsg({ ok: true, text: `Restored ${data.sessions.length} sessions and ${data.cards.length} cards.` })
+      setPending(parseBackup(await f.text()))
+      setMsg(null)
     } catch (e) {
       setMsg({ ok: false, text: (e as Error).message + ' Nothing was changed.' })
     }
@@ -69,6 +69,22 @@ export function Settings({ onAbout }: { onAbout: () => void }) {
 
       <Button variant="danger" className="w-full mt-6" onClick={() => setResetOpen(true)} data-testid="reset">Reset All Data</Button>
 
+      <Sheet open={pending !== null} title="Replace Your Data?" onClose={() => setPending(null)}>
+        <p className="text-dim font-semibold mb-5">
+          The backup has {pending?.sessions.length} sessions and {pending?.cards.length} cards. Importing replaces everything on this device
+          (now {useStore.getState().sessions.length} sessions and {useStore.getState().cards.length} cards). This cannot be undone.
+        </p>
+        <div className="flex gap-2">
+          <Button variant="secondary" className="flex-1" onClick={() => setPending(null)}>Cancel</Button>
+          <Button className="flex-1" data-testid="import-confirm" onClick={() => {
+            if (!pending) return
+            replaceAll(pending)
+            setMsg({ ok: true, text: `Restored ${pending.sessions.length} sessions and ${pending.cards.length} cards.` })
+            setPending(null)
+          }}>Replace</Button>
+        </div>
+      </Sheet>
+
       <Sheet open={resetOpen} title="Reset All Data?" onClose={() => setResetOpen(false)}>
         <p className="text-dim font-semibold mb-5">This deletes your scores, history, decks and cards from this device. It cannot be undone. Export a backup first if you might want it back.</p>
         <div className="flex gap-2">
@@ -85,8 +101,17 @@ function Segmented<T extends string | number>({ options, value, onChange, labell
 }) {
   return (
     <div role="radiogroup" aria-labelledby={labelledBy} className="grid gap-1 p-1 rounded-2xl bg-black/30" style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }} data-testid={testId}>
-      {options.map(([v, label]) => (
+      {options.map(([v, label], i) => (
         <button key={String(v)} role="radio" aria-checked={v === value} onClick={() => onChange(v)}
+          tabIndex={v === value ? 0 : -1}
+          onKeyDown={(e) => {
+            const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+            if (!d) return
+            e.preventDefault()
+            const n = (i + d + options.length) % options.length
+            onChange(options[n][0])
+            ;(e.currentTarget.parentElement?.children[n] as HTMLElement | undefined)?.focus()
+          }}
           className={`press min-h-11 rounded-xl text-sm font-extrabold ${v === value ? 'bg-accent text-on-accent' : 'text-dim'}`}>
           {label}
         </button>

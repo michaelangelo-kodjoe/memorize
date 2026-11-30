@@ -12,7 +12,7 @@ export function Symbol({ id, size = 40 }: { id: number; size?: number }) {
     <path d="M20 34s-14-8-14-18a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 10-14 18-14 18z" fill={c} />,
     <polygon points="12,5 28,5 36,20 28,35 12,35 4,20" fill={c} />,
     <path d="M16 5h8v11h11v8H24v11h-8V24H5v-8h11z" fill={c} />,
-    <path d="M20 4a16 16 0 1 0 0 32 12 12 0 1 1 0-32z" fill={c} />,
+    <g><circle cx="20" cy="20" r="15" fill={c} /><circle cx="27" cy="14" r="11" fill="var(--color-panel)" /></g>,
     <g fill="none" stroke={c} strokeWidth="5"><circle cx="20" cy="20" r="12" /></g>,
     <path d="M4 30L20 8l16 22z M12 30l8-11 8 11z" fill={c} fillRule="evenodd" />,
     <g fill={c}><circle cx="12" cy="12" r="6" /><circle cx="28" cy="12" r="6" /><circle cx="12" cy="28" r="6" /><circle cx="28" cy="28" r="6" /></g>,

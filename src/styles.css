@@ -5,6 +5,7 @@
   --color-panel: #1a1740;
   --color-raised: #241f55;
   --color-line: #342e72;
+  --color-edge: #5b52a8;
   --color-ink: #f3f1ff;
   --color-dim: #aaa4d8;
   --color-accent: #fbbf24;
@@ -18,12 +19,13 @@
   --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
   --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
   /* Type scale: 12 / 13 / 15 / 17 / 22 / 32 */
-  --text-xs: 12px;
-  --text-sm: 13px;
-  --text-base: 15px;
-  --text-lg: 17px;
-  --text-xl: 22px;
-  --text-3xl: 32px;
+  /* rem so text follows the user's browser font size */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.375rem;
+  --text-3xl: 2rem;
   --radius-clay: 20px;
 }
 

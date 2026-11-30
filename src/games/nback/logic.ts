@@ -44,7 +44,13 @@ export function scoreBlock(seq: number[], n: number, pressed: Set<number>) {
     else if (!m && p) falseAlarms++
     else correctRejections++
   }
-  const eligible = seq.length - n
-  const accuracy = eligible > 0 ? (hits + correctRejections) / eligible : 0
-  return { hits, misses, falseAlarms, correctRejections, accuracy, clean: accuracy >= 0.8 }
+  // Balanced accuracy: hit rate and correct-rejection rate count equally, so never pressing scores 50%.
+  const matches = hits + misses
+  const nonMatches = falseAlarms + correctRejections
+  const hitRate = matches > 0 ? hits / matches : 1
+  const crRate = nonMatches > 0 ? correctRejections / nonMatches : 1
+  const accuracy = (hitRate + crRate) / 2
+  // Clean: catch at least 60% of matches with at most 2 false taps.
+  const clean = hitRate >= 0.6 && falseAlarms <= 2
+  return { hits, misses, falseAlarms, correctRejections, accuracy, clean }
 }

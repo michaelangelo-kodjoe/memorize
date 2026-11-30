@@ -31,6 +31,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>('today')
   const [run, setRun] = useState<Run | null>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [decksReset, setDecksReset] = useState(0)
 
   // Reduced motion: "on" forces it, "off" allows motion even if the OS asks to reduce, "system" follows the OS.
   useEffect(() => {
@@ -58,15 +59,15 @@ export function App() {
         <main className="max-w-md mx-auto px-4 pt-4 safe-top pb-28">
           {tab === 'today' && <Today onStart={(plan) => setRun({ plan, kind: 'workout' })} onDecks={() => setTab('decks')} />}
           {tab === 'games' && <Games onPlay={(id) => setRun({ plan: [id], kind: 'free' })} onDecks={() => setTab('decks')} />}
-          {tab === 'decks' && <Decks onReview={() => setRun({ plan: ['decks'], kind: 'free' })} />}
+          {tab === 'decks' && <Decks resetKey={decksReset} onReview={() => setRun({ plan: ['decks'], kind: 'free' })} />}
           {tab === 'progress' && <Suspense fallback={<p className="text-dim font-bold">Loading…</p>}><Progress /></Suspense>}
           {tab === 'settings' && <Settings onAbout={() => setAboutOpen(true)} />}
         </main>
         <nav className="fixed bottom-0 inset-x-0 z-30 bg-panel/95 backdrop-blur border-t border-line safe-bottom" aria-label="Main">
           <div className="max-w-md mx-auto grid grid-cols-5">
             {TABS.map(({ id, label, Icon }) => (
-              <button key={id} onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined} data-testid={`tab-${id}`}
-                className={`press min-h-14 pt-2 flex flex-col items-center gap-0.5 text-xs font-extrabold ${tab === id ? 'text-accent' : 'text-dim'}`}>
+              <button key={id} onClick={() => { if (id === 'decks') setDecksReset((n) => n + 1); setTab(id) }} aria-current={tab === id ? 'page' : undefined} data-testid={`tab-${id}`}
+                className={`press min-h-14 pt-2 px-0.5 flex flex-col items-center gap-0.5 text-xs leading-tight font-extrabold tracking-tight ${tab === id ? 'text-accent' : 'text-dim'}`}>
                 <Icon size={22} />
                 {label}
               </button>

@@ -9,7 +9,8 @@ describe('R7 number span', () => {
   it('length grows with level, backward after 10', () => {
     expect(span.spanConfig(1)).toMatchObject({ length: 3, backward: false })
     expect(span.spanConfig(10)).toMatchObject({ length: 12, backward: false })
-    expect(span.spanConfig(11)).toMatchObject({ length: 3, backward: true })
+    expect(span.spanConfig(11)).toMatchObject({ length: 5, backward: true })
+    expect(span.spanConfig(span.MAX_LEVEL)).toMatchObject({ length: 12, backward: true })
   })
   it('checks answers', () => {
     const d = span.makeDigits(5, 42)
@@ -26,6 +27,7 @@ describe('R8 grid recall', () => {
     expect(a.size).toBe(3)
     expect(b.count).toBeGreaterThan(a.count)
     expect(b.count).toBeLessThan(b.size * b.size)
+    for (let l = 2; l <= grid.MAX_LEVEL; l++) expect(grid.gridConfig(l).count).toBeGreaterThan(grid.gridConfig(l - 1).count)
   })
   it('judges taps', () => {
     const t = grid.makeTargets(4, 5, 7)
@@ -52,6 +54,10 @@ describe('R9 n-back', () => {
     const s = nb.scoreBlock(seq, 2, all)
     expect(s.falseAlarms).toBeGreaterThan(0)
     expect(s.clean).toBe(false)
+    // Never pressing is not a clean block (beta C2).
+    const none = nb.scoreBlock(seq, 2, new Set())
+    expect(none.clean).toBe(false)
+    expect(none.accuracy).toBe(0.5)
   })
 })
 

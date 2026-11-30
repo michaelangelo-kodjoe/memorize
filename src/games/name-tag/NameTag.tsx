@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Button, ProgressBar } from '../../ui/ui'
 import { shuffle, sample, timeScale } from '../../engine/util'
-import { Feedback, GameHeader, useRounds, useTimers, type GameProps } from '../common'
+import { Feedback, GameHeader, announce, useRounds, useTimers, type GameProps } from '../common'
+import { IconCheck, IconClose } from '../../ui/icons'
 import { DETAILS, MAX_LEVEL, makePeople, nameConfig, nameOptions, type Person } from './logic'
 import { Avatar } from './Avatar'
 
@@ -55,6 +56,11 @@ export function NameTag({ startLevel, rounds = 2, onDone }: GameProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, people])
 
+  useEffect(() => {
+    const sel = phase === 'distract' ? '[data-testid="nt-distract"] button' : phase === 'quiz' ? '[data-testid="nt-option"]' : null
+    if (sel) document.querySelector<HTMLElement>(sel)?.focus({ preventScroll: true })
+  }, [phase, qi])
+
   function toDistract() {
     setDist(makeDistractor())
     setDistLeft(2)
@@ -78,16 +84,21 @@ export function NameTag({ startLevel, rounds = 2, onDone }: GameProps) {
     setPhase('quiz')
   }
 
+  const [distNote, setDistNote] = useState('')
   const answerDistract = (v: number) => {
-    // Next question counts down from the answer given, so a wrong pick still moves on.
+    const note = v === dist.answer ? 'Right.' : `It was ${dist.answer}.`
+    setDistNote(note)
+    announce(note)
+    // Count on from the right answer, whatever was picked.
     if (distLeft <= 1) buildQuiz()
-    else { setDist(distractorFrom(v)); setDistLeft((n) => n - 1) }
+    else { setDist(distractorFrom(dist.answer)); setDistLeft((n) => n - 1) }
   }
 
   const choose = (opt: string) => {
     if (picked) return
     setPicked(opt)
     const good = opt === qs[qi].answer
+    announce(good ? 'Correct' : `Not quite, it was ${qs[qi].answer}`)
     const c = correct + (good ? 1 : 0)
     setCorrect(c)
     after(800, () => {
@@ -109,7 +120,7 @@ export function NameTag({ startLevel, rounds = 2, onDone }: GameProps) {
           <div className="grid grid-cols-2 gap-3 my-4">
             {people.map((p, i) => (
               <div key={i} className="clay-raised p-3 flex flex-col items-center text-center" data-testid="nt-person">
-                <Avatar seed={p.seed} size={84} />
+                <Avatar seed={p.seed} size={84} label={`Face of ${p.name}`} />
                 <div className="font-display text-lg font-semibold mt-1" data-testid="nt-name">{p.name}</div>
                 {p.detail && <div className="text-sm text-dim font-bold">{p.detail}</div>}
               </div>
@@ -120,7 +131,9 @@ export function NameTag({ startLevel, rounds = 2, onDone }: GameProps) {
       )}
       {phase === 'distract' && (
         <div className="text-center" data-testid="nt-distract">
-          <p className="text-dim font-bold mb-2">Quick break: what is {dist.start} − 3?</p>
+          <p className="text-sm text-dim font-bold mb-1">Quick break to clear your head</p>
+          <p className="font-display text-xl font-semibold mb-1">What is {dist.start} − 3?</p>
+          <p className="text-sm font-bold text-dim h-5" aria-hidden="true">{distNote}</p>
           <div className="grid grid-cols-3 gap-2 mt-4">
             {dist.options.map((v) => (
               <Button key={v} variant="secondary" className="h-14 text-xl" onClick={() => answerDistract(v)}>{v}</Button>
@@ -131,14 +144,16 @@ export function NameTag({ startLevel, rounds = 2, onDone }: GameProps) {
       {phase === 'quiz' && qs[qi] && (
         <div className="text-center">
           <p className="text-dim font-bold mb-2">{qi + 1} / {qs.length} · {qs[qi].kind === 'name' ? 'Who is this?' : `What does ${people[qs[qi].person].name} do?`}</p>
-          <div className="flex justify-center my-3"><Avatar seed={people[qs[qi].person].seed} size={140} /></div>
+          <div className="flex justify-center my-3"><Avatar seed={people[qs[qi].person].seed} size={140} label={`Face ${qi + 1}`} /></div>
           <div className="grid grid-cols-2 gap-2">
             {qs[qi].options.map((o) => {
               const state = picked ? (o === qs[qi].answer ? 'good' : o === picked ? 'bad' : '') : ''
               return (
                 <button key={o} onClick={() => choose(o)} data-testid="nt-option" data-correct={o === qs[qi].answer ? '1' : undefined}
                   className={`press clay-raised min-h-14 font-bold text-lg ${state === 'good' ? '!bg-good text-on-accent' : state === 'bad' ? '!bg-bad text-on-accent' : ''}`}>
-                  {o}
+                  <span className="inline-flex items-center gap-1.5">
+                    {state === 'good' && <IconCheck size={18} />}{state === 'bad' && <IconClose size={18} />}{o}
+                  </span>
                 </button>
               )
             })}
@@ -146,7 +161,7 @@ export function NameTag({ startLevel, rounds = 2, onDone }: GameProps) {
         </div>
       )}
       {phase === 'feedback' && (
-        <div className="h-40 grid place-items-center"><Feedback ok={correct === qs.length}>{correct} of {qs.length} right</Feedback></div>
+        <div className="h-40 grid place-items-center"><Feedback ok={correct === qs.length} say={`${correct} of ${qs.length} right`}>{correct} of {qs.length} right</Feedback></div>
       )}
     </div>
   )

@@ -1,15 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useStore, dueCards } from '../../store/store'
 import { today } from '../../engine/dates'
 import type { Card as CardT } from '../../engine/srs'
 import { Button, Card, SectionLabel, Sheet } from '../../ui/ui'
 import { IconBack, IconEdit, IconPlus, IconTrash } from '../../ui/icons'
 
-export function Decks({ onReview }: { onReview: () => void }) {
+function plural(n: number, one: string, many = one + 's') { return `${n} ${n === 1 ? one : many}` }
+
+export function Decks({ onReview, resetKey }: { onReview: () => void; resetKey?: number }) {
   const decks = useStore((s) => s.decks)
   const cards = useStore((s) => s.cards)
   const addDeck = useStore((s) => s.addDeck)
   const [openDeck, setOpenDeck] = useState<string | null>(null)
+  // Tapping the Decks tab again returns to the deck list.
+  useEffect(() => { setOpenDeck(null) }, [resetKey])
   const [newOpen, setNewOpen] = useState(false)
   const [name, setName] = useState('')
   const day = today()
@@ -27,7 +31,7 @@ export function Decks({ onReview }: { onReview: () => void }) {
       <Card className="mt-5 flex items-center justify-between gap-3">
         <div>
           <div className="font-display text-xl font-semibold" data-testid="decks-due">{due} due</div>
-          <div className="text-sm text-dim font-bold">{cards.length} cards in {decks.length} {decks.length === 1 ? 'deck' : 'decks'}</div>
+          <div className="text-sm text-dim font-bold">{plural(cards.length, 'card')} in {decks.length} {decks.length === 1 ? 'deck' : 'decks'}</div>
         </div>
         <Button disabled={due === 0} onClick={onReview} data-testid="review-due">Review</Button>
       </Card>
@@ -49,7 +53,7 @@ export function Decks({ onReview }: { onReview: () => void }) {
                 onClick={() => setOpenDeck(d.id)} data-testid="deck-row">
                 <span className="min-w-0">
                   <span className="block font-display text-lg font-semibold truncate">{d.name}</span>
-                  <span className="block text-sm text-dim font-bold">{dc.length} cards</span>
+                  <span className="block text-sm text-dim font-bold">{plural(dc.length, 'card')}</span>
                 </span>
                 {dd > 0 && <span className="text-sm font-extrabold text-facts shrink-0">{dd} due</span>}
               </button>
@@ -89,7 +93,11 @@ function DeckDetail({ id, onBack }: { id: string; onBack: () => void }) {
   const [renameOpen, setRenameOpen] = useState(false)
   const [deckName, setDeckName] = useState(deck?.name ?? '')
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [confirmCard, setConfirmCard] = useState<CardT | null>(null)
   const day = today()
+  // Focus the deck title once when the deck opens, so keyboard users land here.
+  const h1Ref = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { h1Ref.current?.focus({ preventScroll: true }) }, [])
   if (!deck) return null
 
   const openEditor = (c: CardT | 'new') => {
@@ -110,12 +118,12 @@ function DeckDetail({ id, onBack }: { id: string; onBack: () => void }) {
         <IconBack /> Decks
       </button>
       <div className="flex items-center justify-between gap-2">
-        <h1 className="font-display text-3xl font-bold truncate">{deck.name}</h1>
+        <h1 tabIndex={-1} ref={h1Ref} className="font-display text-3xl font-bold truncate outline-none">{deck.name}</h1>
         <button className="press min-h-11 min-w-11 grid place-items-center text-dim" aria-label="Rename deck" onClick={() => { setDeckName(deck.name); setRenameOpen(true) }}>
           <IconEdit />
         </button>
       </div>
-      <p className="text-dim font-bold">{cards.length} cards · {dueCards(cards, day).length} due</p>
+      <p className="text-dim font-bold">{plural(cards.length, 'card')} · {dueCards(cards, day).length} due</p>
 
       <Button className="w-full mt-4 flex items-center justify-center gap-2" onClick={() => openEditor('new')} data-testid="add-card">
         <IconPlus size={20} /> Add Card
@@ -131,7 +139,7 @@ function DeckDetail({ id, onBack }: { id: string; onBack: () => void }) {
               <span className="block text-sm text-dim font-semibold truncate">{c.back}</span>
               <span className="block text-xs text-dim font-bold mt-0.5">{c.due <= day ? 'Due now' : `Next ${c.due}`}</span>
             </button>
-            <button className="press min-w-11 px-3 grid place-items-center text-bad" aria-label={`Delete card ${c.front}`} onClick={() => deleteCard(c.id)} data-testid="card-delete">
+            <button className="press min-w-11 px-3 grid place-items-center text-bad" aria-label={`Delete card ${c.front}`} onClick={() => setConfirmCard(c)} data-testid="card-delete">
               <IconTrash size={20} />
             </button>
           </Card>
@@ -142,9 +150,9 @@ function DeckDetail({ id, onBack }: { id: string; onBack: () => void }) {
 
       <Sheet open={editing !== null} title={editing === 'new' ? 'Add Card' : 'Edit Card'} onClose={() => setEditing(null)}>
         <form onSubmit={(e) => { e.preventDefault(); save(false) }}>
-          <Field label="Front (cue)" value={front} onChange={setFront} placeholder="e.g. Tall guy from accounting" testId="card-front-input" multiline />
+          <Field label="Front (cue)" value={front} onChange={setFront} placeholder="Question, word or cue" testId="card-front-input" multiline />
           <div className="h-3" />
-          <Field label="Back (answer)" value={back} onChange={setBack} placeholder="e.g. Marcus, likes cycling" testId="card-back-input" multiline />
+          <Field label="Back (answer)" value={back} onChange={setBack} placeholder="Answer" testId="card-back-input" multiline />
           <div className="flex gap-2 mt-4">
             {editing === 'new' && (
               <Button type="button" variant="secondary" className="flex-1" disabled={!front.trim() || !back.trim()} onClick={() => save(true)} data-testid="card-save-another">
@@ -154,6 +162,14 @@ function DeckDetail({ id, onBack }: { id: string; onBack: () => void }) {
             <Button type="submit" className="flex-1" disabled={!front.trim() || !back.trim()} data-testid="card-save">Save</Button>
           </div>
         </form>
+      </Sheet>
+
+      <Sheet open={confirmCard !== null} title="Delete Card?" onClose={() => setConfirmCard(null)}>
+        <p className="text-dim font-semibold mb-5 break-words">“{confirmCard?.front}” will be deleted. This cannot be undone.</p>
+        <div className="flex gap-2">
+          <Button variant="secondary" className="flex-1" onClick={() => setConfirmCard(null)}>Cancel</Button>
+          <Button className="flex-1 !bg-bad" onClick={() => { if (confirmCard) deleteCard(confirmCard.id); setConfirmCard(null) }} data-testid="card-delete-confirm">Delete</Button>
+        </div>
       </Sheet>
 
       <Sheet open={renameOpen} title="Rename Deck" onClose={() => setRenameOpen(false)}>
@@ -177,7 +193,7 @@ function DeckDetail({ id, onBack }: { id: string; onBack: () => void }) {
 export function Field({ label, value, onChange, placeholder, testId, multiline }: {
   label: string; value: string; onChange: (v: string) => void; placeholder?: string; testId?: string; multiline?: boolean
 }) {
-  const cls = 'w-full mt-1 rounded-xl bg-black/30 border border-line px-3 py-2.5 text-base font-semibold min-h-11 placeholder:text-dim/60'
+  const cls = 'w-full mt-1 rounded-xl bg-black/30 border border-edge px-3 py-2.5 text-base font-semibold min-h-11 placeholder:text-dim/85'
   return (
     <label className="block">
       <span className="text-sm font-extrabold text-dim">{label}</span>

@@ -33,6 +33,10 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 /** Modal sheet with focus trap, Escape to close, and focus restore. */
 export function Sheet({ open, title, onClose, children }: { open: boolean; title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
+  // Keep the latest onClose in a ref so parent re-renders (e.g. typing in a field)
+  // never re-run the open effect, which would steal focus from the field.
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
   useEffect(() => {
     if (!open) return
     const prev = document.activeElement as HTMLElement | null
@@ -42,7 +46,7 @@ export function Sheet({ open, title, onClose, children }: { open: boolean; title
         .filter((n) => !n.hasAttribute('disabled'))
     focusables()[0]?.focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); onClose() }
+      if (e.key === 'Escape') { e.preventDefault(); closeRef.current() }
       if (e.key === 'Tab') {
         const f = focusables()
         if (f.length === 0) return
@@ -53,7 +57,7 @@ export function Sheet({ open, title, onClose, children }: { open: boolean; title
     }
     document.addEventListener('keydown', onKey)
     return () => { document.removeEventListener('keydown', onKey); prev?.focus?.() }
-  }, [open, onClose])
+  }, [open])
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onClick={onClose}>

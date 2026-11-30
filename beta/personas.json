@@ -1,0 +1,22 @@
+[
+  { "id": "p01-skipper", "width": 375, "skill": 0.8, "days": [0], "behavior": ["skip-onboarding-early", "explore-tabs", "workout"] },
+  { "id": "p02-baseline-strong", "width": 390, "skill": 0.95, "days": [0, 1, 2, 3, 4, 5, 6], "behavior": ["baseline", "workout"] },
+  { "id": "p03-streaker", "width": 375, "skill": 0.8, "days": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "behavior": ["skip-onboarding", "workout", "check-streak"] },
+  { "id": "p04-gap-returner", "width": 375, "skill": 0.7, "days": [0, 1, 2, 16, 17], "behavior": ["skip-onboarding", "workout", "check-streak"] },
+  { "id": "p05-power-carder", "width": 375, "skill": 0.75, "days": [0, 1, 3, 6, 10], "behavior": ["skip-onboarding", "import-200-cards", "review-all", "workout"] },
+  { "id": "p06-backup-mover", "width": 375, "skill": 0.8, "days": [0, 1], "behavior": ["skip-onboarding", "workout", "backup-roundtrip", "bad-imports"] },
+  { "id": "p07-offline", "width": 375, "skill": 0.8, "days": [0], "behavior": ["skip-onboarding", "offline-workout"] },
+  { "id": "p08-tap-spammer", "width": 375, "skill": 0.5, "days": [0, 1], "behavior": ["skip-onboarding", "spam-workout", "double-tap-buttons"] },
+  { "id": "p09-reduced-motion", "width": 375, "skill": 0.8, "days": [0, 1], "reducedMotion": true, "behavior": ["baseline", "workout"] },
+  { "id": "p10-keyboard", "width": 1024, "skill": 0.9, "days": [0], "behavior": ["skip-onboarding", "keyboard-nav", "keyboard-number-span"] },
+  { "id": "p11-quitter", "width": 375, "skill": 0.7, "days": [0, 1], "behavior": ["skip-onboarding", "quit-before-play", "quit-after-one", "workout"] },
+  { "id": "p12-struggling", "width": 375, "skill": 0.3, "days": [0, 1, 2, 3, 4], "behavior": ["baseline", "workout"] },
+  { "id": "p13-random-320", "width": 320, "skill": 0.5, "days": [0, 1, 2], "behavior": ["skip-onboarding", "workout", "free-play-all"] },
+  { "id": "p14-tablet", "width": 768, "skill": 0.7, "days": [0, 2, 4], "behavior": ["skip-onboarding", "workout", "explore-tabs"] },
+  { "id": "p15-big-phone-5", "width": 414, "skill": 0.8, "days": [0, 1, 2], "behavior": ["skip-onboarding", "length-5", "workout"] },
+  { "id": "p16-short-with-cards", "width": 375, "skill": 0.8, "days": [0, 1, 2, 4], "behavior": ["skip-onboarding", "length-2", "make-deck-ui", "workout"] },
+  { "id": "p17-settings-fiddler", "width": 375, "skill": 0.7, "days": [0], "behavior": ["skip-onboarding", "fiddle-settings", "workout"] },
+  { "id": "p18-max-level", "width": 375, "skill": 1.0, "days": [0, 1], "behavior": ["skip-onboarding", "inject-max-levels", "free-play-all"] },
+  { "id": "p19-deck-deleter", "width": 375, "skill": 0.8, "days": [0, 1], "behavior": ["skip-onboarding", "make-deck-ui", "delete-deck-with-due", "workout"] },
+  { "id": "p20-long-text", "width": 320, "skill": 0.7, "days": [0], "behavior": ["long-name-onboarding", "long-deck-text", "explore-tabs", "workout"] }
+]

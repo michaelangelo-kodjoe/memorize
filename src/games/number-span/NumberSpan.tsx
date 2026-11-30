@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '../../ui/ui'
 import { IconBackspace } from '../../ui/icons'
-import { Feedback, GameHeader, useRounds, useTimers, type GameProps } from '../common'
+import { Feedback, GameHeader, announce, keyIsForControl, usePaused, useRounds, useTimers, type GameProps } from '../common'
 import { MAX_LEVEL, expectedAnswer, isCorrect, makeDigits, spanConfig } from './logic'
 
 type Phase = 'ready' | 'show' | 'input' | 'feedback'
 
 export function NumberSpan({ startLevel, rounds = 5, onDone }: GameProps) {
   const { stair, round, total, record, advance } = useRounds(startLevel, MAX_LEVEL, rounds, onDone)
-  const { after } = useTimers()
+  const { after, clearAll } = useTimers()
+  const paused = usePaused()
   const cfg = spanConfig(stair.level)
   const [phase, setPhase] = useState<Phase>('ready')
   const [digits, setDigits] = useState<number[]>([])
@@ -23,13 +24,13 @@ export function NumberSpan({ startLevel, rounds = 5, onDone }: GameProps) {
     setPhase('show')
     d.forEach((digit, i) => {
       const t = 500 + i * (cfg.showMs + cfg.gapMs)
-      after(t, () => setShown(digit))
+      after(t, () => { setShown(digit); announce(String(digit)) })
       after(t + cfg.showMs, () => setShown(null))
     })
     after(500 + d.length * (cfg.showMs + cfg.gapMs), () => setPhase('input'))
   }, [cfg.length, cfg.showMs, cfg.gapMs, after])
 
-  useEffect(() => { if (phase === 'ready') { const id = after(400, begin); return () => clearTimeout(id) } }, [phase, begin, after])
+  useEffect(() => { if (phase === 'ready' && !paused) { const id = after(400, begin); return () => clearTimeout(id) } }, [phase, begin, after, paused])
 
   const submit = useCallback(() => {
     if (phase !== 'input') return
@@ -48,8 +49,14 @@ export function NumberSpan({ startLevel, rounds = 5, onDone }: GameProps) {
     else setAnswer((a) => (a.length < digits.length ? a + k : a))
   }, [phase, digits.length])
 
+  // Pausing (Quit sheet) during the display restarts the round, since digits were missed.
+  useEffect(() => { if (paused && phase === 'show') { clearAll(); setShown(null); setPhase('ready') } }, [paused, phase, clearAll])
+
+  useEffect(() => { if (phase === 'input') announce(`Enter the ${digits.length} digits${cfg.backward ? ' backward' : ''}`) }, [phase, digits.length, cfg.backward])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (keyIsForControl(e)) return
       if (/^\d$/.test(e.key)) press(e.key)
       else if (e.key === 'Backspace') press('back')
       else if (e.key === 'Enter') submit()
@@ -64,9 +71,9 @@ export function NumberSpan({ startLevel, rounds = 5, onDone }: GameProps) {
       <p className="text-center text-dim font-bold mb-2">
         {cfg.length} digits · {cfg.backward ? 'type them backward' : 'type them in order'}
       </p>
-      <div className="clay h-40 grid place-items-center mb-4" aria-live="off">
+      <div className="clay h-40 grid place-items-center mb-4">
         {phase === 'show' && (
-          <span className="font-display text-[64px] leading-none font-bold text-wm" data-testid="span-digit">
+          <span className="font-display text-[4rem] leading-none font-bold text-wm" data-testid="span-digit">
             {shown ?? ''}
           </span>
         )}
@@ -76,11 +83,11 @@ export function NumberSpan({ startLevel, rounds = 5, onDone }: GameProps) {
           </span>
         )}
         {phase === 'feedback' && (
-          <Feedback ok={ok}>{ok ? null : `Answer: ${expectedAnswer(digits, cfg.backward)}`}</Feedback>
+          <Feedback ok={ok} say={ok ? undefined : `Answer ${expectedAnswer(digits, cfg.backward).split('').join(' ')}`}>{ok ? null : `Answer: ${expectedAnswer(digits, cfg.backward)}`}</Feedback>
         )}
         {phase === 'ready' && <span className="text-dim font-bold">Get ready…</span>}
       </div>
-      <div className="grid grid-cols-3 gap-2" aria-label="Number pad">
+      <div className="grid grid-cols-3 gap-2" role="group" aria-label="Number pad">
         {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((k) => (
           <button key={k} className="press clay-raised h-14 font-display text-xl font-semibold disabled:opacity-40"
             disabled={phase !== 'input'} onClick={() => press(k)} data-testid={`key-${k}`}>{k}</button>

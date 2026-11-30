@@ -6,7 +6,7 @@ const BG = ['#2dd4bf', '#a78bfa', '#fb923c', '#38bdf8', '#f472b6', '#4ade80', '#
 const SHIRT = ['#1e40af', '#be123c', '#047857', '#7c3aed', '#b45309', '#0f766e', '#334155']
 
 /** Deterministic cartoon face from a seed; no photos, so no licensing issues. */
-export function Avatar({ seed, size = 96 }: { seed: number; size?: number }) {
+export function Avatar({ seed, size = 96, label = 'Face' }: { seed: number; size?: number; label?: string }) {
   const r = rng(seed)
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)]
   const skin = pick(SKIN), hair = pick(HAIR), bg = pick(BG), shirt = pick(SHIRT)
@@ -19,7 +19,7 @@ export function Avatar({ seed, size = 96 }: { seed: number; size?: number }) {
   const faceW = 30 + Math.floor(r() * 6)
 
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Face">
+    <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={label}>
       <rect width="100" height="100" rx="22" fill={bg} opacity="0.35" />
       <path d={`M18 100 Q18 76 50 74 Q82 76 82 100 Z`} fill={shirt} />
       <rect x="44" y="62" width="12" height="14" fill={skin} />

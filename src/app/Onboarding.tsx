@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { useStore } from '../store/store'
 import { AREAS, AREA_INFO, type Area, type GameId } from '../engine/types'
@@ -21,23 +21,28 @@ export function Onboarding({ onBaseline }: { onBaseline: (plan: GameId[]) => voi
   const [name, setName] = useState('')
   const [goals, setGoals] = useState<Area[]>([...AREAS])
 
+  useEffect(() => {
+    if (step > 0) document.querySelector<HTMLElement>('[data-testid="onboarding"] h1')?.focus({ preventScroll: true })
+  }, [step])
+
   const toggle = (a: Area) => setGoals((g) => (g.includes(a) ? g.filter((x) => x !== a) : [...g, a]))
   const skip = () => setProfile({ name: name.trim(), goals, onboarded: true })
 
   return (
     <div className="max-w-md mx-auto px-5 safe-top safe-bottom min-h-dvh flex flex-col" data-testid="onboarding">
       <div className="flex justify-between items-center min-h-11 mt-2">
-        <div className="flex gap-1.5" aria-label={`Step ${step + 1} of 3`}>
+        <div className="flex gap-1.5" role="img" aria-label={`Step ${step + 1} of 3`}>
           {[0, 1, 2].map((i) => <span key={i} className={`h-1.5 w-6 rounded-full ${i <= step ? 'bg-accent' : 'bg-raised'}`} />)}
         </div>
         <Button variant="ghost" onClick={skip} data-testid="onb-skip">Skip</Button>
       </div>
 
-      <motion.div key={step} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} className="flex-1 flex flex-col">
+      <motion.div key={step} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} className="flex-1 flex flex-col"
+>
         {step === 0 && (
           <>
             <div className="mt-10 mb-6 w-20 h-20 rounded-3xl bg-accent/15 text-accent grid place-items-center"><IconBrain size={44} /></div>
-            <h1 className="font-display text-3xl font-bold">Welcome to Memorize</h1>
+            <h1 tabIndex={-1} className="outline-none font-display text-3xl font-bold">Welcome to Memorize</h1>
             <p className="text-dim font-semibold mt-2 leading-relaxed">A ten-minute daily workout for your memory: quick games, plus flashcards for the things you actually want to remember.</p>
             <div className="mt-8"><Field label="What should we call you?" value={name} onChange={setName} placeholder="Your first name" testId="onb-name" /></div>
             <div className="mt-auto pt-6"><Button className="w-full h-14 text-lg" onClick={() => setStep(1)} data-testid="onb-next">Continue</Button></div>
@@ -45,7 +50,7 @@ export function Onboarding({ onBaseline }: { onBaseline: (plan: GameId[]) => voi
         )}
         {step === 1 && (
           <>
-            <h1 className="font-display text-3xl font-bold mt-8">What do you want to improve?</h1>
+            <h1 tabIndex={-1} className="outline-none font-display text-3xl font-bold mt-8">What do you want to improve?</h1>
             <p className="text-dim font-semibold mt-2">Pick any. Your daily workout mixes all areas either way.</p>
             <div className="space-y-2 mt-6">
               {AREAS.map((a) => {
@@ -70,7 +75,7 @@ export function Onboarding({ onBaseline }: { onBaseline: (plan: GameId[]) => voi
         )}
         {step === 2 && (
           <>
-            <h1 className="font-display text-3xl font-bold mt-8">Find your starting level</h1>
+            <h1 tabIndex={-1} className="outline-none font-display text-3xl font-bold mt-8">Find your starting level</h1>
             <p className="text-dim font-semibold mt-2 leading-relaxed">Three short games, about two minutes. They set where each game starts so it is not too easy or too hard.</p>
             <Card className="mt-6 space-y-2 font-bold">
               <div>1. Number Span</div><div>2. Grid Recall</div><div>3. Name Tag</div>

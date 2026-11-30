@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { GameOutcome } from '../engine/types'
 import { startStair, stepStair, type Stair } from '../engine/staircase'
 import { timeScale } from '../engine/util'
@@ -42,7 +42,8 @@ export function useRounds(startLevel: number, maxLevel: number, total: number, o
     if (doneRef.current) return null
     const next = stepStair(stair, clean, maxLevel)
     if (clean) cleanCount.current += 1
-    accSum.current += accuracy ?? (clean ? 1 : 0)
+    // Accuracy is a share, so keep it in 0..1 whatever a game passes in.
+    accSum.current += Math.min(1, Math.max(0, accuracy ?? (clean ? 1 : 0)))
     setStair(next)
     return next
   }, [stair, maxLevel])
@@ -71,11 +72,37 @@ export function GameHeader({ round, total, level, label = 'Round' }: { round: nu
   )
 }
 
-export function Feedback({ ok, children }: { ok: boolean; children?: ReactNode }) {
+/** True while the runner's Quit sheet is open; timed games restart the current round. */
+export const PausedContext = createContext(false)
+export const usePaused = () => useContext(PausedContext)
+
+/**
+ * Say something to screen readers through the runner's persistent live region.
+ * Clearing first makes repeated identical messages ("Correct") announce again.
+ */
+export function announce(msg: string) {
+  const el = document.getElementById('game-announcer')
+  if (!el) return
+  el.textContent = ''
+  window.setTimeout(() => { el.textContent = msg }, 30)
+}
+
+/** Game key handlers ignore keys meant for a focused control or an open dialog. */
+export function keyIsForControl(e: KeyboardEvent): boolean {
+  if (document.querySelector('[role="dialog"]')) return true
+  const t = e.target as HTMLElement | null
+  if (!t) return false
+  const tag = t.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true
+  return (tag === 'BUTTON' || t.getAttribute('role') === 'button') && (e.key === 'Enter' || e.key === ' ' || e.code === 'Space')
+}
+
+export function Feedback({ ok, children, say, okText = 'Correct', badText = 'Not quite' }: { ok: boolean; children?: ReactNode; say?: string; okText?: string; badText?: string }) {
+  useEffect(() => { announce(`${ok ? okText : badText}${say ? '. ' + say : ''}`) }, [ok, say, okText, badText])
   return (
-    <div role="status" aria-live="polite"
+    <div
       className={`text-center font-display text-xl font-semibold ${ok ? 'text-good' : 'text-bad'}`}>
-      {ok ? 'Correct' : 'Not quite'}
+      {ok ? okText : badText}
       {children && <div className="text-sm font-sans font-bold text-dim mt-1">{children}</div>}
     </div>
   )

@@ -9,6 +9,7 @@ import { currentStreak } from '../engine/streak'
 import { today } from '../engine/dates'
 import { timeScale } from '../engine/util'
 import { Button, Card, ProgressBar, Sheet } from '../ui/ui'
+import { PausedContext } from '../games/common'
 import { IconBulb, IconClose, IconFlame } from '../ui/icons'
 
 type Stage = 'intro' | 'play' | 'result' | 'breather' | 'summary'
@@ -38,6 +39,12 @@ export function Runner({ plan, kind, rounds, onExit }: {
   const [startLevel, setStartLevel] = useState(() => games[plan[0]]?.level ?? 1)
 
   const def = GAMES[plan[idx]]
+  // Move focus to the new stage's heading (or the game) so keyboard and screen reader users are not left on <body>.
+  const stageRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = stageRef.current?.querySelector<HTMLElement>('h1, [data-focus-start]') ?? stageRef.current
+    el?.focus({ preventScroll: true })
+  }, [stage, idx])
   const last = results[results.length - 1]
 
   const save = useCallback((k: Session['kind'], rs: GameResultRecord[]) => {
@@ -90,17 +97,18 @@ export function Runner({ plan, kind, rounds, onExit }: {
             <IconClose />
           </button>
           <div className="flex-1">
-            <ProgressBar value={(idx + (stage === 'summary' ? 1 : 0)) / plan.length} label="Workout progress" />
+            <ProgressBar value={(idx + (stage === 'result' || stage === 'breather' || stage === 'summary' ? 1 : 0)) / plan.length} label="Workout progress" />
           </div>
-          <span className="text-sm font-bold text-dim w-12 text-right">{Math.min(idx + 1, plan.length)}/{plan.length}</span>
+          {plan.length > 1 && <span className="text-sm font-bold text-dim w-12 text-right">{Math.min(idx + 1, plan.length)}/{plan.length}</span>}
         </div>
 
+        <div ref={stageRef} tabIndex={-1} className="flex-1 flex flex-col outline-none">
         {stage === 'intro' && (
           <motion.div key={`intro-${idx}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex-1 flex flex-col" data-testid="game-intro">
             <span className="text-xs font-extrabold tracking-[0.12em] uppercase" style={{ color: AREA_INFO[def.area].color }}>
               {AREA_INFO[def.area].name}
             </span>
-            <h1 className="font-display text-3xl font-bold mt-1">{def.title}</h1>
+            <h1 tabIndex={-1} className="font-display text-3xl font-bold mt-1 outline-none">{def.title}</h1>
             {def.id !== 'decks' && <p className="text-dim font-bold mt-1">Level {startLevel} · {def.describe(startLevel)}</p>}
             <Card className="mt-5">
               <ol className="list-decimal pl-5 space-y-1.5 font-semibold">
@@ -122,13 +130,15 @@ export function Runner({ plan, kind, rounds, onExit }: {
 
         {stage === 'play' && (
           <div className="flex-1" key={`play-${idx}`}>
-            <def.Component startLevel={startLevel} rounds={rounds} onDone={onDone} />
+            <PausedContext.Provider value={quitOpen}>
+              <def.Component startLevel={startLevel} rounds={rounds} onDone={onDone} />
+            </PausedContext.Provider>
           </div>
         )}
 
         {stage === 'result' && last && (
           <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="flex-1 flex flex-col" data-testid="game-result">
-            <h1 className="font-display text-3xl font-bold text-center mt-6">{def.title}</h1>
+            <h1 tabIndex={-1} className="font-display text-3xl font-bold text-center mt-6 outline-none">{def.title}</h1>
             <Card className="mt-6 grid grid-cols-2 gap-4 text-center">
               <Stat label="Accuracy" value={`${Math.round(last.accuracy * 100)}%`} />
               {def.id === 'decks'
@@ -147,8 +157,8 @@ export function Runner({ plan, kind, rounds, onExit }: {
 
         {stage === 'summary' && (
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex-1 flex flex-col" data-testid="summary">
-            <h1 className="font-display text-3xl font-bold text-center mt-6">
-              {results.length ? (kind === 'baseline' ? 'Baseline Set' : 'Workout Complete') : 'Nothing Played'}
+            <h1 tabIndex={-1} className="font-display text-3xl font-bold text-center mt-6 outline-none">
+              {results.length ? (kind === 'baseline' ? 'Baseline Set' : kind === 'workout' ? 'Workout Complete' : 'Nice Work') : 'Nothing Played'}
             </h1>
             {session && (
               <>
@@ -159,7 +169,7 @@ export function Runner({ plan, kind, rounds, onExit }: {
                 </div>
                 <Card className="mt-5 text-center">
                   <div className="text-xs font-extrabold tracking-[0.12em] uppercase text-dim">Memory Score</div>
-                  <div className="font-display text-[48px] leading-tight font-bold text-accent" data-testid="summary-score">{session.overall}</div>
+                  <div className="font-display text-[3rem] leading-tight font-bold text-accent" data-testid="summary-score">{session.overall}</div>
                 </Card>
               </>
             )}
@@ -179,13 +189,16 @@ export function Runner({ plan, kind, rounds, onExit }: {
             </div>
           </motion.div>
         )}
+        </div>
       </div>
+      <div id="game-announcer" aria-live="polite" aria-atomic="true" className="sr-only" />
 
       <Sheet open={quitOpen} title="Quit Workout?" onClose={() => setQuitOpen(false)}>
         <p className="text-dim font-semibold mb-5">
           {results.length > 0
             ? `The ${results.length} finished ${results.length === 1 ? 'game is' : 'games are'} saved as free play. The game in progress is not saved.`
-            : 'Nothing from this workout will be saved.'}
+            : 'No finished games to save.'}
+          {plan.includes('decks') && ' Flashcard ratings you already gave are kept.'}
         </p>
         <div className="flex gap-2">
           <Button variant="secondary" className="flex-1" onClick={() => setQuitOpen(false)}>Keep Going</Button>
@@ -225,7 +238,8 @@ function Breather({ nextTitle, onGo }: { nextTitle: string; onGo: () => void }) 
   return (
     <div className="flex-1 flex flex-col items-center justify-center text-center" data-testid="breather">
       <p className="text-dim font-bold">Breathe. Next up: {nextTitle}</p>
-      <div className="font-display text-[64px] font-bold text-accent my-4" aria-live="polite">{left}</div>
+      <div className="font-display text-[4rem] font-bold text-accent my-4" aria-hidden="true">{left}</div>
+      <h1 tabIndex={-1} className="sr-only">Break before {nextTitle}</h1>
       <Button variant="secondary" onClick={go} data-testid="breather-skip">Skip</Button>
     </div>
   )

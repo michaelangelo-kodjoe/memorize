@@ -15,5 +15,8 @@ describe('R15 backup', () => {
     expect(() => parseBackup('nope')).toThrow(/JSON/)
     expect(() => parseBackup('{"app":"other"}')).toThrow(/not a Memorize/)
     expect(() => parseBackup('{"app":"memorize","data":{"sessions":[]}}')).toThrow(/missing/)
+    const base = '"profile":{},"settings":{},"decks":[]'
+    expect(() => parseBackup(`{"app":"memorize","data":{${base},"sessions":[null],"cards":[]}}`)).toThrow(/damaged session/)
+    expect(() => parseBackup(`{"app":"memorize","data":{${base},"sessions":[],"cards":[{"id":1}]}}`)).toThrow(/damaged card/)
   })
 })

@@ -28,6 +28,8 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
     [],
   )
   const [queue, setQueue] = useState<string[]>(initial)
+  // Reviews are capped at 20 cards per session; tell the user how many wait for the next one.
+  const [capped] = useState(() => Math.max(0, dueCards(cards).filter((c) => !deckId || c.deckId === deckId).length - initial.length))
   const [showBack, setShowBack] = useState(false)
   const firstLook = useRef(new Map<string, number>())
   const done = useRef(false)
@@ -67,7 +69,7 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
   return (
     <div data-testid="game-decks">
       <div className="flex justify-between text-sm text-dim font-bold mb-4">
-        <span>{queue.length} left</span>
+        <span>{queue.length} left{capped > 0 ? ` · ${capped} more due later` : ''}</span>
         <span>{deckName}</span>
       </div>
       <div className="clay min-h-56 p-5 flex flex-col items-center justify-center text-center mb-4">

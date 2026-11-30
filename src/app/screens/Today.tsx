@@ -41,6 +41,8 @@ export function areaLevel(area: Area, games: Partial<Record<GameId, GameStat>>):
   return lv.length ? Math.max(...lv) : 1
 }
 
+const MINUTES: Record<number, number> = { 2: 5, 3: 10, 5: 15 }
+
 function greeting() {
   const h = new Date().getHours()
   return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
@@ -68,7 +70,7 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
           <p className="text-dim font-bold">{greeting()}{profile.name ? `, ${profile.name}` : ''}</p>
           <h1 className="font-display text-3xl font-bold">Today</h1>
         </div>
-        <div className="clay-raised px-3 min-h-11 flex items-center gap-1.5 font-extrabold" data-testid="streak" aria-label={`${streak} day streak`}>
+        <div className="clay-raised px-3 min-h-11 flex items-center gap-1.5 font-extrabold" data-testid="streak" role="img" aria-label={`${streak} day streak`}>
           <IconFlame size={20} className={streak > 0 ? 'text-accent' : 'text-dim'} /> {streak}
         </div>
       </div>
@@ -77,10 +79,10 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
         <div className="flex items-end justify-between gap-3">
           <div>
             <div className="text-xs font-extrabold tracking-[0.12em] uppercase text-dim">Memory Score</div>
-            <div className="font-display text-[48px] leading-tight font-bold text-accent" data-testid="overall-score">{overall}</div>
+            <div className="font-display text-[3rem] leading-tight font-bold text-accent" data-testid="overall-score">{overall}</div>
           </div>
           <div className="text-right text-sm text-dim font-bold">
-            {trainedToday ? 'Workout done today' : `${plan.length} games · about ${plan.length * 3} min`}
+            {trainedToday ? 'Workout done today' : `${plan.length} games · about ${MINUTES[plan.length] ?? plan.length * 3} min`}
           </div>
         </div>
         <div className="flex flex-wrap gap-1.5 mt-3 mb-4" data-testid="plan-chips">
@@ -101,12 +103,12 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
           const st = areas[a]
           const since = sinceLabel(st?.lastTrained, day)
           return (
-            <Card key={a} className="!p-3.5" data-testid={`area-${a}`}>
+            <Card key={a} className="!p-3.5 min-w-0" data-testid={`area-${a}`}>
               <div className="flex items-center gap-2 mb-1">
                 <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: AREA_INFO[a].color }} />
                 <span className="font-extrabold text-sm leading-tight">{AREA_INFO[a].name}</span>
               </div>
-              <div className="font-display text-xl font-semibold" data-testid={`area-level-${a}`}>
+              <div className="font-display text-xl font-semibold break-words" data-testid={`area-level-${a}`}>
                 {a === 'facts' ? `${learned} learned` : `Level ${areaLevel(a, games)}`}
               </div>
               <div className="my-2"><ProgressBar value={(st?.score ?? 0) / 1000} color={AREA_INFO[a].color} label={`${AREA_INFO[a].name} score`} /></div>

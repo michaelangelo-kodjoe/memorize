@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button } from '../../ui/ui'
-import { Feedback, GameHeader, useRounds, useTimers, type GameProps } from '../common'
+import { Feedback, GameHeader, announce, keyIsForControl, usePaused, useRounds, useTimers, type GameProps } from '../common'
 import { MAX_LEVEL, isMatch, makeSequence, nbackConfig, scoreBlock } from './logic'
 
 type Phase = 'intro' | 'run' | 'feedback'
+const POS_NAMES = ['Top left', 'Top middle', 'Top right', 'Middle left', 'Center', 'Middle right', 'Bottom left', 'Bottom middle', 'Bottom right']
 
 export function NBack({ startLevel, rounds = 3, onDone }: GameProps) {
   const { stair, round, total, record, advance } = useRounds(startLevel, MAX_LEVEL, rounds, onDone)
   const { after, clearAll } = useTimers()
+  const paused = usePaused()
   const cfg = nbackConfig(stair.level)
   const [phase, setPhase] = useState<Phase>('intro')
   const [lit, setLit] = useState<number | null>(null)
@@ -40,6 +42,7 @@ export function NBack({ startLevel, rounds = 3, onDone }: GameProps) {
         setTrial(i)
         setLit(pos)
         setFlash(null)
+        announce(POS_NAMES[pos])
       })
       after(600 + i * cfg.intervalMs + cfg.flashMs, () => setLit(null))
     })
@@ -50,11 +53,21 @@ export function NBack({ startLevel, rounds = 3, onDone }: GameProps) {
     const i = trialRef.current
     if (phase !== 'run' || i < 0 || pressed.current.has(i)) return
     pressed.current.add(i)
-    setFlash(isMatch(seqRef.current, i, cfg.n) ? 'hit' : 'miss')
+    const hit = isMatch(seqRef.current, i, cfg.n)
+    setFlash(hit ? 'hit' : 'miss')
+    announce(hit ? 'Match, correct' : 'Not a match')
   }, [phase, cfg.n])
+
+  // Opening the Quit sheet stops the block; it restarts from the block intro.
+  useEffect(() => {
+    if (paused && phase === 'run') { clearAll(); setLit(null); setPhase('intro') }
+  }, [paused, phase, clearAll])
+
+  useEffect(() => { if (phase === 'run') document.querySelector<HTMLElement>('[data-testid="nback-match"]')?.focus({ preventScroll: true }) }, [phase])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (keyIsForControl(e)) return
       if (e.code === 'Space' || e.key === 'm' || e.key === 'M') { e.preventDefault(); press() }
     }
     window.addEventListener('keydown', onKey)
@@ -80,7 +93,7 @@ export function NBack({ startLevel, rounds = 3, onDone }: GameProps) {
           </p>
           <div className="grid grid-cols-3 gap-2 mx-auto w-full max-w-[300px] aspect-square">
             {Array.from({ length: 9 }, (_, i) => (
-              <div key={i} className="rounded-xl transition-colors duration-100"
+              <div key={i} className="rounded-xl transition-colors duration-100 border border-[#4a4390]" aria-hidden="true"
                 data-testid={`nb-cell-${i}`} data-lit={lit === i ? '1' : undefined}
                 style={{ background: lit === i ? 'var(--color-wm)' : 'var(--color-raised)' }} />
             ))}
@@ -88,9 +101,11 @@ export function NBack({ startLevel, rounds = 3, onDone }: GameProps) {
           <div className="mt-5 h-24 grid place-items-center">
             {phase === 'run' && (
               <Button className={`w-full h-16 text-lg ${flash === 'hit' ? '!bg-good' : flash === 'miss' ? '!bg-bad' : ''}`}
-                onClick={press} data-testid="nback-match">Match</Button>
+                onClick={press} data-testid="nback-match">
+                {flash === 'hit' ? 'Match ✓' : flash === 'miss' ? 'Match ✗' : 'Match'}
+              </Button>
             )}
-            {phase === 'feedback' && result && <Feedback ok={result.ok}>{result.text}</Feedback>}
+            {phase === 'feedback' && result && <Feedback ok={result.ok} okText="Block Passed" badText="Block Missed" say={result.text}>{result.text}</Feedback>}
           </div>
         </>
       )}
