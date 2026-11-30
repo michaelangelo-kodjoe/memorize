@@ -304,6 +304,14 @@ test('R26 text size slider scales text, persists, and fits at 320 px', async ({ 
   const slider = page.getByRole('slider', { name: 'Text Size' })
   await expect(slider).toHaveValue('1')
   await expect(page.getByTestId('text-size-value')).toHaveText('Default')
+  // One line per size, each under the thumb's centre at that stop.
+  const stops = page.getByTestId('text-size-stop')
+  await expect(stops).toHaveCount(4)
+  const xs = await stops.evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return r.left + r.width / 2 }))
+  const box = (await slider.boundingBox())!
+  const thumb = await page.evaluate(() => 1.5 * parseFloat(getComputedStyle(document.documentElement).fontSize))
+  xs.forEach((x, i) => expect(Math.abs(x - (box.x + thumb / 2 + (i / 3) * (box.width - thumb)))).toBeLessThan(1.5))
+  expect(xs[3] - xs[0]).toBeGreaterThan(box.width / 2)
   await slider.focus()
   await page.keyboard.press('ArrowRight')
   await page.keyboard.press('ArrowRight')

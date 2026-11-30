@@ -1,3 +1,4 @@
+import type React from 'react'
 import { useRef, useState } from 'react'
 import { pickData, TEXT_SIZES, textSizeIndex, useStore, type Data, type Settings as SettingsT } from '../../store/store'
 import { downloadBackup, parseBackup } from '../../lib/backup'
@@ -110,10 +111,19 @@ function TextSizeSlider({ value, onChange }: { value: number; onChange: (i: numb
       </div>
       <div className="flex items-center gap-3">
         <span aria-hidden="true" className="text-xs font-extrabold text-dim">A</span>
-        <input id="text-size-input" type="range" min={0} max={last} step={1} value={value}
-          aria-valuetext={TEXT_SIZES[value].label}
-          onChange={(e) => onChange(Number(e.target.value))}
-          className="flex-1 min-h-11 accent-accent cursor-pointer" />
+        {/* Track, fill and stop lines are drawn behind a transparent range input, so only its thumb shows.
+            Positions use the same thumb inset as .size-slider so each line sits under the thumb's centre at that stop. */}
+        <div className="size-slider relative flex-1" style={{ '--stop': value / last } as React.CSSProperties}>
+          <div aria-hidden="true" className="size-slider-track" />
+          {TEXT_SIZES.map((t, i) => (
+            <div key={t.id} aria-hidden="true" data-testid="text-size-stop"
+              className={`size-slider-stop ${i <= value ? 'is-on' : ''}`} style={{ '--at': i / last } as React.CSSProperties} />
+          ))}
+          <input id="text-size-input" type="range" min={0} max={last} step={1} value={value}
+            aria-valuetext={TEXT_SIZES[value].label}
+            onChange={(e) => onChange(Number(e.target.value))}
+            className="relative w-full min-h-11 cursor-pointer" />
+        </div>
         <span aria-hidden="true" className="text-xl font-extrabold text-dim">A</span>
       </div>
     </div>

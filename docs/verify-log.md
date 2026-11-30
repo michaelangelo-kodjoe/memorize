@@ -30,3 +30,10 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Manual (browser pane, 375 + 320 px, Largest): slider works by click; 5 tabs + 5 games no overflow. Tick labels under slider dropped: cramped at Largest, misaligned with stops. Value label shows current size.
 - Known: tab labels "Progress"/"Settings" touch at 320 px Largest. Already improvement #19, not built.
 - R1–R26: all pass.
+
+## Iteration 5: 2026-11-30 (Text Size stop lines, owner request)
+- Slider restyled: custom track + fill, 1 line per size (4), thumb 1.5rem. Lines dark on fill, dim on empty track.
+- R26 extended: lines centred under thumb at each stop. E2E checks 4 lines + positions.
+- typecheck, unit 32/32, build, e2e 19/19: pass.
+- Manual (375 px): thumb sits on line at Default, Large, Largest. Lines visible both sides.
+- R1–R26: all pass.
