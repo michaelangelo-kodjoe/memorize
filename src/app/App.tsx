@@ -66,7 +66,12 @@ export function App() {
         <nav className="fixed bottom-0 inset-x-0 z-30 bg-panel/95 backdrop-blur border-t border-line safe-bottom" aria-label="Main">
           <div className="max-w-md mx-auto grid grid-cols-5">
             {TABS.map(({ id, label, Icon }) => (
-              <button key={id} onClick={() => { if (id === 'decks') setDecksReset((n) => n + 1); setTab(id) }} aria-current={tab === id ? 'page' : undefined} data-testid={`tab-${id}`}
+              <button key={id} onClick={(e) => {
+                // Ignore the ghost second tap of a double tap on a button that sat above the tab bar.
+                if (e.detail >= 2) return
+                if (id === 'decks') setDecksReset((n) => n + 1)
+                setTab(id)
+              }} aria-current={tab === id ? 'page' : undefined} data-testid={`tab-${id}`}
                 className={`press min-h-14 pt-2 px-0.5 flex flex-col items-center gap-0.5 text-xs leading-tight font-extrabold tracking-tight ${tab === id ? 'text-accent' : 'text-dim'}`}>
                 <Icon size={22} />
                 {label}

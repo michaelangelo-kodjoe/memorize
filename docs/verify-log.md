@@ -9,3 +9,17 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Manual visual 375 px: Today, onboarding, Name Tag study OK.
 - Fix in same round: Name Tag avatar beard covered half the face → lowered.
 - Result: all R pass. Loop exits. Next: beta.
+
+## Iteration 2: 2026-11-29 (after beta bug fixes, d20a873)
+- Fixed 30 beta bugs (see `beta/bugs.md`).
+- typecheck: pass. Unit tests: pass (added cases for N-Back zero taps, Span backward range, Grid strictly harder, damaged backups). Build: pass. E2E: 17/17 (3 new regressions: sheet typing, Enter on a focused key, radio arrow keys).
+- Manual: Pair Flip crescent renders, matched ✓ shows (level 9, 11 pairs).
+- R1–R25: all pass.
+- Beta rerun on the fixed build: running.
+
+## Iteration 3: 2026-11-30
+- Beta rerun: 19/20 clean. p08 found ghost double tap (bug 31) plus a harness wait with no timeout.
+- First fix (350 ms time guard) broke 3 e2e tests (players tap faster) → replaced with an `event.detail ≥ 2` guard.
+- Second finding: the ghost tap hit the tab bar under Done → tabs guarded too.
+- typecheck, unit tests, build: pass. E2E: 18/18. p08 rerun: 0 issues.
+- R1–R25: all pass. Beta: 20/20 personas clean. The loop exits.

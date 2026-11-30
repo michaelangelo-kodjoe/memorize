@@ -41,6 +41,9 @@ export function Runner({ plan, kind, rounds, onExit }: {
   const def = GAMES[plan[idx]]
   // Move focus to the new stage's heading (or the game) so keyboard and screen reader users are not left on <body>.
   const stageRef = useRef<HTMLDivElement>(null)
+  // Main buttons sit in the same spot on every stage, so the second click of a double tap
+  // (event.detail 2+) would hit the next screen's button. Those clicks are ignored.
+  const single = (e: React.MouseEvent) => e.detail < 2
   useEffect(() => {
     const el = stageRef.current?.querySelector<HTMLElement>('h1, [data-focus-start]') ?? stageRef.current
     el?.focus({ preventScroll: true })
@@ -123,7 +126,7 @@ export function Runner({ plan, kind, rounds, onExit }: {
               </div>
             </Card>
             <div className="mt-auto pt-6">
-              <Button className="w-full h-14 text-lg" onClick={() => setStage('play')} data-testid="game-start">Start</Button>
+              <Button className="w-full h-14 text-lg" onClick={(e) => { if (single(e)) setStage('play') }} data-testid="game-start">Start</Button>
             </div>
           </motion.div>
         )}
@@ -146,7 +149,7 @@ export function Runner({ plan, kind, rounds, onExit }: {
                 : <Stat label="Level" value={levelChange(last.startLevel, last.finalLevel)} testId="result-level" />}
             </Card>
             <div className="mt-auto pt-6">
-              <Button className="w-full h-14 text-lg" onClick={next} data-testid="result-next">
+              <Button className="w-full h-14 text-lg" onClick={(e) => { if (single(e)) next() }} data-testid="result-next">
                 {idx + 1 < plan.length ? 'Next Game' : 'Finish'}
               </Button>
             </div>
@@ -185,7 +188,7 @@ export function Runner({ plan, kind, rounds, onExit }: {
               ))}
             </div>
             <div className="mt-auto pt-6">
-              <Button className="w-full h-14 text-lg" onClick={() => onExit(session)} data-testid="summary-done">Done</Button>
+              <Button className="w-full h-14 text-lg" onClick={(e) => { if (single(e)) onExit(session) }} data-testid="summary-done">Done</Button>
             </div>
           </motion.div>
         )}

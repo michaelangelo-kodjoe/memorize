@@ -18,18 +18,6 @@
         "preview"
       ],
       "port": 4174
-    },
-    {
-      "name": "memorize-beta-agents",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "4175",
-        "--directory",
-        "/private/tmp/claude-501/-Users-Michaelangelo--claude-spares-spare-iSorho/60af6fa6-415b-47ed-910b-25ee050c5818/scratchpad/agent-build"
-      ],
-      "port": 4175
     }
   ]
 }

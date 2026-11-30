@@ -276,3 +276,22 @@ test('regression: arrow keys move settings radio groups (beta D14)', async ({ pa
   expect((await readStore(page)).settings.sessionLength).toBe(5)
   await expect(page.getByTestId('session-length').getByRole('radio', { name: /^5/ })).toBeFocused()
 })
+
+test('regression: double tap on Finish does not skip the summary (beta p08)', async ({ page }) => {
+  await setup(page, { onboarded: true })
+  await page.goto('/')
+  await page.getByTestId('tab-games').click()
+  await page.getByTestId('play-pair-flip').click()
+  await page.getByTestId('game-start').click()
+  const { playCurrentGame } = await import('./helpers')
+  await playCurrentGame(page, 1)
+  await page.getByTestId('result-next').dblclick()
+  await expect(page.getByTestId('summary')).toBeVisible()
+  expect((await readStore(page)).sessions).toHaveLength(1)
+  // Double tap on Done must not start a game from the list underneath.
+  // Pause first: clicks in quick succession at one spot keep counting up (detail 3, 4).
+  await page.waitForTimeout(700)
+  await page.getByTestId('summary-done').dblclick()
+  await expect(page.getByTestId('screen-games')).toBeVisible()
+  await expect(page.getByTestId('runner')).toHaveCount(0)
+})

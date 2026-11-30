@@ -21,7 +21,7 @@ export function Games({ onPlay, onDecks }: { onPlay: (id: GameId) => void; onDec
               return (
                 <Card key={id} className="!p-0">
                   <button className="press w-full text-left p-4 flex items-center gap-3 min-h-11"
-                    onClick={() => (id === 'decks' ? onDecks() : onPlay(id))} data-testid={`play-${id}`}>
+                    onClick={(e) => { if (e.detail >= 2) return; if (id === 'decks') onDecks(); else onPlay(id) }} data-testid={`play-${id}`}>
                     <span className="w-11 h-11 rounded-2xl grid place-items-center shrink-0"
                       style={{ background: `color-mix(in srgb, ${AREA_INFO[a].color} 22%, transparent)`, color: AREA_INFO[a].color }}>
                       <IconPlay size={18} />

@@ -92,7 +92,7 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
             </span>
           ))}
         </div>
-        <Button className="w-full h-14 text-lg flex items-center justify-center gap-2" onClick={() => onStart(plan)} data-testid="start-workout">
+        <Button className="w-full h-14 text-lg flex items-center justify-center gap-2" onClick={(e) => { if (e.detail < 2) onStart(plan) }} data-testid="start-workout">
           <IconPlay size={18} /> {trainedToday ? 'Train Again' : 'Start Workout'}
         </Button>
       </Card>

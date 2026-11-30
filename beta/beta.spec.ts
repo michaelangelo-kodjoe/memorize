@@ -279,11 +279,14 @@ const BEHAVIORS: Record<string, (c: Ctx) => Promise<void>> = {
     const before = (await readStore(page)).sessions.length
     await toTab(page, 'games')
     await page.getByTestId('play-pair-flip').dblclick()
+    await page.waitForTimeout(400)
     await page.getByTestId('game-start').dblclick()
     await playCurrentGame(page, 1)
     await page.getByTestId('result-next').dblclick()
-    await page.getByTestId('summary-done').dblclick().catch(() => null)
-    await page.getByTestId('screen-games').waitFor()
+    if (!(await page.getByTestId('summary').count())) log('double-tap', 'double tap on Finish skipped the summary screen')
+    await page.waitForTimeout(400)
+    await page.getByTestId('summary-done').dblclick({ timeout: 5000 }).catch(() => null)
+    await page.getByTestId('screen-games').waitFor({ timeout: 10_000 })
     const after = (await readStore(page)).sessions.length
     if (after - before !== 1) log('double-tap', `double taps saved ${after - before} sessions instead of 1`)
   },
