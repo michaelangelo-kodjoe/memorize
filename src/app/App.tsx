@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react'
 import { MotionConfig } from 'motion/react'
-import { useStore } from '../store/store'
+import { TEXT_SIZES, textSizeIndex, useStore } from '../store/store'
 import type { GameId, Session } from '../engine/types'
 import { Runner } from './Runner'
 import { Today } from './screens/Today'
@@ -28,6 +28,7 @@ const TABS: { id: Tab; label: string; Icon: ComponentType<{ size?: number }> }[]
 export function App() {
   const onboarded = useStore((s) => s.profile.onboarded)
   const motionPref = useStore((s) => s.settings.reducedMotion)
+  const textSize = useStore((s) => s.settings.textSize)
   const [tab, setTab] = useState<Tab>('today')
   const [run, setRun] = useState<Run | null>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
@@ -39,6 +40,12 @@ export function App() {
     c.toggle('reduce-motion', motionPref === 'on')
     c.toggle('allow-motion', motionPref === 'off')
   }, [motionPref])
+
+  // Text size scales the root font size; Default leaves the browser's own size alone.
+  useEffect(() => {
+    const pct = TEXT_SIZES[textSizeIndex(textSize)].percent
+    document.documentElement.style.fontSize = pct === 100 ? '' : `${pct}%`
+  }, [textSize])
 
   useEffect(() => { window.scrollTo(0, 0) }, [tab])
 

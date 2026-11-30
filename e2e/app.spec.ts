@@ -295,3 +295,28 @@ test('regression: double tap on Finish does not skip the summary (beta p08)', as
   await expect(page.getByTestId('screen-games')).toBeVisible()
   await expect(page.getByTestId('runner')).toHaveCount(0)
 })
+
+test('R26 text size slider scales text, persists, and fits at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await setup(page, { onboarded: true })
+  await page.goto('/')
+  await page.getByTestId('tab-settings').click()
+  const slider = page.getByRole('slider', { name: 'Text Size' })
+  await expect(slider).toHaveValue('1')
+  await expect(page.getByTestId('text-size-value')).toHaveText('Default')
+  await slider.focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByTestId('text-size-value')).toHaveText('Largest')
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('20.8px')
+  expect((await readStore(page)).settings.textSize).toBe('largest')
+  await page.reload()
+  expect(await page.evaluate(() => document.documentElement.style.fontSize)).toBe('130%')
+  for (const t of ['today', 'games', 'decks', 'progress', 'settings']) {
+    await page.getByTestId(`tab-${t}`).click()
+    expect(await overflow(page), `${t} overflow at Largest`).toEqual([])
+  }
+  await page.getByRole('slider', { name: 'Text Size' }).fill('0')
+  await expect(page.getByTestId('text-size-value')).toHaveText('Small')
+  expect(await page.evaluate(() => document.documentElement.style.fontSize)).toBe('90%')
+})

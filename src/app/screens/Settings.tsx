@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { pickData, useStore, type Data, type Settings as SettingsT } from '../../store/store'
+import { pickData, TEXT_SIZES, textSizeIndex, useStore, type Data, type Settings as SettingsT } from '../../store/store'
 import { downloadBackup, parseBackup } from '../../lib/backup'
 import { Button, Card, SectionLabel, Sheet } from '../../ui/ui'
 import { Field } from './Decks'
@@ -43,6 +43,9 @@ export function Settings({ onAbout }: { onAbout: () => void }) {
       </Card>
 
       <SectionLabel>Display</SectionLabel>
+      <Card className="mb-3">
+        <TextSizeSlider value={textSizeIndex(settings.textSize)} onChange={(i) => setSettings({ textSize: TEXT_SIZES[i].id })} />
+      </Card>
       <Card>
         <div className="font-extrabold mb-2" id="motion-label">Reduce motion</div>
         <Segmented<SettingsT['reducedMotion']>
@@ -92,6 +95,27 @@ export function Settings({ onAbout }: { onAbout: () => void }) {
           <Button className="flex-1 !bg-bad" onClick={() => { resetAll(); setResetOpen(false) }} data-testid="reset-confirm">Delete Everything</Button>
         </div>
       </Sheet>
+    </div>
+  )
+}
+
+/** Native range input so it gets arrow keys, touch dragging and screen-reader support for free. */
+function TextSizeSlider({ value, onChange }: { value: number; onChange: (i: number) => void }) {
+  const last = TEXT_SIZES.length - 1
+  return (
+    <div data-testid="text-size">
+      <div className="flex items-baseline justify-between mb-2">
+        <label htmlFor="text-size-input" className="font-extrabold">Text Size</label>
+        <span className="text-sm font-extrabold text-accent" data-testid="text-size-value">{TEXT_SIZES[value].label}</span>
+      </div>
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="text-xs font-extrabold text-dim">A</span>
+        <input id="text-size-input" type="range" min={0} max={last} step={1} value={value}
+          aria-valuetext={TEXT_SIZES[value].label}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="flex-1 min-h-11 accent-accent cursor-pointer" />
+        <span aria-hidden="true" className="text-xl font-extrabold text-dim">A</span>
+      </div>
     </div>
   )
 }

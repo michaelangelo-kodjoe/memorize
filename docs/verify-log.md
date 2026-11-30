@@ -23,3 +23,10 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Second finding: the ghost tap hit the tab bar under Done → tabs guarded too.
 - typecheck, unit tests, build: pass. E2E: 18/18. p08 rerun: 0 issues.
 - R1–R25: all pass. Beta: 20/20 personas clean. The loop exits.
+
+## Iteration 4: 2026-11-30 (Text Size setting, owner request)
+- New R26: Text Size slider, 4 stops smallest first (90/100/115/130%). Sets root font size; rem UI scales. `textSize` optional in store, missing → Default (additive, no migration).
+- Unit: +2 (`store.test.ts`). E2E: 19/19 (new R26: keyboard to Largest, persists on reload, no overflow on 5 tabs at 320 px, fill to Small).
+- Manual (browser pane, 375 + 320 px, Largest): slider works by click; 5 tabs + 5 games no overflow. Tick labels under slider dropped: cramped at Largest, misaligned with stops. Value label shows current size.
+- Known: tab labels "Progress"/"Settings" touch at 320 px Largest. Already improvement #19, not built.
+- R1–R26: all pass.

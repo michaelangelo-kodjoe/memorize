@@ -32,6 +32,24 @@ export interface Settings {
   sessionLength: 2 | 3 | 5
   /** "system" follows the OS setting. */
   reducedMotion: 'system' | 'on' | 'off'
+  /** Added after v1. Older saved data has no value; read it with textScale(), which falls back to "default". */
+  textSize?: TextSize
+}
+
+export type TextSize = 'small' | 'default' | 'large' | 'largest'
+
+/** Text sizes, smallest first. The percent sets the root font size, so all rem-based text and spacing scale together. */
+export const TEXT_SIZES: { id: TextSize; label: string; percent: number }[] = [
+  { id: 'small', label: 'Small', percent: 90 },
+  { id: 'default', label: 'Default', percent: 100 },
+  { id: 'large', label: 'Large', percent: 115 },
+  { id: 'largest', label: 'Largest', percent: 130 },
+]
+
+/** Index into TEXT_SIZES for a stored value; unknown or missing values fall back to Default. */
+export function textSizeIndex(v: unknown): number {
+  const i = TEXT_SIZES.findIndex((t) => t.id === v)
+  return i < 0 ? 1 : i
 }
 
 export interface AreaStat {
