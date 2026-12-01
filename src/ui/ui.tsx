@@ -60,7 +60,7 @@ export function Sheet({ open, title, onClose, children }: { open: boolean; title
   }, [open])
   if (!open) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onClick={onClose}>
+    <div className="fixed inset-x-0 top-0 bottom-vp z-50 flex items-end sm:items-center justify-center bg-black/60" onClick={onClose}>
       <div
         ref={ref}
         role="dialog"

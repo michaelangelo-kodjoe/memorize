@@ -557,3 +557,27 @@ test('R36 flashcards join the daily workout on top of the games; "Not Today" doe
   expect(s.sessions[0].results).toHaveLength(3)
   expect(s.decks).toHaveLength(0)
 })
+
+test('R37 tab bar sits on the real bottom edge in iOS Home Screen mode', async ({ page }) => {
+  // Fake the iOS bug: the layout viewport (812) is shorter than the screen (874) by the status bar.
+  await page.setViewportSize({ width: 402, height: 812 })
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'standalone', { get: () => true })
+    Object.defineProperty(screen, 'width', { get: () => 402 })
+    Object.defineProperty(screen, 'height', { get: () => 874 })
+  })
+  await setup(page, { onboarded: true })
+  await page.goto('./')
+  const navBottom = () => page.locator('nav[aria-label="Main"]').evaluate((n) => n.getBoundingClientRect().bottom)
+  expect(await navBottom()).toBe(874)
+  await page.getByTestId('score-info').click()
+  const overlayBottom = await page.getByRole('dialog').evaluate((d) => d.parentElement!.getBoundingClientRect().bottom)
+  expect(overlayBottom).toBe(874)
+})
+
+test('R37 tab bar stays at bottom 0 in a normal browser tab', async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 812 })
+  await setup(page, { onboarded: true })
+  await page.goto('./')
+  expect(await page.locator('nav[aria-label="Main"]').evaluate((n) => n.getBoundingClientRect().bottom)).toBe(812)
+})

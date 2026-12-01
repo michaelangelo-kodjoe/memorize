@@ -113,3 +113,10 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Today label "N games + flashcards · about M min" (+3 min); moved to own line (it squeezed "/ 1000"). Settings note added.
 - R1, R17 updated (4 results, 6/3 chips). Unit +1, e2e R36 (+ overflow/targets at 320 on pick screen).
 - typecheck, unit 47/47, build, e2e 26/26: pass. R1–R36: all pass.
+
+## Iteration 16: iOS Home Screen bottom gap (R37)
+- Owner screenshot: Home Screen app, tab bar ~62pt above screen bottom (= status bar height). Layout viewport shorter than screen; fixed bottom:0 floats.
+- Sim taps dead, could not add to Home Screen in sim. Fix from screenshot evidence.
+- Fix: `src/lib/viewport.ts` measures screen minus layout height (iOS standalone only, capped 120px) into `--vp-gap`; nav + sheet overlay use `.bottom-vp`.
+- verify: typecheck ok, Vitest 52/52, build ok, Playwright 28/28 (new R37 x2: faked standalone 812 vs 874, normal tab).
+- Open: manual check on real iPhone Home Screen after deploy.

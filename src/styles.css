@@ -90,6 +90,8 @@
 .press { transition: transform 150ms ease-out, filter 150ms ease-out; }
 .press:active:not(:disabled) { transform: scale(0.96); filter: brightness(0.92); }
 
+/* Bottom edge of the real screen: 0 everywhere except iOS Home Screen mode with the short-viewport bug (lib/viewport.ts). */
+.bottom-vp { bottom: calc(-1 * var(--vp-gap, 0px)); }
 .safe-bottom { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 .safe-top { padding-top: max(12px, env(safe-area-inset-top)); }
 }
