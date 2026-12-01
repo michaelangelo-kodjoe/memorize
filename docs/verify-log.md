@@ -87,3 +87,9 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - First rule draft typed "About 62 mph." etc. (323 cards, unfair exact match) → tightened to 243.
 - Fail: R31 loop hit next batch study step; test now handles Got It.
 - typecheck, unit 45/45, build, e2e 24/24: pass. Manual 375 px: typed (typo accepted), think gate, Sure/Guess. R1–R33: all pass.
+
+## Iteration 12: 2026-11-30 (fact-check of all unchecked decks; owner request)
+- 4 research agents in parallel: life+digital, home+civics, more.ts, original world/science decks. 46 card fixes applied (life 12, digital 2, home 6, civics 7, more 12, starter.ts 7).
+- Notable: 2025–2030 Dietary Guidelines (Jan 2026) → added sugar "none recommended", fruit/veg servings; USPSTF BP every 3–5 yrs (18–39); lung screening 20 pack-yr; HSA now also bronze/catastrophic (2026); Cooling-Off $25/$130 + workplace/dorm; COBRA 20+ employees, 102%; No Surprises scope; Electoral College DC 3; impeachment majority / 2/3 present; Missouri ~200 mi longer; at-will all states but Montana; texting ban 49 + DC; Model T 1908 vs assembly line 1913; DNA/Franklin + Darwin/Wallace credit; capitals notes (Netherlands, Malaysia, Tanzania, Sri Lanka).
+- Caveat: many gov sites blocked fetch (403: nhtsa, fsis, fbi, AHA earlier). Agents marked most OK cards [unverified] = checked from knowledge, not fetched.
+- typecheck, unit 45/45, build, e2e 24/24: pass. R1–R33: all pass.
