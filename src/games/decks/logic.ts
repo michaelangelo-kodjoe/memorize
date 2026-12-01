@@ -38,10 +38,82 @@ export function choicesFor(card: Card, pool: Card[], rand: () => number = Math.r
     others.push(c.back)
   }
   if (others.length < CHOICES - 1) return null
+  // Wrong answers should look like the right one: same kind (with or without numbers, same unit) and similar length,
+  // so the right answer cannot be found by elimination alone.
+  const hasDigit = (t: string) => /\d/.test(t)
+  const unit = (t: string) => (t.match(/°F|%|\$|mph|miles|feet|inches|years?|grams?|cups?|days?|hours?/i)?.[0] ?? '').toLowerCase()
+  const shape = (t: string) => (hasDigit(t) !== hasDigit(card.back) ? 60 : 0) + (unit(t) !== unit(card.back) ? 20 : 0)
   const near = others
-    .map((t) => ({ t, d: Math.abs(t.length - card.back.length) + rand() * 8 }))
+    .map((t) => ({ t, d: shape(t) + Math.abs(t.length - card.back.length) + rand() * 8 }))
     .sort((a, b) => a.d - b.d)
-    .slice(0, Math.max(CHOICES - 1, 8))
-  const wrong = shuffle(near.map((x) => x.t), rand).slice(0, CHOICES - 1)
+  // Pick at random among the closest matches only: the best few plus any almost as close (up to 8).
+  const cutoff = near[CHOICES - 2].d + 12
+  const closest = near.filter((x, i) => i < CHOICES - 1 || (i < 8 && x.d <= cutoff))
+  const wrong = shuffle(closest.map((x) => x.t), rand).slice(0, CHOICES - 1)
   return shuffle([card.back, ...wrong], rand)
 }
+
+/** Lowercase, strip accents and punctuation, collapse spaces, drop a leading "the". */
+export function normalizeAnswer(t: string): string {
+  return t
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^the /, '')
+}
+
+/**
+ * Short answers are typed from memory instead of picked from choices: real recall that cannot be guessed.
+ * Only answers with one clear spelling qualify: a plain number ("206", "1-800-222-1222"), a single word ("Paris"),
+ * or a short name in Title Case ("Kuala Lumpur"). Phrases, ranges and approximate amounts ("About 62 mph") use choices,
+ * because there are too many fair ways to type them.
+ */
+export function isTypeable(back: string): boolean {
+  const t = back.trim().replace(/\.$/, '')
+  if (t.length === 0 || t.length > 24 || /[,()/?¿!;:]/.test(t)) return false
+  if (/^\d[\d\s.-]*$/.test(t)) return true
+  if (/\d/.test(t)) return false
+  const words = t.split(/\s+/)
+  if (words.length === 1) return true
+  return words.length <= 3 && words.every((w) => /^\p{Lu}/u.test(w))
+}
+
+function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)])
+  for (let j = 1; j <= b.length; j++) d[0][j] = j
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    }
+  }
+  return d[a.length][b.length]
+}
+
+/**
+ * Checks a typed answer. Accents, case and punctuation never matter. Small typos are forgiven
+ * (1 letter for answers of 5+ letters, 2 for 10+), but numbers must match exactly.
+ */
+export function checkTyped(input: string, back: string): 'exact' | 'close' | 'wrong' {
+  const a = normalizeAnswer(input)
+  const b = normalizeAnswer(back)
+  if (!a) return 'wrong'
+  if (a === b || a.replace(/ /g, '') === b.replace(/ /g, '')) return 'exact'
+  if (/\d/.test(b)) return 'wrong'
+  const near = (x: string, y: string) => {
+    const allowed = y.length >= 10 ? 2 : y.length >= 5 ? 1 : 0
+    return x === y || (allowed > 0 && editDistance(x, y) <= allowed)
+  }
+  if (near(a, b)) return 'close'
+  // Also accept the distinctive part of a name: "Mississippi" for "The Mississippi River", "Lincoln" for "Abraham Lincoln".
+  const words = b.split(' ')
+  const core = words.filter((w) => !GENERIC_WORDS.has(w)).join(' ')
+  const last = words.filter((w) => !GENERIC_WORDS.has(w)).at(-1) ?? ''
+  if (core && core !== b && near(a, core)) return 'close'
+  if (words.length >= 2 && last.length >= 4 && near(a, last)) return 'close'
+  return 'wrong'
+}
+
+/** Words that do not identify an answer on their own. */
+const GENERIC_WORDS = new Set(['river', 'lake', 'lakes', 'mountains', 'mount', 'city', 'canyon', 'ocean', 'sea', 'island', 'islands'])

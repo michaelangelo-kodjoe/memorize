@@ -3,7 +3,7 @@ import { Button } from '../../ui/ui'
 import { IconCheck, IconClose } from '../../ui/icons'
 import { dueCards, useStore } from '../../store/store'
 import { isLearning, type Rating } from '../../engine/srs'
-import { choicesFor, planSteps, type Step } from './logic'
+import { checkTyped, choicesFor, isTypeable, planSteps, type Step } from './logic'
 import { announce } from '../common'
 import type { GameProps } from '../common'
 
@@ -40,6 +40,11 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
   const [showBack, setShowBack] = useState(false)
   // Multiple choice: the answer the user tapped on this step, and a counter so choices reshuffle each step.
   const [picked, setPicked] = useState<string | null>(null)
+  // Think first: choices stay hidden until the user says they have an answer in mind.
+  const [thought, setThought] = useState(false)
+  // Typed recall: what the user typed and how it was judged (null until checked).
+  const [typed, setTyped] = useState('')
+  const [typedResult, setTypedResult] = useState<'exact' | 'close' | 'wrong' | null>(null)
   const [turn, setTurn] = useState(0)
   const firstLook = useRef(new Map<string, number>())
   const done = useRef(false)
@@ -55,7 +60,7 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
   const step = queue[0]
   const card = step && cards.find((c) => c.id === step.id)
   const choices = useMemo(
-    () => (card && step.mode === 'quiz' ? choicesFor(card, cards) : null),
+    () => (card && step.mode === 'quiz' && !isTypeable(card.back) ? choicesFor(card, cards) : null),
     // New choices for each step only, not when a rating updates the store.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [turn, card?.id, step?.mode],
@@ -76,6 +81,9 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
   const advance = (nextQ: Step[]) => {
     setShowBack(false)
     setPicked(null)
+    setThought(false)
+    setTyped('')
+    setTypedResult(null)
     setTurn((t) => t + 1)
     if (nextQ.length === 0) { setQueue([]); finish() } else setQueue(nextQ)
   }
@@ -101,14 +109,23 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
   const pick = (choice: string) => {
     if (picked !== null) return
     setPicked(choice)
-    announce(choice === card.back ? 'Correct.' : `Not quite. The answer is ${card.back}`)
+    announce(choice === card.back ? 'Correct. Did you know it, or guess?' : `Not quite. The answer is ${card.back}`)
   }
-  // A right pick counts as Good; a wrong pick counts as Again (the card comes back later and lowers accuracy).
-  const next = () => { if (picked !== null) rate(picked === card.back ? 'good' : 'again') }
+  // Right and sure = Good. Wrong, or right but guessed, = a miss: the card comes back later and lowers accuracy.
+  const confidence = (sure: boolean) => rate(sure ? 'good' : 'again')
+
+  const check = (giveUp = false) => {
+    if (typedResult !== null) return
+    const r = giveUp ? 'wrong' : checkTyped(typed, card.back)
+    setTypedResult(r)
+    announce(r === 'wrong' ? `Not quite. The answer is ${card.back}` : 'Correct.')
+  }
 
   const deckName = decks.find((d) => d.id === card.deckId)?.name
   const remaining = new Set(queue.map((x) => x.id)).size
   const study = step.mode === 'study'
+  const kind: 'typed' | 'choice' | 'self' = study ? 'self' : isTypeable(card.back) ? 'typed' : choices ? 'choice' : 'self'
+  const revealBack = study || showBack || (kind === 'typed' && typedResult !== null)
   return (
     <div data-testid="game-decks">
       <div className="flex justify-between text-sm text-dim font-bold mb-4">
@@ -120,9 +137,9 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
           New card: read it and remember the answer. You will be asked in a moment.
         </p>
       )}
-      <div className={`clay ${choices && !study ? 'min-h-36' : 'min-h-56'} p-5 flex flex-col items-center justify-center text-center mb-4`}>
+      <div className={`clay ${kind === 'choice' && thought ? 'min-h-36' : 'min-h-56'} p-5 flex flex-col items-center justify-center text-center mb-4`}>
         <div className="font-display text-xl font-semibold break-words max-w-full" data-testid="card-front">{card.front}</div>
-        {(showBack || study) && (
+        {revealBack && (
           <>
             <div className="w-16 h-px bg-line my-4" />
             <div className="text-lg font-bold text-facts break-words max-w-full whitespace-pre-wrap" data-testid="card-back">{card.back}</div>
@@ -131,31 +148,67 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
       </div>
       {study ? (
         <Button className="w-full h-14" onClick={gotIt} data-testid="got-it">Got It</Button>
-      ) : choices ? (
-        <div>
-          <div className="grid gap-2" role="group" aria-label="Choose the answer">
-            {choices.map((ch) => {
-              const right = ch === card.back
-              const state = picked === null ? '' : right ? '!bg-good text-on-accent' : ch === picked ? '!bg-bad text-on-accent' : 'opacity-60'
-              return (
-                <Button key={ch} variant="secondary" className={`w-full min-h-14 h-auto py-3 px-4 text-left justify-start whitespace-normal break-words flex items-center gap-2 ${state}`}
-                  onClick={() => pick(ch)} aria-disabled={picked !== null} data-testid="choice" data-correct={right}>
-                  <span className="flex-1">{ch}</span>
-                  {picked !== null && right && <IconCheck size={20} aria-label="Correct answer" />}
-                  {picked !== null && !right && ch === picked && <IconClose size={20} aria-label="Your answer" />}
-                </Button>
-              )
-            })}
-          </div>
-          {picked !== null && (
+      ) : kind === 'typed' ? (
+        <form onSubmit={(e) => { e.preventDefault(); check() }} data-testid="typed-form" data-answer={card.back}>
+          <label htmlFor="typed-answer" className="block text-sm font-extrabold text-dim mb-1">Type the answer from memory</label>
+          <input id="typed-answer" value={typed} onChange={(e) => setTyped(e.target.value)} readOnly={typedResult !== null}
+            autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="done"
+            className={`w-full min-h-14 rounded-2xl bg-black/30 border-2 px-4 text-lg font-bold outline-none ${
+              typedResult === null ? 'border-line focus:border-accent' : typedResult === 'wrong' ? 'border-bad' : 'border-good'}`}
+            data-testid="answer-input" />
+          {typedResult === null ? (
+            <div className="grid grid-cols-2 gap-2 mt-3">
+              <Button type="button" variant="secondary" className="h-14" onClick={() => check(true)} data-testid="answer-unknown">I Don't Know</Button>
+              <Button type="submit" className="h-14" disabled={!typed.trim()} data-testid="answer-check">Check</Button>
+            </div>
+          ) : (
             <>
-              <p className={`mt-3 font-extrabold ${picked === card.back ? 'text-good' : 'text-bad'}`} data-testid="choice-feedback">
-                {picked === card.back ? 'Correct!' : 'Not quite. This card will come back later.'}
+              <p className={`mt-3 font-extrabold ${typedResult === 'wrong' ? 'text-bad' : 'text-good'}`} data-testid="quiz-feedback">
+                {typedResult === 'exact' ? 'Correct!' : typedResult === 'close' ? 'Correct! Check the spelling above.' : 'Not quite. The answer is shown above. This card will come back later.'}
               </p>
-              <Button className="w-full h-14 mt-3" onClick={next} data-testid="choice-next">Next</Button>
+              <Button type="button" className="w-full h-14 mt-3" onClick={() => rate(typedResult === 'wrong' ? 'again' : 'good')} data-testid="quiz-next">Next</Button>
             </>
           )}
-        </div>
+        </form>
+      ) : kind === 'choice' && choices ? (
+        !thought ? (
+          <div>
+            <p className="text-sm font-bold text-dim mb-3" data-testid="think-hint">Think of the answer first. Then pick it from the choices.</p>
+            <Button className="w-full h-14" onClick={() => setThought(true)} data-testid="think-first">I Have an Answer in Mind</Button>
+          </div>
+        ) : (
+          <div>
+            <div className="grid gap-2" role="group" aria-label="Choose the answer">
+              {choices.map((ch) => {
+                const right = ch === card.back
+                const state = picked === null ? '' : right ? '!bg-good text-on-accent' : ch === picked ? '!bg-bad text-on-accent' : 'opacity-60'
+                return (
+                  <Button key={ch} variant="secondary" className={`w-full min-h-14 h-auto py-3 px-4 text-left justify-start whitespace-normal break-words flex items-center gap-2 ${state}`}
+                    onClick={() => pick(ch)} aria-disabled={picked !== null} data-testid="choice" data-correct={right}>
+                    <span className="flex-1">{ch}</span>
+                    {picked !== null && right && <IconCheck size={20} aria-label="Correct answer" />}
+                    {picked !== null && !right && ch === picked && <IconClose size={20} aria-label="Your answer" />}
+                  </Button>
+                )
+              })}
+            </div>
+            {picked !== null && (picked === card.back ? (
+              <>
+                <p className="mt-3 font-extrabold text-good" data-testid="quiz-feedback">Correct! Did you know it, or guess?</p>
+                <p className="text-sm text-dim font-semibold">Be honest: a guess brings the card back sooner so you really learn it.</p>
+                <div className="grid grid-cols-2 gap-2 mt-3">
+                  <Button variant="secondary" className="h-14" onClick={() => confidence(false)} data-testid="confidence-guess">I Guessed</Button>
+                  <Button className="h-14" onClick={() => confidence(true)} data-testid="confidence-sure">I Knew It</Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="mt-3 font-extrabold text-bad" data-testid="quiz-feedback">Not quite. This card will come back later.</p>
+                <Button className="w-full h-14 mt-3" onClick={() => rate('again')} data-testid="quiz-next">Next</Button>
+              </>
+            ))}
+          </div>
+        )
       ) : !showBack ? (
         <Button className="w-full h-14" onClick={() => setShowBack(true)} data-testid="show-answer">Show Answer</Button>
       ) : (

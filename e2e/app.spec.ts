@@ -115,9 +115,13 @@ test('R12 R3 decks: create, add, edit, delete, review, due later', async ({ page
   await expect(page.getByTestId('decks-due')).toHaveText('2 due')
   await page.getByTestId('review-due').click()
   await page.getByTestId('game-start').click()
+  // Short answers are typed from memory (R33).
   for (let i = 0; i < 2; i++) {
-    await page.getByTestId('show-answer').click()
-    await page.getByTestId('rate-good').click()
+    const answer = (await page.getByTestId('typed-form').getAttribute('data-answer'))!
+    await page.getByTestId('answer-input').fill(answer.toUpperCase())
+    await page.getByTestId('answer-check').click()
+    await expect(page.getByTestId('quiz-feedback')).toHaveText('Correct!')
+    await page.getByTestId('quiz-next').click()
   }
   await page.getByTestId('result-next').click()
   await page.getByTestId('summary-done').click()
@@ -394,7 +398,7 @@ test('R28 R29 decks guide and starter decks', async ({ page }) => {
   expect(await overflow(page)).toEqual([])
 })
 
-test('R31 R32 new cards: study first, then multiple-choice quiz; misses return and count', async ({ page }) => {
+test('R31 R32 R33 new cards: study first, think first, choose, sure or guess; misses return and count', async ({ page }) => {
   await setup(page, { onboarded: true })
   await page.goto('/')
   await page.getByTestId('tab-decks').click()
@@ -415,30 +419,45 @@ test('R31 R32 new cards: study first, then multiple-choice quiz; misses return a
     studied.push((await page.getByTestId('card-front').textContent())!)
     await page.getByTestId('got-it').click()
   }
-  // Then the same 5 are quizzed front-only, with 4 answer choices (R32).
+  // Then the same 5 are quizzed front-only. Long answers: think first, then 4 choices (R32, R33).
   await expect(page.getByTestId('card-back')).toHaveCount(0)
-  await expect(page.getByTestId('choice')).toHaveCount(4)
+  await expect(page.getByTestId('choice')).toHaveCount(0)
   const first = (await page.getByTestId('card-front').textContent())!
   expect(first).toBe(studied[0])
+  await page.getByTestId('think-first').click()
+  await expect(page.getByTestId('choice')).toHaveCount(4)
   // A wrong pick shows the right answer, and the card comes back a few cards later without a lapse.
   await page.locator('[data-testid="choice"][data-correct="false"]').first().click()
-  await expect(page.getByTestId('choice-feedback')).toContainText('come back later')
+  await expect(page.getByTestId('quiz-feedback')).toContainText('come back later')
   await expect(page.locator('[data-testid="choice"][data-correct="true"]')).toHaveClass(/bg-good/)
-  await page.getByTestId('choice-next').click()
+  await page.getByTestId('quiz-next').click()
+  const answerRight = async (sure: boolean) => {
+    await page.getByTestId('think-first').click()
+    await page.locator('[data-testid="choice"][data-correct="true"]').click()
+    await expect(page.getByTestId('quiz-feedback')).toContainText('Did you know it, or guess?')
+    await page.getByTestId(sure ? 'confidence-sure' : 'confidence-guess').click()
+  }
   const seen: string[] = []
   for (let i = 0; i < 5; i++) {
     const f = (await page.getByTestId('card-front').textContent())!
     seen.push(f)
     if (f === first) break
-    await page.locator('[data-testid="choice"][data-correct="true"]').click()
-    await expect(page.getByTestId('choice-feedback')).toHaveText('Correct!')
-    await page.getByTestId('choice-next').click()
+    await answerRight(true)
   }
   expect(seen).toContain(first)
   const s = await readStore(page)
   const missed = s.cards.find((c: { front: string }) => c.front === first)
   expect(missed.lapses).toBe(0)
   expect(missed.studied).toBe(true)
+  // Right but guessed counts as a miss: the card comes back again.
+  await answerRight(false)
+  let back = false
+  for (let i = 0; i < 12 && !back; i++) {
+    if (await page.getByTestId('got-it').count()) { await page.getByTestId('got-it').click(); continue }
+    if ((await page.getByTestId('card-front').textContent()) === first) back = true
+    else await answerRight(true)
+  }
+  expect(back).toBe(true)
   // Finish the review; the first wrong pick lowers accuracy below 100%.
   await playCurrentGame(page, 1)
   await playRunner(page, 1)
@@ -446,4 +465,34 @@ test('R31 R32 new cards: study first, then multiple-choice quiz; misses return a
   const acc = after.sessions.at(-1).results[0].accuracy
   expect(acc).toBeGreaterThan(0)
   expect(acc).toBeLessThan(1)
+})
+
+test('R33 short answers are typed from memory, with fair matching', async ({ page }) => {
+  await setup(page, { onboarded: true })
+  await page.goto('/')
+  await page.getByTestId('tab-decks').click()
+  await page.getByTestId('browse-starter').click()
+  await page.getByTestId('starter-deck').filter({ hasText: 'US State Capitals' }).getByTestId('starter-add').click()
+  await page.getByTestId('starter-back').click()
+  await page.getByTestId('review-due').click()
+  await page.getByTestId('game-start').click()
+  for (let i = 0; i < 5; i++) await page.getByTestId('got-it').click()
+  await expect(page.getByTestId('choice')).toHaveCount(0)
+  await expect(page.getByTestId('answer-input')).toBeFocused()
+  // Wrong: the answer is revealed and the card will return.
+  await page.getByTestId('answer-input').fill('Springfield, nope')
+  await page.getByTestId('answer-check').click()
+  await expect(page.getByTestId('quiz-feedback')).toContainText('Not quite')
+  await expect(page.getByTestId('card-back')).toBeVisible()
+  await page.getByTestId('quiz-next').click()
+  // Lowercase with a one-letter typo still counts.
+  const answer = (await page.getByTestId('typed-form').getAttribute('data-answer'))!
+  const typo = answer.length >= 5 ? answer.toLowerCase().slice(0, -1) : answer.toLowerCase()
+  await page.getByTestId('answer-input').fill(typo)
+  await page.getByTestId('answer-check').click()
+  await expect(page.getByTestId('quiz-feedback')).toContainText('Correct')
+  await page.getByTestId('quiz-next').click()
+  // "I Don't Know" reveals the answer and counts as a miss.
+  await page.getByTestId('answer-unknown').click()
+  await expect(page.getByTestId('quiz-feedback')).toContainText('Not quite')
 })

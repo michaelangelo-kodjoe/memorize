@@ -78,3 +78,12 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Fail 1: test read session before runner summary saved it; fixed by finishing via playCurrentGame + playRunner.
 - typecheck, unit 40/40, build, e2e 23/23: pass. Manual 375 px: long first-aid choices wrap, feedback visible; card shorter with choices so Next fits.
 - R1–R32: all pass.
+
+## Iteration 11: 2026-11-30 (recall hybrid; owner request after challenge)
+- Owner Q: stop guessing / fake "I know". Challenged own prior all-MC build (25% guess rate, recognition ≠ recall). Owner picked hybrid; long-answer learned cards = think-first + choices + Sure/Guess (not self-rating, which relies on honesty).
+- R33: typed recall for one-spelling answers (pure number, single word, ≤3-word Title Case name): 243/997 starter cards. Matching ignores case/accents/punctuation/"the", forgives 1–2 letter typos (not numbers), accepts distinctive name part ("Lincoln", "Mississippi"). "I Don't Know" = miss.
+- Long answers: "I Have an Answer in Mind" gate, then 4 choices; right pick asks "I Knew It" / "I Guessed"; guess = miss (returns, accuracy 0 for first try).
+- Choices now match answer shape (digits, unit) so wrong options are not giveaways (found in manual check: "It can spark…" offered for a °F question).
+- First rule draft typed "About 62 mph." etc. (323 cards, unfair exact match) → tightened to 243.
+- Fail: R31 loop hit next batch study step; test now handles Got It.
+- typecheck, unit 45/45, build, e2e 24/24: pass. Manual 375 px: typed (typo accepted), think gate, Sure/Guess. R1–R33: all pass.

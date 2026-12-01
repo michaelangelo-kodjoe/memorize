@@ -110,8 +110,8 @@ function HowDecksWork() {
     <ol className="list-decimal pl-5 space-y-2 text-sm text-dim font-semibold leading-relaxed" data-testid="decks-guide">
       <li><span className="text-ink font-extrabold">Pick a deck.</span> Add a ready-made starter deck (first aid, money, civics, tech safety, home and car, world facts, health and more), or make your own for anything you want to remember: names, a language, a speech.</li>
       <li><span className="text-ink font-extrabold">Learn new cards first.</span> A new card from a starter deck is shown with its answer. Read it, tap Got It, and a few cards later you are asked to recall it.</li>
-      <li><span className="text-ink font-extrabold">Try to recall.</span> Each card you have learned shows a question. Answer it in your head, then tap Show Answer.</li>
-      <li><span className="text-ink font-extrabold">Rate yourself honestly.</span> Again if you forgot, Hard, Good or Easy if you remembered.</li>
+      <li><span className="text-ink font-extrabold">Answer from memory.</span> Short answers, like a capital or a number, you type. For longer answers, think of the answer first, tap I Have an Answer in Mind, then pick it from 4 choices.</li>
+      <li><span className="text-ink font-extrabold">Be honest about guesses.</span> After a right pick, say whether you knew it or guessed. A guess, a wrong answer or I Don't Know brings the card back sooner and counts as a miss in your score.</li>
       <li><span className="text-ink font-extrabold">The app plans your reviews.</span> Cards you know come back after longer and longer gaps. Cards you forget come back soon. This is spaced repetition, one of the best-studied ways to remember for the long term.</li>
       <li><span className="text-ink font-extrabold">A few minutes a day.</span> Cards that are due join your daily workout automatically, so you never need to plan what to study.</li>
     </ol>

@@ -194,9 +194,18 @@ async function playDecks(page: Page, skill: Skill) {
   // Study steps show a Got It button; quiz steps show Show Answer then the ratings.
   for (;;) {
     if (await page.getByTestId('got-it').count()) { await page.getByTestId('got-it').click(); continue }
+    if (await page.getByTestId('think-first').count()) { await page.getByTestId('think-first').click(); continue }
     if (await page.getByTestId('choice').count()) {
-      await page.locator(`[data-testid="choice"][data-correct="${rand(skill)}"]`).first().click()
-      await page.getByTestId('choice-next').click()
+      const right = rand(skill)
+      await page.locator(`[data-testid="choice"][data-correct="${right}"]`).first().click()
+      await page.getByTestId(right ? 'confidence-sure' : 'quiz-next').click()
+      continue
+    }
+    if (await page.getByTestId('answer-input').count()) {
+      const answer = (await page.getByTestId('typed-form').getAttribute('data-answer')) ?? ''
+      await page.getByTestId('answer-input').fill(rand(skill) ? answer : 'zzz')
+      await page.getByTestId('answer-check').click()
+      await page.getByTestId('quiz-next').click()
       continue
     }
     if (!(await page.getByTestId('show-answer').count())) break

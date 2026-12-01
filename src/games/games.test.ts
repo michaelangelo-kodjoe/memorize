@@ -4,7 +4,7 @@ import * as grid from './grid-recall/logic'
 import * as nb from './nback/logic'
 import * as pf from './pair-flip/logic'
 import * as nt from './name-tag/logic'
-import { CHOICES, NEW_BATCH, choicesFor, planSteps } from './decks/logic'
+import { CHOICES, NEW_BATCH, checkTyped, choicesFor, isTypeable, planSteps } from './decks/logic'
 import { rng as rngSeed } from '../engine/util'
 import { newCard, type Card } from '../engine/srs'
 
@@ -120,10 +120,45 @@ describe('R32 answer choices', () => {
       for (const x of c) expect(pool.filter((p) => p.deckId === 'd').map((p) => p.back)).toContain(x)
     }
   })
+  it('prefers wrong answers of the same kind (numbers with numbers)', () => {
+    const mixed = [
+      ...['165°F', '145°F', '160°F', '40°F or below.'].map((b, i) => newCard(`t${i}`, 'k', `T${i}`, b, '2026-01-01')),
+      ...['It can spark and start a fire.', 'Use a lid.', 'Wash your hands.', 'Clean, separate, cook, chill.'].map((b, i) => newCard(`w${i}`, 'k', `W${i}`, b, '2026-01-01')),
+    ]
+    for (let s = 0; s < 20; s++) expect(choicesFor(mixed[0], mixed, rngSeed(s))!.every((c) => /\d/.test(c))).toBe(true)
+  })
   it('returns null when the deck has fewer than 3 other distinct answers', () => {
     const small = deck(3)
     expect(choicesFor(small[0], small)).toBeNull()
     const dupes = [...deck(2), { ...newCard('x', 'd', 'Qx', 'answer 1 ', '2026-01-01') }, { ...newCard('y', 'd', 'Qy', 'Answer 0', '2026-01-01') }]
     expect(choicesFor(dupes[0], dupes)).toBeNull()
+  })
+})
+
+describe('R33 typed answers', () => {
+  it('types short answers and uses choices for long ones', () => {
+    for (const t of ['Paris', 'Au', '206.', 'Kuala Lumpur', '1-800-222-1222', 'Mount Everest', 'Hola']) expect(isTypeable(t), t).toBe(true)
+    for (const t of ['Amigo (male) / Amiga (female)', 'Check the scene is safe, check whether they respond, and call 911.', 'About 62 mph.', '1215, in England.', '1914 to 1918', 'Help blood clot.', 'Washington, D.C.']) expect(isTypeable(t), t).toBe(false)
+  })
+  it('ignores case, accents, punctuation and a leading "the"', () => {
+    expect(checkTyped('buenos dias', 'Buenos días')).toBe('exact')
+    expect(checkTyped('washington dc', 'Washington, D.C.')).toBe('exact')
+    expect(checkTyped('pacific', 'The Pacific.')).toBe('exact')
+    expect(checkTyped(' 206 ', '206.')).toBe('exact')
+  })
+  it('forgives small typos but not wrong numbers or empty input', () => {
+    expect(checkTyped('Sacramnto', 'Sacramento')).toBe('close')
+    expect(checkTyped('Ottowa', 'Ottawa')).toBe('close')
+    expect(checkTyped('Au', 'Ag')).toBe('wrong')
+    expect(checkTyped('205', '206.')).toBe('wrong')
+    expect(checkTyped('', 'Paris')).toBe('wrong')
+    expect(checkTyped('London', 'Paris')).toBe('wrong')
+  })
+  it('accepts the distinctive part of a name', () => {
+    expect(checkTyped('Mississippi', 'The Mississippi River.')).toBe('close')
+    expect(checkTyped('Lincoln', 'Abraham Lincoln.')).toBe('close')
+    expect(checkTyped('Superior', 'Lake Superior.')).toBe('close')
+    expect(checkTyped('Abraham', 'Abraham Lincoln.')).toBe('wrong')
+    expect(checkTyped('City', 'Salt Lake City')).toBe('wrong')
   })
 })
