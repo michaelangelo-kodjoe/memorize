@@ -192,6 +192,8 @@ async function playNameTag(page: Page, skill: Skill) {
 
 async function playDecks(page: Page, skill: Skill) {
   // Study steps show a Got It button; quiz steps show Show Answer then the ratings.
+  // A user with no deck first picks a starter deck in the workout (R36).
+  if (await page.locator('[data-step="pick-deck"]').count()) await page.getByTestId('pick-deck').first().click()
   for (;;) {
     if (await page.getByTestId('got-it').count()) { await page.getByTestId('got-it').click(); continue }
     if (await page.getByTestId('think-first').count()) { await page.getByTestId('think-first').click(); continue }

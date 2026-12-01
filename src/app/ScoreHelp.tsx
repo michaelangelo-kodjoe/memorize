@@ -20,7 +20,7 @@ export function ScoreOutOf() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <span className="text-base font-extrabold text-dim">/ 1000</span>
+      <span className="text-base font-extrabold text-dim whitespace-nowrap">/ 1000</span>
       <button type="button" className="press w-11 h-11 shrink-0 -my-2 grid place-items-center rounded-full text-dim"
         aria-label="What is the Memory Score?" onClick={() => setOpen(true)} data-testid="score-info">
         <IconInfo size={20} />

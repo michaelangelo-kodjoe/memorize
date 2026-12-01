@@ -106,3 +106,10 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Back scrolled away on Starter Decks / deck detail. New sticky `BackBar`. Add button overlapped long deck names at 320 px + 130% text; row now wraps.
 - R35 + e2e + `overlaps()` helper. typecheck, unit 46/46, build, e2e 25/25: pass. Manual 375 + 320 px at 130%: back pinned, no overlap.
 - R1–R35: all pass.
+
+## Iteration 15: 2026-11-30 (flashcards in daily workout; owner request after challenge)
+- Challenged: no early reviews when nothing due. Owner chose: pick-a-deck step for users with no deck; flashcards on top of games.
+- R36: scheduler count = games only; 'decks' appended last when due > 0 or no deck. No deck: workout step lists 33 starter decks (one tap), learns 1 batch (5); "Not Today" = rounds 0, not counted. Decks + nothing due: skipped.
+- Today label "N games + flashcards · about M min" (+3 min); moved to own line (it squeezed "/ 1000"). Settings note added.
+- R1, R17 updated (4 results, 6/3 chips). Unit +1, e2e R36 (+ overflow/targets at 320 on pick screen).
+- typecheck, unit 47/47, build, e2e 26/26: pass. R1–R36: all pass.

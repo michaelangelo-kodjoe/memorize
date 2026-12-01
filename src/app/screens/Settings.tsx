@@ -41,6 +41,7 @@ export function Settings({ onAbout }: { onAbout: () => void }) {
           labelledBy="len-label" testId="session-length"
           options={[[2, '2 · 5 min'], [3, '3 · 10 min'], [5, '5 · 15 min']]}
           value={settings.sessionLength} onChange={(v) => setSettings({ sessionLength: v })} />
+        <p className="text-sm text-dim font-semibold mt-2">Flashcards are added on top of the games on days you have cards to learn or review.</p>
       </Card>
 
       <SectionLabel>Display</SectionLabel>

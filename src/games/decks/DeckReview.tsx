@@ -3,7 +3,7 @@ import { Button } from '../../ui/ui'
 import { IconCheck, IconClose } from '../../ui/icons'
 import { dueCards, useStore } from '../../store/store'
 import { isLearning, type Rating } from '../../engine/srs'
-import { checkTyped, choicesFor, isTypeable, planSteps, type Step } from './logic'
+import { NEW_BATCH, checkTyped, choicesFor, isTypeable, planSteps, type Step } from './logic'
 import { announce } from '../common'
 import type { GameProps } from '../common'
 
@@ -22,13 +22,60 @@ const CREDIT: Record<Rating, number> = { again: 0, hard: 0.5, good: 1, easy: 1 }
  * Review due flashcards. Missed cards come back later in this review.
  * onDone gets accuracy (share remembered on the first quiz of each card) and meta.reviewed.
  */
-export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) {
+export function DeckReview(props: GameProps & { deckId?: string }) {
+  const hasDecks = useStore((s) => s.decks.length > 0)
+  // A user with no deck picks a starter deck first; that first review then covers one batch of new cards.
+  const [picked, setPicked] = useState(false)
+  if (!hasDecks && !picked && !props.deckId) {
+    return <PickStarterDeck onPicked={() => setPicked(true)} onSkip={() => props.onDone({ finalLevel: 1, peakLevel: 1, accuracy: 0, rounds: 0, meta: { reviewed: 0 } })} />
+  }
+  return <Review {...props} limit={picked ? NEW_BATCH : MAX_PER_SESSION} />
+}
+
+/** One-tap choice of a starter deck, shown in the workout to a user who has no flashcards yet. */
+function PickStarterDeck({ onPicked, onSkip }: { onPicked: () => void; onSkip: () => void }) {
+  const addStarterDeck = useStore((s) => s.addStarterDeck)
+  const [content, setContent] = useState<typeof import('./starter') | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let live = true
+    import('./starter').then((m) => { if (live) setContent(m) }).catch(() => { if (live) setFailed(true) })
+    return () => { live = false }
+  }, [])
+  return (
+    <div data-testid="game-decks" data-step="pick-deck">
+      <h2 className="font-display text-2xl font-bold">Pick a Flashcard Deck</h2>
+      <p className="text-dim font-bold mt-1 mb-4">
+        Flashcards are part of your daily workout. Choose a topic to start with; you will learn {NEW_BATCH} cards today. You can add more decks any time in the Decks tab.
+      </p>
+      {failed && <p className="font-bold text-bad mb-4">Could not load the decks. Check your connection and try again.</p>}
+      {!content && !failed && <p className="text-dim font-bold" role="status">Loading…</p>}
+      {content && content.TOPICS.map((t) => (
+        <section key={t.id} className="mb-4">
+          <h3 className="text-xs font-extrabold tracking-[0.12em] uppercase text-dim mb-2">{t.name}</h3>
+          <div className="grid gap-2">
+            {content.STARTER_DECKS.filter((d) => d.topic === t.id).map((d) => (
+              <Button key={d.id} variant="secondary" className="w-full min-h-14 h-auto py-3 px-4 text-left justify-start whitespace-normal flex items-center gap-2"
+                onClick={() => { addStarterDeck(d); onPicked() }} data-testid="pick-deck">
+                <span className="flex-1 font-extrabold">{d.name}</span>
+                <span className="text-sm text-dim font-bold shrink-0">{d.cards.length} cards</span>
+              </Button>
+            ))}
+          </div>
+        </section>
+      ))}
+      <Button variant="secondary" className="w-full h-14 mt-2" onClick={onSkip} data-testid="pick-deck-skip">Not Today</Button>
+    </div>
+  )
+}
+
+function Review({ onDone, deckId, limit }: GameProps & { deckId?: string; limit: number }) {
   const cards = useStore((s) => s.cards)
   const decks = useStore((s) => s.decks)
   const rateCard = useStore((s) => s.rateCard)
   const markStudied = useStore((s) => s.markStudied)
   const initial = useMemo(
-    () => planSteps(dueCards(cards).filter((c) => !deckId || c.deckId === deckId).slice(0, MAX_PER_SESSION)),
+    () => planSteps(dueCards(cards).filter((c) => !deckId || c.deckId === deckId).slice(0, limit)),
     // Plan is fixed when the review starts.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],

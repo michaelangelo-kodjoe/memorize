@@ -84,8 +84,10 @@ describe('R1/R5 scheduler', () => {
   })
   it('includes due cards, last', () => {
     const p = pickWorkout({ day, count: 3, gamesByArea: games, lastTrained: {}, areaScores: {}, lastPlayed: {}, dueCards: 4 })
-    expect(p).toHaveLength(3)
-    expect(p[2]).toBe('decks')
+    // R36: flashcards come on top of the 3 games, last.
+    expect(p).toHaveLength(4)
+    expect(p[3]).toBe('decks')
+    expect(new Set(p.slice(0, 3).map((g) => AREA_OF[g])).size).toBe(3)
   })
   it('favours the stale area', () => {
     const p = pickWorkout({
@@ -108,8 +110,16 @@ describe('R1/R5 scheduler', () => {
   })
   it('2-game session with due cards still gets decks', () => {
     const p = pickWorkout({ day, count: 2, gamesByArea: games, lastTrained: {}, areaScores: {}, lastPlayed: {}, dueCards: 1 })
-    expect(p).toHaveLength(2)
-    expect(p).toContain('decks')
+    expect(p).toHaveLength(3)
+    expect(p.at(-1)).toBe('decks')
+  })
+  it('R36 adds flashcards for a user with no decks, and skips them when decks exist but nothing is due', () => {
+    const none = pickWorkout({ day, count: 3, gamesByArea: games, lastTrained: {}, areaScores: {}, lastPlayed: {}, dueCards: 0, hasDecks: false })
+    expect(none).toHaveLength(4)
+    expect(none.at(-1)).toBe('decks')
+    const caughtUp = pickWorkout({ day, count: 3, gamesByArea: games, lastTrained: {}, areaScores: {}, lastPlayed: {}, dueCards: 0, hasDecks: true })
+    expect(caughtUp).toHaveLength(3)
+    expect(caughtUp).not.toContain('decks')
   })
 })
 

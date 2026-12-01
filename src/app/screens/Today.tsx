@@ -16,6 +16,7 @@ export function useWorkoutPlan(): GameId[] {
   const areas = useStore((s) => s.areas)
   const games = useStore((s) => s.games)
   const cards = useStore((s) => s.cards)
+  const hasDecks = useStore((s) => s.decks.length > 0)
   const day = today()
   const due = dueCards(cards, day).length
   return useMemo(() => pickWorkout({
@@ -26,7 +27,8 @@ export function useWorkoutPlan(): GameId[] {
     areaScores: Object.fromEntries(AREAS.map((a) => [a, areas[a]?.score])),
     lastPlayed: Object.fromEntries(Object.entries(games).map(([k, v]) => [k, v?.lastPlayed])),
     dueCards: due,
-  }), [day, settings.sessionLength, areas, games, due])
+    hasDecks,
+  }), [day, settings.sessionLength, areas, games, due, hasDecks])
 }
 
 export function sinceLabel(last: string | undefined, day: string): string {
@@ -44,6 +46,15 @@ export function areaLevel(area: Area, games: Partial<Record<GameId, GameStat>>):
 }
 
 const MINUTES: Record<number, number> = { 2: 5, 3: 10, 5: 15 }
+/** Flashcards come on top of the games and add a few minutes. */
+const FLASHCARD_MINUTES = 3
+
+function workoutLabel(plan: GameId[]): string {
+  const games = plan.filter((g) => g !== 'decks').length
+  const cards = plan.includes('decks')
+  const min = (MINUTES[games] ?? games * 3) + (cards ? FLASHCARD_MINUTES : 0)
+  return `${games} games${cards ? ' + flashcards' : ''} · about ${min} min`
+}
 
 function greeting() {
   const h = new Date().getHours()
@@ -81,18 +92,15 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
       </div>
 
       <Card className="mt-5">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <div className="text-xs font-extrabold tracking-[0.12em] uppercase text-dim">Memory Score</div>
-            <div className="flex items-baseline gap-1.5">
-              <div className="font-display text-[3rem] leading-tight font-bold text-accent" data-testid="overall-score">{overall}</div>
-              <ScoreOutOf />
-            </div>
-          </div>
-          <div className="text-right text-sm text-dim font-bold">
-            {trainedToday ? 'Workout done today' : `${plan.length} games · about ${MINUTES[plan.length] ?? plan.length * 3} min`}
-          </div>
+        <div className="text-xs font-extrabold tracking-[0.12em] uppercase text-dim">Memory Score</div>
+        <div className="flex items-baseline gap-1.5">
+          <div className="font-display text-[3rem] leading-tight font-bold text-accent" data-testid="overall-score">{overall}</div>
+          <ScoreOutOf />
         </div>
+        {/* Own line, so a longer label ("3 games + flashcards") never squeezes the score. */}
+        <p className="text-sm text-dim font-bold mt-1" data-testid="workout-label">
+          {trainedToday ? 'Workout done today' : workoutLabel(plan)}
+        </p>
         <div className="flex flex-wrap gap-1.5 mt-3 mb-4" data-testid="plan-chips">
           {plan.map((g) => (
             <span key={g} className="text-sm font-bold px-2.5 py-1 rounded-full bg-black/25" style={{ color: AREA_INFO[GAMES[g].area].color }}>
