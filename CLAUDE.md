@@ -4,6 +4,7 @@ A mobile-first memory-training PWA (React + Vite + TypeScript). `README.md` cove
 
 ## Rules
 
+- **Challenge before building.** Do not simply agree with the owner. If a request has a weakness (it works against the app's goal of real memory improvement, conflicts with research or an earlier decision, adds risk, or has a better alternative), say so plainly with the reasoning and a recommendation **before** changing anything, then let the owner decide. Agree only when you actually agree, and say why.
 - **Ask first** when a request is ambiguous. The owner prefers clarifying questions to a wrong build.
 - **Verify loop:** every change goes through `npm run verify` (typecheck, Vitest, build, Playwright) plus manual checks in the browser pane, recorded in `docs/verify-log.md`. A change is done only when every requirement in `docs/requirements.md` passes. If the same requirement fails 5 rounds in a row, stop and report to the owner.
 - **New behaviour gets a requirement and a test.** A fixed bug gets a test (or a new R-item) so it cannot come back.
