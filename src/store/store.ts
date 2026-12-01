@@ -102,6 +102,8 @@ interface Actions {
   editCard: (id: string, front: string, back: string) => void
   deleteCard: (id: string) => void
   rateCard: (id: string, rating: Rating) => void
+  /** The user has seen this card with its answer (study step). Scheduling is unchanged. */
+  markStudied: (id: string) => void
   replaceAll: (d: Data) => void
   resetAll: () => void
 }
@@ -174,7 +176,7 @@ export const useStore = create<Store>()(
           while ((booked.get(addDays(day, offset)) ?? 0) >= STARTER_NEW_PER_DAY) offset++
           const due = addDays(day, offset)
           booked.set(due, (booked.get(due) ?? 0) + 1)
-          return newCard(uid(), id, front, back, due)
+          return { ...newCard(uid(), id, front, back, due), studied: false }
         })
         set((s) => ({
           decks: [...s.decks, { id, name: starter.name, created: Date.now(), starter: starter.id }],
@@ -187,6 +189,7 @@ export const useStore = create<Store>()(
       deleteCard: (id) => set((s) => ({ cards: s.cards.filter((c) => c.id !== id) })),
       rateCard: (id, rating) =>
         set((s) => ({ cards: s.cards.map((c) => (c.id === id ? review(c, rating, today()) : c)) })),
+      markStudied: (id) => set((s) => ({ cards: s.cards.map((c) => (c.id === id ? { ...c, studied: true } : c)) })),
       replaceAll: (d) => set({ ...emptyData(), ...d }),
       resetAll: () => set(emptyData()),
     }),

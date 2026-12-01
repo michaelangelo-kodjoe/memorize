@@ -191,7 +191,10 @@ async function playNameTag(page: Page, skill: Skill) {
 }
 
 async function playDecks(page: Page, skill: Skill) {
-  while (await page.getByTestId('show-answer').count()) {
+  // Study steps show a Got It button; quiz steps show Show Answer then the ratings.
+  for (;;) {
+    if (await page.getByTestId('got-it').count()) { await page.getByTestId('got-it').click(); continue }
+    if (!(await page.getByTestId('show-answer').count())) break
     await page.getByTestId('show-answer').click()
     await page.getByTestId(rand(skill) ? 'rate-good' : 'rate-again').click()
   }

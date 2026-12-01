@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useStore, dueCards } from '../../store/store'
 import { today } from '../../engine/dates'
-import type { Card as CardT } from '../../engine/srs'
+import { needsStudy, type Card as CardT } from '../../engine/srs'
 import { Button, Card, SectionLabel, Sheet } from '../../ui/ui'
 import { IconBack, IconCards, IconEdit, IconInfo, IconPlus, IconTrash } from '../../ui/icons'
 import { StarterDecks } from './StarterDecks'
@@ -108,8 +108,9 @@ export function Decks({ onReview, resetKey }: { onReview: () => void; resetKey?:
 function HowDecksWork() {
   return (
     <ol className="list-decimal pl-5 space-y-2 text-sm text-dim font-semibold leading-relaxed" data-testid="decks-guide">
-      <li><span className="text-ink font-extrabold">Pick a deck.</span> Add a ready-made starter deck (first aid, money, world facts, health and more), or make your own for anything you want to remember: names, a language, a speech.</li>
-      <li><span className="text-ink font-extrabold">Try to recall.</span> Each card shows a question. Answer it in your head, then tap Show Answer.</li>
+      <li><span className="text-ink font-extrabold">Pick a deck.</span> Add a ready-made starter deck (first aid, money, civics, tech safety, home and car, world facts, health and more), or make your own for anything you want to remember: names, a language, a speech.</li>
+      <li><span className="text-ink font-extrabold">Learn new cards first.</span> A new card from a starter deck is shown with its answer. Read it, tap Got It, and a few cards later you are asked to recall it.</li>
+      <li><span className="text-ink font-extrabold">Try to recall.</span> Each card you have learned shows a question. Answer it in your head, then tap Show Answer.</li>
       <li><span className="text-ink font-extrabold">Rate yourself honestly.</span> Again if you forgot, Hard, Good or Easy if you remembered.</li>
       <li><span className="text-ink font-extrabold">The app plans your reviews.</span> Cards you know come back after longer and longer gaps. Cards you forget come back soon. This is spaced repetition, one of the best-studied ways to remember for the long term.</li>
       <li><span className="text-ink font-extrabold">A few minutes a day.</span> Cards that are due join your daily workout automatically, so you never need to plan what to study.</li>
@@ -172,7 +173,10 @@ function DeckDetail({ id, onBack }: { id: string; onBack: () => void }) {
           <Card key={c.id} className="!p-0 flex items-stretch" data-testid="card-row">
             <button className="press flex-1 min-w-0 text-left p-3 min-h-11" onClick={() => openEditor(c)}>
               <span className="block font-extrabold truncate">{c.front}</span>
-              <span className="block text-sm text-dim font-semibold truncate">{c.back}</span>
+              {/* Ready-made cards keep their answer hidden until the user studies them in a review. */}
+              {needsStudy(c)
+                ? <span className="block text-sm text-dim font-semibold italic" data-testid="card-back-hidden">Answer shown when you study it</span>
+                : <span className="block text-sm text-dim font-semibold truncate">{c.back}</span>}
               <span className="block text-xs text-dim font-bold mt-0.5">{c.due <= day ? 'Due now' : `Next ${c.due}`}</span>
             </button>
             <button className="press min-w-11 px-3 grid place-items-center text-bad" aria-label={`Delete card ${c.front}`} onClick={() => setConfirmCard(c)} data-testid="card-delete">

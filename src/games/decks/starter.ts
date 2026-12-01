@@ -5,7 +5,13 @@
  * Keep ids stable: a user's added deck remembers which starter deck it came from.
  */
 
-export type Topic = 'safety' | 'money' | 'world' | 'science'
+import { CIVICS_DECKS } from './starter-decks/civics'
+import { DIGITAL_DECKS } from './starter-decks/digital'
+import { HOME_DECKS } from './starter-decks/home'
+import { LIFE_DECKS } from './starter-decks/life'
+import { MORE_CAPITALS, MORE_DECKS } from './starter-decks/more'
+
+export type Topic = 'safety' | 'money' | 'life' | 'digital' | 'home' | 'civics' | 'world' | 'science'
 
 export interface StarterDeck {
   id: string
@@ -18,11 +24,15 @@ export interface StarterDeck {
 export const TOPICS: { id: Topic; name: string }[] = [
   { id: 'safety', name: 'First Aid & Safety' },
   { id: 'money', name: 'Money Basics' },
+  { id: 'life', name: 'Life Admin & Rights' },
+  { id: 'digital', name: 'Digital Safety & Tech' },
+  { id: 'home', name: 'Home, Car & Kitchen' },
+  { id: 'civics', name: 'US Civics & Government' },
   { id: 'world', name: 'World Knowledge' },
   { id: 'science', name: 'Everyday Science & Health' },
 ]
 
-export const STARTER_DECKS: StarterDeck[] = [
+const BASE_DECKS: StarterDeck[] = [
   {
     id: 'first-aid',
     topic: 'safety',
@@ -142,7 +152,7 @@ export const STARTER_DECKS: StarterDeck[] = [
     id: 'world-capitals',
     topic: 'world',
     name: 'World Capitals',
-    blurb: 'Capital cities of 57 countries across every continent.',
+    blurb: 'Capital cities of 104 countries across every continent.',
     cards: ([
       ['France', 'Paris'], ['Germany', 'Berlin'], ['Italy', 'Rome'], ['Spain', 'Madrid'], ['Portugal', 'Lisbon'],
       ['the United Kingdom', 'London'], ['Ireland', 'Dublin'], ['the Netherlands', 'Amsterdam'], ['Belgium', 'Brussels'],
@@ -158,6 +168,7 @@ export const STARTER_DECKS: StarterDeck[] = [
       ['Bangladesh', 'Dhaka'], ['Thailand', 'Bangkok'], ['Vietnam', 'Hanoi'], ['the Philippines', 'Manila'], ['Malaysia', 'Kuala Lumpur'],
       ['Saudi Arabia', 'Riyadh'], ['Iran', 'Tehran'], ['the United Arab Emirates', 'Abu Dhabi'],
       ['Australia', 'Canberra'], ['New Zealand', 'Wellington'],
+      ...MORE_CAPITALS,
     ] as [string, string][]).map(([country, city]) => [`Capital of ${country}?`, city] as [string, string]),
   },
   {
@@ -325,3 +336,5 @@ export const STARTER_DECKS: StarterDeck[] = [
     ],
   },
 ]
+
+export const STARTER_DECKS: StarterDeck[] = [...BASE_DECKS, ...MORE_DECKS, ...LIFE_DECKS, ...DIGITAL_DECKS, ...HOME_DECKS, ...CIVICS_DECKS]

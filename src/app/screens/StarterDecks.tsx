@@ -63,15 +63,13 @@ export function StarterDecks({ onBack, onOpenDeck }: { onBack: () => void; onOpe
                   <p className="text-sm text-dim font-semibold mt-2">{d.blurb}</p>
                   <button className="press min-h-11 mt-1 text-sm font-extrabold text-facts" aria-expanded={open}
                     onClick={() => setPreview(open ? null : d.id)} data-testid="starter-preview">
-                    {open ? 'Hide Examples' : 'See Examples'}
+                    {open ? 'Hide Example Questions' : 'See Example Questions'}
                   </button>
                   {open && (
                     <ul className="space-y-2">
-                      {d.cards.slice(0, 3).map(([f, b], i) => (
-                        <li key={i} className="rounded-xl bg-black/25 p-3">
-                          <div className="font-extrabold">{f}</div>
-                          <div className="text-sm text-dim font-semibold mt-1">{b}</div>
-                        </li>
+                      {/* Questions only: showing answers here would spoil the cards before the user studies them. */}
+                      {d.cards.slice(0, 3).map(([f], i) => (
+                        <li key={i} className="rounded-xl bg-black/25 p-3 font-extrabold" data-testid="starter-example">{f}</li>
                       ))}
                     </ul>
                   )}

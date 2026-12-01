@@ -17,6 +17,22 @@ export interface Card {
   /** Day the card is next due, YYYY-MM-DD. */
   due: string
   created: number
+  /**
+   * Added after v1. false = a ready-made card the user has not seen yet: it is shown with its answer
+   * (study step) before it is ever quizzed. Missing (older data, cards the user wrote) counts as studied,
+   * because writing a card is already the study step.
+   */
+  studied?: boolean
+}
+
+/** A card still in its first learning pass: never recalled correctly and never forgotten. */
+export function isLearning(card: Card): boolean {
+  return card.reps === 0 && card.lapses === 0 && card.interval === 0
+}
+
+/** A ready-made card that must be studied (shown with its answer) before it is quizzed. */
+export function needsStudy(card: Card): boolean {
+  return card.studied === false && isLearning(card)
 }
 
 export function newCard(id: string, deckId: string, front: string, back: string, day: string): Card {

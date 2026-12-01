@@ -32,7 +32,7 @@ test('R21 all content works offline: starter decks, charts, bundled fonts', asyn
   // Starter decks were never opened online: their content must come from the precache.
   await page.getByTestId('tab-decks').click()
   await page.getByTestId('browse-starter').click()
-  await expect(page.getByTestId('starter-deck')).toHaveCount(9)
+  await expect(page.getByTestId('starter-deck')).toHaveCount(33)
   await page.getByTestId('starter-add').first().click()
   await expect(page.getByTestId('starter-open').first()).toBeVisible()
   await page.getByTestId('tab-progress').click()

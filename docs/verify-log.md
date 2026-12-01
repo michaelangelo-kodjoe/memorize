@@ -62,3 +62,12 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - `streakCalendar()` pure, unit +2. R18 e2e extended (sheet after 2 days; after gap current 0, best 2).
 - typecheck, unit 36/36, build, e2e 22/22: pass. Manual 375 px: sheet renders, calendar correct for seeded days.
 - R1–R30: all pass.
+
+## Iteration 9: 2026-11-30 (≈1,000 cards, 8 topics, study-before-quiz; owner request)
+- Examples in library: questions only (no answers). R28 updated.
+- Content: 33 decks, 997 cards, 8 topics (new: Life Admin & Rights, Digital Safety & Tech, Home Car & Kitchen, US Civics & Government). Files in `src/games/decks/starter-decks/`. US-first wording. Not yet fact-checked by agent (first aid + money were, iteration 7).
+- Research agent (testing effect, pretesting, feedback, successive relearning, Anki/SuperMemo/Memrise/Quizlet/RemNote): study-then-test supported for unseen pre-made facts. Design adopted: study step (front+back, Got It) for unseen starter cards; batches of 5; quiz after batch; learning miss requeued 3 later, no lapse/ease penalty; criterion 1 correct then SM-2; user-written cards skip study. Skipped: optional "guess first" toggle and setting (not needed now).
+- Data: optional `Card.studied` (false only for new starter cards; missing = studied). Additive. Unstudied answers hidden in deck card list.
+- R31 + unit (planSteps) + e2e. Fail 1: R21 offline test still expected 9 decks; updated to 33.
+- Size: starter chunk 97.6 KB raw / 38.4 KB gzip (was 22.5 / 9.8). Precache 1.12 MB total. Still loaded only when library opens; precached for offline.
+- typecheck, unit 38/38, build, e2e 23/23: pass. Manual 375 px: study screen, then front-only quiz. R1–R31: all pass.

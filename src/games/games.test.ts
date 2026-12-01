@@ -4,6 +4,8 @@ import * as grid from './grid-recall/logic'
 import * as nb from './nback/logic'
 import * as pf from './pair-flip/logic'
 import * as nt from './name-tag/logic'
+import { NEW_BATCH, planSteps } from './decks/logic'
+import { newCard, type Card } from '../engine/srs'
 
 describe('R7 number span', () => {
   it('length grows with level, backward after 10', () => {
@@ -85,5 +87,22 @@ describe('R11 name tag', () => {
     const o = nt.nameOptions(p, 3)
     expect(o).toContain(p[3].name)
     expect(new Set(o).size).toBe(o.length)
+  })
+})
+
+describe('R31 deck review plan', () => {
+  const mk = (id: string, studied?: boolean, reps = 0): Card => ({ ...newCard(id, 'd', id, id, '2026-01-01'), studied, reps, interval: reps ? 3 : 0 })
+  it('quizzes learned and user-written cards directly', () => {
+    expect(planSteps([mk('a'), mk('b', true), mk('c', false, 2)])).toEqual([
+      { id: 'a', mode: 'quiz' }, { id: 'b', mode: 'quiz' }, { id: 'c', mode: 'quiz' },
+    ])
+  })
+  it('studies new ready-made cards in batches of 5, then quizzes each batch', () => {
+    const fresh = Array.from({ length: 7 }, (_, i) => mk(`n${i}`, false))
+    const steps = planSteps(fresh)
+    expect(steps.map((x) => `${x.mode[0]}${x.id}`)).toEqual([
+      'sn0', 'sn1', 'sn2', 'sn3', 'sn4', 'qn0', 'qn1', 'qn2', 'qn3', 'qn4', 'sn5', 'sn6', 'qn5', 'qn6',
+    ])
+    expect(NEW_BATCH).toBe(5)
   })
 })

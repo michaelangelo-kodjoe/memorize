@@ -360,13 +360,15 @@ test('R28 R29 decks guide and starter decks', async ({ page }) => {
   await page.getByTestId('tab-decks').click()
   await expect(page.getByTestId('decks-guide')).toContainText('spaced repetition')
   await page.getByTestId('browse-starter').click()
-  await expect(page.getByTestId('starter-deck')).toHaveCount(9)
-  for (const t of ['First Aid & Safety', 'Money Basics', 'World Knowledge', 'Everyday Science & Health']) {
+  await expect(page.getByTestId('starter-deck')).toHaveCount(33)
+  for (const t of ['First Aid & Safety', 'Money Basics', 'Life Admin & Rights', 'Digital Safety & Tech', 'Home, Car & Kitchen', 'US Civics & Government', 'World Knowledge', 'Everyday Science & Health']) {
     await expect(page.getByTestId('screen-starter')).toContainText(t)
   }
   const firstAid = page.getByTestId('starter-deck').filter({ hasText: 'First Aid Basics' })
   await firstAid.getByTestId('starter-preview').click()
-  await expect(firstAid.locator('li')).toHaveCount(3)
+  await expect(firstAid.getByTestId('starter-example')).toHaveCount(3)
+  // Examples show questions only, never answers.
+  await expect(firstAid).not.toContainText('call 911')
   await firstAid.getByTestId('starter-add').click()
   await expect(firstAid.getByTestId('starter-open')).toBeVisible()
   const s = await readStore(page)
@@ -390,4 +392,48 @@ test('R28 R29 decks guide and starter decks', async ({ page }) => {
   await page.getByTestId('tab-today').click()
   await expect(page.getByTestId('plan-chips')).toContainText('My Decks')
   expect(await overflow(page)).toEqual([])
+})
+
+test('R31 new ready-made cards: study with answer first, then quiz until recalled', async ({ page }) => {
+  await setup(page, { onboarded: true })
+  await page.goto('/')
+  await page.getByTestId('tab-decks').click()
+  await page.getByTestId('browse-starter').click()
+  await page.getByTestId('starter-deck').filter({ hasText: 'Money Basics' }).getByTestId('starter-add').click()
+  await page.getByTestId('starter-open').first().click()
+  // Deck view hides answers of cards not studied yet.
+  await expect(page.getByTestId('card-back-hidden')).toHaveCount(31)
+  await page.getByTestId('tab-decks').click()
+  await page.getByTestId('review-due').click()
+  const intro = page.getByRole('button', { name: /^(Start|Begin|Play)/ })
+  if (await intro.count()) await intro.first().click()
+  // First batch: 5 study steps, each showing the answer with Got It.
+  const studied: string[] = []
+  for (let i = 0; i < 5; i++) {
+    await expect(page.getByTestId('study-label')).toBeVisible()
+    await expect(page.getByTestId('card-back')).toBeVisible()
+    studied.push((await page.getByTestId('card-front').textContent())!)
+    await page.getByTestId('got-it').click()
+  }
+  // Then the same 5 are quizzed front-only.
+  await expect(page.getByTestId('show-answer')).toBeVisible()
+  await expect(page.getByTestId('card-back')).toHaveCount(0)
+  const first = (await page.getByTestId('card-front').textContent())!
+  expect(first).toBe(studied[0])
+  // Missing a learning card brings it back a few cards later, without counting as a lapse.
+  await page.getByTestId('show-answer').click()
+  await page.getByTestId('rate-again').click()
+  const seen: string[] = []
+  for (let i = 0; i < 4; i++) {
+    const f = (await page.getByTestId('card-front').textContent())!
+    seen.push(f)
+    if (f === first) break
+    await page.getByTestId('show-answer').click()
+    await page.getByTestId('rate-good').click()
+  }
+  expect(seen).toContain(first)
+  const s = await readStore(page)
+  const missed = s.cards.find((c: { front: string }) => c.front === first)
+  expect(missed.lapses).toBe(0)
+  expect(missed.studied).toBe(true)
 })
