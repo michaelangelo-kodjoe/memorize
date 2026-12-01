@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
-import { IconClose } from './icons'
+import { IconBack, IconClose } from './icons'
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
 
@@ -86,6 +86,22 @@ export function ProgressBar({ value, color = 'var(--color-accent)', label }: { v
   return (
     <div className="h-2 rounded-full bg-black/30 overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
       <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${pct}%`, background: color }} />
+    </div>
+  )
+}
+
+/**
+ * Back button that stays at the top of the screen while a long page scrolls.
+ * It covers the notch area when stuck (padding) without adding space at the top of the page (matching negative margin).
+ */
+export function BackBar({ label, onBack, testId }: { label: string; onBack: () => void; testId?: string }) {
+  return (
+    <div className="sticky top-0 z-20 -mx-4 px-4 bg-bg/95 backdrop-blur-sm"
+      style={{ paddingTop: 'env(safe-area-inset-top)', marginTop: 'calc(-1 * env(safe-area-inset-top))' }}
+      data-testid="back-bar">
+      <button className="press min-h-11 -ml-2 pr-3 flex items-center gap-1 text-dim font-extrabold" onClick={onBack} data-testid={testId}>
+        <IconBack size={20} /> {label}
+      </button>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { overflow, playCurrentGame, playRunner, readStore, runWorkout, setDayOffset, setup, smallTargets } from './helpers'
+import { overflow, overlaps, playCurrentGame, playRunner, readStore, runWorkout, setDayOffset, setup, smallTargets } from './helpers'
 
 const errors: string[] = []
 test.beforeEach(async ({ page }) => {
@@ -495,4 +495,36 @@ test('R33 short answers are typed from memory, with fair matching', async ({ pag
   // "I Don't Know" reveals the answer and counts as a miss.
   await page.getByTestId('answer-unknown').click()
   await expect(page.getByTestId('quiz-feedback')).toContainText('Not quite')
+})
+
+test('R35 back stays reachable on long screens (starter decks, deck detail) at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await setup(page, { onboarded: true })
+  await page.goto('/')
+  await page.getByTestId('tab-decks').click()
+  await page.getByTestId('browse-starter').click()
+  await expect(page.getByTestId('starter-deck')).toHaveCount(33)
+  expect(await overflow(page)).toEqual([])
+  // Long deck names never run under the Add button, even with the largest text.
+  await page.evaluate(() => { document.documentElement.style.fontSize = '130%' })
+  expect(await overflow(page)).toEqual([])
+  expect(await overlaps(page, '[data-testid="starter-deck"]', '[data-testid="starter-name"]', '[data-testid="starter-add"]')).toEqual([])
+  await page.evaluate(() => { document.documentElement.style.fontSize = '' })
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  const back = page.getByTestId('starter-back')
+  const box = (await back.boundingBox())!
+  expect(box.y).toBeGreaterThanOrEqual(0)
+  expect(box.y).toBeLessThan(60)
+  // Add a deck from the bottom, open it, scroll its long card list, and go back.
+  await page.getByTestId('starter-add').last().click()
+  await page.getByTestId('starter-open').last().click()
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  const deckBack = (await page.getByTestId('deck-back').boundingBox())!
+  expect(deckBack.y).toBeLessThan(60)
+  await page.getByTestId('deck-back').click()
+  await expect(page.getByTestId('screen-decks')).toBeVisible()
+  await page.getByTestId('browse-starter').click()
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await back.click()
+  await expect(page.getByTestId('screen-decks')).toBeVisible()
 })

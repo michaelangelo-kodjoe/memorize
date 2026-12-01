@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useStore, dueCards } from '../../store/store'
 import { today } from '../../engine/dates'
 import { needsStudy, type Card as CardT } from '../../engine/srs'
-import { Button, Card, SectionLabel, Sheet } from '../../ui/ui'
-import { IconBack, IconCards, IconEdit, IconInfo, IconPlus, IconTrash } from '../../ui/icons'
+import { BackBar, Button, Card, SectionLabel, Sheet } from '../../ui/ui'
+import { IconCards, IconEdit, IconInfo, IconPlus, IconTrash } from '../../ui/icons'
 import { StarterDecks } from './StarterDecks'
 
 function plural(n: number, one: string, many = one + 's') { return `${n} ${n === 1 ? one : many}` }
@@ -151,9 +151,7 @@ function DeckDetail({ id, onBack }: { id: string; onBack: () => void }) {
 
   return (
     <div data-testid="deck-detail">
-      <button className="press min-h-11 -ml-2 pr-3 flex items-center gap-1 text-dim font-bold" onClick={onBack}>
-        <IconBack /> Decks
-      </button>
+      <BackBar label="Decks" onBack={onBack} testId="deck-back" />
       <div className="flex items-center justify-between gap-2">
         <h1 tabIndex={-1} ref={h1Ref} className="font-display text-3xl font-bold truncate outline-none">{deck.name}</h1>
         <button className="press min-h-11 min-w-11 grid place-items-center text-dim" aria-label="Rename deck" onClick={() => { setDeckName(deck.name); setRenameOpen(true) }}>

@@ -55,3 +55,8 @@ Source: 4 AI testers (A Pat, first-timer; B Jordan, flashcards; C Sam, gamer; D 
 
 ## Open
 - Progress "peak" vs current level confusion (A): wording changed to "Now Lv X · peak Lv Y"; deeper fix in improvements.
+
+## Bug 32 (owner, live site): Starter Decks back unreachable; long names under Add
+- Repro: Decks > Browse Starter Decks > scroll down. Back scrolled off top (1,484 px up). Deck detail same. At 320 px + Largest text, "Emergency Preparedness" ran under Add.
+- Fix: sticky `BackBar` (ui.tsx) on Starter Decks + deck detail; header row wraps so Add drops below long names.
+- Guard: R35 e2e (scroll to bottom, back top < 60 px and clickable; no overflow; name/Add no overlap at 130%).

@@ -101,3 +101,8 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - `docs/card-sources.json`: per-card URL + note where partial. R34 + unit test: every starter card must have a source.
 - Caveat: many sources are Wikipedia (cited claims) or search snippets where gov sites 403'd; partial notes kept in file.
 - typecheck, unit 46/46, build, e2e 24/24: pass. R1–R34: all pass.
+
+## Iteration 14: 2026-11-30 (bug 32: sticky back, deck name overlap)
+- Back scrolled away on Starter Decks / deck detail. New sticky `BackBar`. Add button overlapped long deck names at 320 px + 130% text; row now wraps.
+- R35 + e2e + `overlaps()` helper. typecheck, unit 46/46, build, e2e 25/25: pass. Manual 375 + 320 px at 130%: back pinned, no overlap.
+- R1–R35: all pass.

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { STARTER_NEW_PER_DAY, useStore } from '../../store/store'
 import type { StarterDeck, Topic } from '../../games/decks/starter'
-import { Button, Card, SectionLabel } from '../../ui/ui'
-import { IconBack, IconCheck, IconPlus } from '../../ui/icons'
+import { BackBar, Button, Card, SectionLabel } from '../../ui/ui'
+import { IconCheck, IconPlus } from '../../ui/icons'
 
 type Content = { STARTER_DECKS: StarterDeck[]; TOPICS: { id: Topic; name: string }[] }
 
@@ -24,9 +24,7 @@ export function StarterDecks({ onBack, onOpenDeck }: { onBack: () => void; onOpe
 
   return (
     <div data-testid="screen-starter">
-      <button className="press -ml-2 min-h-11 px-2 flex items-center gap-1 font-extrabold text-dim" onClick={onBack} data-testid="starter-back">
-        <IconBack size={20} /> Decks
-      </button>
+      <BackBar label="Decks" onBack={onBack} testId="starter-back" />
       <h1 ref={h1Ref} tabIndex={-1} className="font-display text-3xl font-bold outline-none">Starter Decks</h1>
       <p className="text-dim font-bold mt-1">
         Ready-made cards on things worth knowing. Add a deck and its cards join your reviews, {STARTER_NEW_PER_DAY} new cards a day.
@@ -45,9 +43,10 @@ export function StarterDecks({ onBack, onOpenDeck }: { onBack: () => void; onOpe
               const open = preview === d.id
               return (
                 <Card key={d.id} data-testid="starter-deck">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="font-display text-lg font-semibold">{d.name}</div>
+                  {/* Wraps: with long names or large text, the Add button drops below the name instead of covering it. */}
+                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+                    <div className="min-w-[9rem] flex-1 break-words">
+                      <div className="font-display text-lg font-semibold" data-testid="starter-name">{d.name}</div>
                       <div className="text-sm text-dim font-bold">{d.cards.length} cards</div>
                     </div>
                     {added ? (

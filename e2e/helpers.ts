@@ -271,3 +271,16 @@ export async function smallTargets(page: Page) {
     return bad
   })
 }
+
+/** Pairs of visible elements inside `selector` whose boxes overlap (text running under a button). */
+export async function overlaps(page: Page, selector: string, a: string, b: string) {
+  return page.evaluate(({ selector, a, b }) => {
+    const bad: string[] = []
+    document.querySelectorAll(selector).forEach((root, i) => {
+      const x = root.querySelector(a)?.getBoundingClientRect()
+      const y = root.querySelector(b)?.getBoundingClientRect()
+      if (x && y && x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom) bad.push(`#${i}`)
+    })
+    return bad
+  }, { selector, a, b })
+}
