@@ -15,7 +15,7 @@ Testers:
 3. **Name Tag: allow 1 mistake per clean round, and shorten study time at higher levels.** Today a clean round needs every answer right (up to 11 of 11). Study time is 3.5 s per person, which is 28 s with 8 people. *(C)*
 4. **Name Tag: more distinct faces.** Add more hair styles, face shapes and features. Tester C saw two people with similar light skin and no hair that looked almost the same, and two people who both had white beards. *(C, A)*
 5. **Memory Score weighting.** Level makes up 75% of the score, so accuracy barely shows: one perfect level-1 play scored 344. The overall score also averages only the areas you have trained, so a single strong area makes it look high. Proposal: change the weighting to 60% level and 40% accuracy, and count areas you have never trained as 0 after the first week. *(C)*
-6. **Explain Memory Score.** Show "out of 1000" with a one-line explanation on Today and on the workout summary. *(A)*
+6. **[Built 2026-11-30, owner request]** **Explain Memory Score.** Show "out of 1000" with a one-line explanation on Today and on the workout summary. *(A)*
 7. **N-Back pacing.** Level 1 (2.5 s per tile) is slow, and 3 blocks take about 2.5 minutes, the longest game by far. Proposal: start at 2.1 s per tile, use 2 blocks for beginners, and go straight into the block with one Start button. *(A, C)*
 8. **Number Span intro.** Show the "type them backward" step only once you are near level 11; at level 1 it is irrelevant and worrying. *(A)*
 9. **Name Tag variety.** Name Tag showed up in three workouts in a row, because it is the only game in its area. Proposal: add a second Names & Faces game, or let workouts skip an area every other day. *(A)*

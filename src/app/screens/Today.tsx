@@ -1,3 +1,4 @@
+import { ScoreOutOf } from '../ScoreHelp'
 import { useMemo } from 'react'
 import { useStore, dueCards, type GameStat } from '../../store/store'
 import { AREAS, AREA_INFO, type Area, type GameId } from '../../engine/types'
@@ -79,7 +80,10 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
         <div className="flex items-end justify-between gap-3">
           <div>
             <div className="text-xs font-extrabold tracking-[0.12em] uppercase text-dim">Memory Score</div>
-            <div className="font-display text-[3rem] leading-tight font-bold text-accent" data-testid="overall-score">{overall}</div>
+            <div className="flex items-baseline gap-1.5">
+              <div className="font-display text-[3rem] leading-tight font-bold text-accent" data-testid="overall-score">{overall}</div>
+              <ScoreOutOf />
+            </div>
           </div>
           <div className="text-right text-sm text-dim font-bold">
             {trainedToday ? 'Workout done today' : `${plan.length} games · about ${MINUTES[plan.length] ?? plan.length * 3} min`}

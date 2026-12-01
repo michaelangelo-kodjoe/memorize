@@ -1,3 +1,4 @@
+import { ScoreOutOf } from './ScoreHelp'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { GAMES } from '../games/registry'
@@ -172,7 +173,10 @@ export function Runner({ plan, kind, rounds, onExit }: {
                 </div>
                 <Card className="mt-5 text-center">
                   <div className="text-xs font-extrabold tracking-[0.12em] uppercase text-dim">Memory Score</div>
-                  <div className="font-display text-[3rem] leading-tight font-bold text-accent" data-testid="summary-score">{session.overall}</div>
+                  <div className="flex items-baseline justify-center gap-1.5">
+                    <div className="font-display text-[3rem] leading-tight font-bold text-accent" data-testid="summary-score">{session.overall}</div>
+                    <ScoreOutOf />
+                  </div>
                 </Card>
               </>
             )}

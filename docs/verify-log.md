@@ -37,3 +37,13 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - typecheck, unit 32/32, build, e2e 19/19: pass.
 - Manual (375 px): thumb sits on line at Default, Large, Largest. Lines visible both sides.
 - R1–R26: all pass.
+
+## Iteration 6: 2026-11-30 (score help, starter decks, decks guide; owner request)
+- R27: "/ 1000" + info sheet on Today and summary; same text in About. Improvement #6 marked built.
+- R28: 9 starter decks, 265 cards, 4 topics. Lazy chunk. Add = copy once, "Added" after. 10 new/day shared across all starter decks (first try was per deck: all 9 = 90 due day 1; fixed).
+- R29: empty Decks shows 5-step guide + Browse Starter Decks; How Decks Work link once decks exist.
+- Fail 1: R20 info button 39 px wide at 320 (flex shrink). Fix: shrink-0.
+- typecheck, unit 34/34, build, e2e 21/21: pass.
+- Manual (375 px): score sheet, guide, library, examples, review card with long answer all render.
+- Size: starter chunk 22.5 KB raw / 9.8 KB gzip. Main bundle +2 KB gzip. Stored: ~240 B per added card (all 9 decks = 63 KB of ~5 MB localStorage).
+- R1–R29: all pass.

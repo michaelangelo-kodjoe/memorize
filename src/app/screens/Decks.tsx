@@ -3,7 +3,8 @@ import { useStore, dueCards } from '../../store/store'
 import { today } from '../../engine/dates'
 import type { Card as CardT } from '../../engine/srs'
 import { Button, Card, SectionLabel, Sheet } from '../../ui/ui'
-import { IconBack, IconEdit, IconPlus, IconTrash } from '../../ui/icons'
+import { IconBack, IconCards, IconEdit, IconInfo, IconPlus, IconTrash } from '../../ui/icons'
+import { StarterDecks } from './StarterDecks'
 
 function plural(n: number, one: string, many = one + 's') { return `${n} ${n === 1 ? one : many}` }
 
@@ -13,7 +14,9 @@ export function Decks({ onReview, resetKey }: { onReview: () => void; resetKey?:
   const addDeck = useStore((s) => s.addDeck)
   const [openDeck, setOpenDeck] = useState<string | null>(null)
   // Tapping the Decks tab again returns to the deck list.
-  useEffect(() => { setOpenDeck(null) }, [resetKey])
+  const [library, setLibrary] = useState(false)
+  const [helpOpen, setHelpOpen] = useState(false)
+  useEffect(() => { setOpenDeck(null); setLibrary(false) }, [resetKey])
   const [newOpen, setNewOpen] = useState(false)
   const [name, setName] = useState('')
   const day = today()
@@ -22,11 +25,19 @@ export function Decks({ onReview, resetKey }: { onReview: () => void; resetKey?:
   if (openDeck && decks.some((d) => d.id === openDeck)) {
     return <DeckDetail id={openDeck} onBack={() => setOpenDeck(null)} />
   }
+  if (library) {
+    return <StarterDecks onBack={() => setLibrary(false)} onOpenDeck={(id) => { setLibrary(false); setOpenDeck(id) }} />
+  }
 
   return (
     <div data-testid="screen-decks">
       <h1 className="font-display text-3xl font-bold">Decks</h1>
-      <p className="text-dim font-bold mt-1">Your own flashcards, spaced out so you review just before you forget.</p>
+      <p className="text-dim font-bold mt-1">Flashcards for real-life facts, spaced out so you review just before you forget.</p>
+      {decks.length > 0 && (
+        <button className="press min-h-11 -mb-2 flex items-center gap-1.5 text-sm font-extrabold text-facts" onClick={() => setHelpOpen(true)} data-testid="decks-help">
+          <IconInfo size={18} /> How Decks Work
+        </button>
+      )}
 
       <Card className="mt-5 flex items-center justify-between gap-3">
         <div>
@@ -38,9 +49,12 @@ export function Decks({ onReview, resetKey }: { onReview: () => void; resetKey?:
 
       <SectionLabel>Your Decks</SectionLabel>
       {decks.length === 0 && (
-        <Card className="text-center !py-8" data-testid="decks-empty">
-          <p className="font-extrabold mb-1">No decks yet</p>
-          <p className="text-sm text-dim font-semibold mb-4">Make one for names of people you meet, a new language, phone numbers or a speech.</p>
+        <Card data-testid="decks-empty">
+          <p className="font-display text-lg font-semibold mb-2">How Decks Work</p>
+          <HowDecksWork />
+          <Button className="w-full mt-4 flex items-center justify-center gap-2" onClick={() => setLibrary(true)} data-testid="browse-starter">
+            <IconCards size={20} /> Browse Starter Decks
+          </Button>
         </Card>
       )}
       <div className="space-y-3">
@@ -64,6 +78,15 @@ export function Decks({ onReview, resetKey }: { onReview: () => void; resetKey?:
       <Button variant="secondary" className="w-full mt-3 flex items-center justify-center gap-2" onClick={() => { setName(''); setNewOpen(true) }} data-testid="new-deck">
         <IconPlus size={20} /> New Deck
       </Button>
+      {decks.length > 0 && (
+        <Button variant="secondary" className="w-full mt-3 flex items-center justify-center gap-2" onClick={() => setLibrary(true)} data-testid="browse-starter">
+          <IconCards size={20} /> Starter Decks
+        </Button>
+      )}
+
+      <Sheet open={helpOpen} title="How Decks Work" onClose={() => setHelpOpen(false)}>
+        <HowDecksWork />
+      </Sheet>
 
       <Sheet open={newOpen} title="New Deck" onClose={() => setNewOpen(false)}>
         <form onSubmit={(e) => {
@@ -78,6 +101,19 @@ export function Decks({ onReview, resetKey }: { onReview: () => void; resetKey?:
         </form>
       </Sheet>
     </div>
+  )
+}
+
+/** First-time guide to flashcards and spaced repetition. */
+function HowDecksWork() {
+  return (
+    <ol className="list-decimal pl-5 space-y-2 text-sm text-dim font-semibold leading-relaxed" data-testid="decks-guide">
+      <li><span className="text-ink font-extrabold">Pick a deck.</span> Add a ready-made starter deck (first aid, money, world facts, health and more), or make your own for anything you want to remember: names, a language, a speech.</li>
+      <li><span className="text-ink font-extrabold">Try to recall.</span> Each card shows a question. Answer it in your head, then tap Show Answer.</li>
+      <li><span className="text-ink font-extrabold">Rate yourself honestly.</span> Again if you forgot, Hard, Good or Easy if you remembered.</li>
+      <li><span className="text-ink font-extrabold">The app plans your reviews.</span> Cards you know come back after longer and longer gaps. Cards you forget come back soon. This is spaced repetition, one of the best-studied ways to remember for the long term.</li>
+      <li><span className="text-ink font-extrabold">A few minutes a day.</span> Cards that are due join your daily workout automatically, so you never need to plan what to study.</li>
+    </ol>
   )
 }
 
