@@ -41,7 +41,7 @@ Each requirement has a pass condition and a check method. The verify loop (see `
 |---|---|---|---|
 | R19 | Small screens | No horizontal overflow on any screen at 320 px and 375 px wide. | e2e |
 | R20 | Touch targets | Every button and tappable control is at least 44 × 44 px. | e2e |
-| R21 | Offline / PWA | The production build has a web manifest and a service worker. After the first load, the app loads and plays offline. | e2e (preview build) |
+| R21 | Offline / PWA | The production build has a web manifest and a service worker that precaches every file the app needs, including the starter deck content, the Progress charts and the fonts (bundled with the app, not loaded from a font service). After the first load the whole app works offline, including screens never opened online, and it makes no network requests outside its own site. The same holds when the app is served from a GitHub Pages sub-path such as /Memorize/. The app asks the browser to keep its storage persistent. | e2e (preview build) |
 | R22 | No errors | No console errors or uncaught exceptions during a full workout, a deck review, or a visit to every tab. | e2e |
 | R23 | Reduced motion | With `prefers-reduced-motion: reduce`, decorative animations are off. Game timing still works. | manual |
 | R24 | Build health | `npm run typecheck`, `npm test` and `npm run build` all pass with no errors. | script |

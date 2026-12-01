@@ -360,7 +360,7 @@ test('R28 R29 decks guide and starter decks', async ({ page }) => {
   const s = await readStore(page)
   expect(s.decks).toHaveLength(1)
   expect(s.decks[0].starter).toBe('first-aid')
-  expect(s.cards).toHaveLength(32)
+  expect(s.cards).toHaveLength(37)
   const dues = s.cards.map((c: { due: string }) => c.due).sort()
   expect(dues.filter((d: string) => d === dues[0])).toHaveLength(10)
   // A second deck shares the same 10-a-day limit instead of adding 10 more today.
@@ -369,7 +369,7 @@ test('R28 R29 decks guide and starter decks', async ({ page }) => {
   const perDay = new Map<string, number>()
   for (const c of s2.cards as { due: string }[]) perDay.set(c.due, (perDay.get(c.due) ?? 0) + 1)
   expect(Math.max(...perDay.values())).toBe(10)
-  expect(perDay.size).toBe(Math.ceil((32 + 30) / 10))
+  expect(perDay.size).toBe(Math.ceil((37 + 31) / 10))
   await page.getByTestId('starter-back').click()
   await expect(page.getByTestId('decks-due')).toHaveText('10 due')
   await page.getByTestId('decks-help').click()

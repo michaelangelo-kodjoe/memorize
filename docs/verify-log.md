@@ -47,3 +47,12 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Manual (375 px): score sheet, guide, library, examples, review card with long answer all render.
 - Size: starter chunk 22.5 KB raw / 9.8 KB gzip. Main bundle +2 KB gzip. Stored: ~240 B per added card (all 9 decks = 63 KB of ~5 MB localStorage).
 - R1–R29: all pass.
+
+## Iteration 7: 2026-11-30 (offline audit, US fact-check; owner request)
+- Offline audit: precache already had starter chunk + Progress chunk. Gaps: fonts from Google CDN (runtime cache only, unseen weights fall back offline; third-party request), no persistent-storage request (Safari may evict localStorage after 7 days unused unless on Home Screen).
+- Fix: bundle Nunito + Fredoka via @fontsource (Latin subset, 7 woff2, precached); Google Fonts links + runtimeCaching removed; `navigator.storage.persist()` on start. Precache 23 entries, 1.04 MB.
+- R21 extended + new e2e: offline, never-opened starter library loads 9 decks, add works, Progress renders, both fonts loaded, 0 external requests.
+- Manual: BASE=/Memorize/ build served at sub-path, offline: onboarding, games, starter decks (9), Progress, icons, manifest all OK, 0 external requests.
+- Fact-check (research agent, US sources: AHA 2025, Red Cross, CDC, NFPA, NWS, Ready.gov, CFPB, FTC, FDIC, myFICO): 35 card fixes applied (infant CPR + infant choking now thumbs/heel of hand per AHA 2025; heat stroke 103°F; burns 10–20 min; flood 12 in; kit 1 gal/day; 15-15 rule; 911 / Poison Control throughout). +7 cards: 911/text, Poison Control, BE FAST, tourniquet, naloxone, 988, FDIC. Caveat: AHA pages blocked fetch; agent used AHA newsroom + 2025 update PDF; some items from standard guidance not re-fetched.
+- US wording all decks: spelling, imperial-first units, °F first, US Dietary Guidelines/MyPlate replace WHO figures, US date format. 272 cards.
+- typecheck, unit 34/34, build, e2e 22/22: pass. R1–R29: all pass.
