@@ -224,7 +224,7 @@ const BEHAVIORS: Record<string, (c: Ctx) => Promise<void>> = {
   'bad-imports': async ({ page, log }) => {
     await toTab(page, 'settings')
     const before = JSON.stringify(await readStore(page))
-    for (const [name, body] of [['empty.json', ''], ['arr.json', '[]'], ['other.json', '{"app":"liftlog","data":{}}'], ['partial.json', '{"app":"memorize","data":{"sessions":[],"decks":[],"cards":[]}}'],
+    for (const [name, body] of [['empty.json', ''], ['arr.json', '[]'], ['other.json', '{"app":"otherapp","data":{}}'], ['partial.json', '{"app":"memorize","data":{"sessions":[],"decks":[],"cards":[]}}'],
       ['weird.json', '{"app":"memorize","data":{"sessions":"x","decks":[],"cards":[],"profile":{},"settings":{}}}'],
       ['nulls.json', '{"app":"memorize","data":{"sessions":[null],"decks":[],"cards":[{"id":1}],"profile":{},"settings":{}}}']] as const) {
       await page.getByTestId('import-file').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(body) })

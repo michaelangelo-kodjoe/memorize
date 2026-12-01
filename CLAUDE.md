@@ -1,6 +1,6 @@
 # Memorize: notes for every session
 
-A mobile-first memory-training PWA (React + Vite + TypeScript). `README.md` covers the product; this file covers how to work on it. The owner also builds Lift Log (`~/Documents/Workout App`); many conventions carry over from there.
+A mobile-first memory-training PWA (React + Vite + TypeScript) for US users: quick daily memory games plus ready-made and personal flashcard decks. `README.md` covers the product; this file covers how to work on it.
 
 ## Rules
 
