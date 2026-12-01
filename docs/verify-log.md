@@ -120,3 +120,9 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Fix: `src/lib/viewport.ts` measures screen minus layout height (iOS standalone only, capped 120px) into `--vp-gap`; nav + sheet overlay use `.bottom-vp`.
 - verify: typecheck ok, Vitest 52/52, build ok, Playwright 28/28 (new R37 x2: faked standalone 812 vs 874, normal tab).
 - Open: manual check on real iPhone Home Screen after deploy.
+
+## Iteration 17: gap over-corrected (R37)
+- Owner screenshot after iter 16: tab bar cut off at bottom. documentElement.clientHeight ≠ where fixed bottom:0 lands on iOS (gap read ~117 vs real ~62).
+- Fix: measure with hidden fixed bottom:0 probe; re-measure at 300ms, 1s, pageshow, visibilitychange.
+- verify: typecheck ok, Vitest 52/52, build ok, Playwright 28/28.
+- Open: real-iPhone check. Lift Log uses plain bottom:0 with same meta tags; cause of the difference unknown.
