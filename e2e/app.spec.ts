@@ -191,7 +191,7 @@ test('R17 session length changes workout size; reset needs confirm', async ({ pa
   expect((await readStore(page)).settings.sessionLength).toBe(2)
 })
 
-test('R18 streak counts days and resets after a gap', async ({ page }) => {
+test('R18 R30 streak counts days, resets after a gap, and shows details', async ({ page }) => {
   test.setTimeout(120_000)
   await setup(page, { onboarded: true, scale: 0.05 })
   await page.goto('/')
@@ -204,9 +204,21 @@ test('R18 streak counts days and resets after a gap', async ({ page }) => {
   }
   await page.getByTestId('tab-today').click()
   await expect(page.getByTestId('streak')).toContainText('2')
+  // R30: the badge opens streak details.
+  await page.getByTestId('streak').click()
+  await expect(page.getByTestId('streak-current')).toHaveText('2')
+  await expect(page.getByTestId('streak-best')).toHaveText('2')
+  await expect(page.getByTestId('streak-status')).toContainText('You trained today')
+  await expect(page.getByTestId('streak-day')).toHaveCount(28)
+  await expect(page.locator('[data-testid=streak-day][data-trained=true]')).toHaveCount(2)
+  await page.keyboard.press('Escape')
   await setDayOffset(page, 3)
   await page.reload()
   await expect(page.getByTestId('streak')).toContainText('0')
+  await page.getByTestId('streak').click()
+  await expect(page.getByTestId('streak-current')).toHaveText('0')
+  await expect(page.getByTestId('streak-best')).toHaveText('2')
+  await expect(page.getByTestId('streak-status')).toContainText('start a new streak')
 })
 
 for (const width of [320, 375]) {

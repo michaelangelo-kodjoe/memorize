@@ -3,7 +3,7 @@ import { startStair, stepStair } from './staircase'
 import { newCard, review, isDue } from './srs'
 import { pickWorkout } from './scheduler'
 import { nextAreaScore, overallScore, perfFromPlay, perfFromReview } from './scoring'
-import { currentStreak, trainStreak } from './streak'
+import { currentStreak, streakCalendar, trainStreak } from './streak'
 import { addDays, daysBetween } from './dates'
 import type { Area, GameId } from './types'
 
@@ -148,5 +148,24 @@ describe('R18 streak', () => {
   })
   it('daysBetween across months', () => {
     expect(daysBetween('2026-01-31', '2026-02-01')).toBe(1)
+  })
+})
+
+describe('R30 streak calendar', () => {
+  it('shows 4 Sunday-to-Saturday weeks ending with this week', () => {
+    // 2026-11-30 is a Monday.
+    const cells = streakCalendar(new Set(['2026-11-29', '2026-11-30', '2026-11-01']), '2026-11-30')
+    expect(cells).toHaveLength(28)
+    expect(cells[0].day).toBe('2026-11-08')
+    expect(new Date(2026, 10, 8).getDay()).toBe(0)
+    expect(cells[27].day).toBe('2026-12-05')
+    expect(cells.filter((c) => c.trained).map((c) => c.day)).toEqual(['2026-11-29', '2026-11-30'])
+    expect(cells.find((c) => c.isToday)?.day).toBe('2026-11-30')
+    expect(cells.filter((c) => c.future)).toHaveLength(5)
+  })
+  it('starts on today when today is Sunday', () => {
+    const cells = streakCalendar(new Set(), '2026-11-29')
+    expect(cells[21].day).toBe('2026-11-29')
+    expect(cells.filter((c) => c.future)).toHaveLength(6)
   })
 })

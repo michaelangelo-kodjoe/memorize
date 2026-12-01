@@ -1,5 +1,6 @@
+import { StreakSheet } from '../StreakSheet'
 import { ScoreOutOf } from '../ScoreHelp'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useStore, dueCards, type GameStat } from '../../store/store'
 import { AREAS, AREA_INFO, type Area, type GameId } from '../../engine/types'
 import { pickWorkout } from '../../engine/scheduler'
@@ -56,6 +57,7 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
   const cards = useStore((s) => s.cards)
   const sessions = useStore((s) => s.sessions)
   const streakData = useStore((s) => s.streak)
+  const [streakOpen, setStreakOpen] = useState(false)
   const day = today()
   const plan = useWorkoutPlan()
   const due = dueCards(cards, day).length
@@ -71,9 +73,11 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
           <p className="text-dim font-bold">{greeting()}{profile.name ? `, ${profile.name}` : ''}</p>
           <h1 className="font-display text-3xl font-bold">Today</h1>
         </div>
-        <div className="clay-raised px-3 min-h-11 flex items-center gap-1.5 font-extrabold" data-testid="streak" role="img" aria-label={`${streak} day streak`}>
+        <button type="button" className="press clay-raised px-3 min-h-11 min-w-11 flex items-center gap-1.5 font-extrabold" data-testid="streak"
+          aria-label={`${streak} day streak. Show details`} onClick={() => setStreakOpen(true)}>
           <IconFlame size={20} className={streak > 0 ? 'text-accent' : 'text-dim'} /> {streak}
-        </div>
+        </button>
+        <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />
       </div>
 
       <Card className="mt-5">

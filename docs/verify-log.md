@@ -56,3 +56,9 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Fact-check (research agent, US sources: AHA 2025, Red Cross, CDC, NFPA, NWS, Ready.gov, CFPB, FTC, FDIC, myFICO): 35 card fixes applied (infant CPR + infant choking now thumbs/heel of hand per AHA 2025; heat stroke 103°F; burns 10–20 min; flood 12 in; kit 1 gal/day; 15-15 rule; 911 / Poison Control throughout). +7 cards: 911/text, Poison Control, BE FAST, tourniquet, naloxone, 988, FDIC. Caveat: AHA pages blocked fetch; agent used AHA newsroom + 2025 update PDF; some items from standard guidance not re-fetched.
 - US wording all decks: spelling, imperial-first units, °F first, US Dietary Guidelines/MyPlate replace WHO figures, US date format. 272 cards.
 - typecheck, unit 34/34, build, e2e 22/22: pass. R1–R29: all pass.
+
+## Iteration 8: 2026-11-30 (streak details; owner request)
+- R30: streak badge now button. Sheet: current, best, status line, 4-week Sun–Sat calendar (trained = accent + check, today ringed, future faded), how streaks work.
+- `streakCalendar()` pure, unit +2. R18 e2e extended (sheet after 2 days; after gap current 0, best 2).
+- typecheck, unit 36/36, build, e2e 22/22: pass. Manual 375 px: sheet renders, calendar correct for seeded days.
+- R1–R30: all pass.
