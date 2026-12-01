@@ -70,7 +70,7 @@ export function App() {
           {tab === 'progress' && <Suspense fallback={<p className="text-dim font-bold">Loading…</p>}><Progress /></Suspense>}
           {tab === 'settings' && <Settings onAbout={() => setAboutOpen(true)} />}
         </main>
-        <nav className="fixed bottom-vp inset-x-0 z-30 bg-panel/95 backdrop-blur border-t border-line safe-bottom" aria-label="Main">
+        <nav className="fixed bottom-0 inset-x-0 z-30 bg-panel/95 backdrop-blur border-t border-line safe-bottom" aria-label="Main">
           <div className="max-w-md mx-auto grid grid-cols-5">
             {TABS.map(({ id, label, Icon }) => (
               <button key={id} onClick={(e) => {

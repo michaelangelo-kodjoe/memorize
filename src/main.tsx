@@ -12,13 +12,12 @@ import '@fontsource/fredoka/latin-700.css'
 import './styles.css'
 import { App } from './app/App'
 import { ErrorBoundary } from './app/ErrorBoundary'
-import { watchViewportGap } from './lib/viewport'
 
 // Silent background update: the new version is picked up on the next launch.
 registerSW({ immediate: true })
 
-// Keep the tab bar on the real bottom edge in iOS Home Screen mode (see lib/viewport.ts).
-watchViewportGap()
+// Older iOS home-screen apps report navigator.standalone but not the display-mode media query.
+if ((navigator as Navigator & { standalone?: boolean }).standalone) document.documentElement.classList.add('ios-standalone')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

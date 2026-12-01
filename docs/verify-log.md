@@ -126,3 +126,9 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Fix: measure with hidden fixed bottom:0 probe; re-measure at 300ms, 1s, pageshow, visibilitychange.
 - verify: typecheck ok, Vitest 52/52, build ok, Playwright 28/28.
 - Open: real-iPhone check. Lift Log uses plain bottom:0 with same meta tags; cause of the difference unknown.
+
+## Iteration 18: Lift Log viewport approach (R37)
+- Probe fix failed on real iPhone (same problem). Dropped JS gap hack (viewport.ts removed).
+- Copied Lift Log: body min-height calc(100lvh + 1px) so every screen scrolls (short page = iOS resizes viewport); nav plain bottom:0; --edge 20px top clearance in standalone (+ ios-standalone class); BackBar uses --edge.
+- verify: typecheck ok, Vitest 47/47, build ok, Playwright 27/27 (R37 rewritten: scrollHeight > inner on 3 tabs, nav bottom = 812).
+- Open: real-iPhone check.

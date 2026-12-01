@@ -60,7 +60,7 @@ export function Sheet({ open, title, onClose, children }: { open: boolean; title
   }, [open])
   if (!open) return null
   return (
-    <div className="fixed inset-x-0 top-0 bottom-vp z-50 flex items-end sm:items-center justify-center bg-black/60" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onClick={onClose}>
       <div
         ref={ref}
         role="dialog"
@@ -97,7 +97,7 @@ export function ProgressBar({ value, color = 'var(--color-accent)', label }: { v
 export function BackBar({ label, onBack, testId }: { label: string; onBack: () => void; testId?: string }) {
   return (
     <div className="sticky top-0 z-20 -mx-4 px-4 bg-bg/95 backdrop-blur-sm"
-      style={{ paddingTop: 'env(safe-area-inset-top)', marginTop: 'calc(-1 * env(safe-area-inset-top))' }}
+      style={{ paddingTop: 'calc(env(safe-area-inset-top) + var(--edge))', marginTop: 'calc(-1 * (env(safe-area-inset-top) + var(--edge)))' }}
       data-testid="back-bar">
       <button className="press min-h-11 -ml-2 pr-3 flex items-center gap-1 text-dim font-extrabold" onClick={onBack} data-testid={testId}>
         <IconBack size={20} /> {label}
