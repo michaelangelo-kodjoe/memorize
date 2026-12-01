@@ -4,7 +4,8 @@ import * as grid from './grid-recall/logic'
 import * as nb from './nback/logic'
 import * as pf from './pair-flip/logic'
 import * as nt from './name-tag/logic'
-import { NEW_BATCH, planSteps } from './decks/logic'
+import { CHOICES, NEW_BATCH, choicesFor, planSteps } from './decks/logic'
+import { rng as rngSeed } from '../engine/util'
 import { newCard, type Card } from '../engine/srs'
 
 describe('R7 number span', () => {
@@ -104,5 +105,25 @@ describe('R31 deck review plan', () => {
       'sn0', 'sn1', 'sn2', 'sn3', 'sn4', 'qn0', 'qn1', 'qn2', 'qn3', 'qn4', 'sn5', 'sn6', 'qn5', 'qn6',
     ])
     expect(NEW_BATCH).toBe(5)
+  })
+})
+
+describe('R32 answer choices', () => {
+  const deck = (n: number, deckId = 'd') => Array.from({ length: n }, (_, i) => ({ ...newCard(`${deckId}${i}`, deckId, `Q${i}`, `Answer ${i}`, '2026-01-01') }))
+  it('gives the right answer plus 3 different wrong ones from the same deck', () => {
+    const pool = [...deck(10), ...deck(10, 'other')]
+    for (let s = 0; s < 20; s++) {
+      const c = choicesFor(pool[3], pool, rngSeed(s))!
+      expect(c).toHaveLength(CHOICES)
+      expect(c).toContain('Answer 3')
+      expect(new Set(c).size).toBe(4)
+      for (const x of c) expect(pool.filter((p) => p.deckId === 'd').map((p) => p.back)).toContain(x)
+    }
+  })
+  it('returns null when the deck has fewer than 3 other distinct answers', () => {
+    const small = deck(3)
+    expect(choicesFor(small[0], small)).toBeNull()
+    const dupes = [...deck(2), { ...newCard('x', 'd', 'Qx', 'answer 1 ', '2026-01-01') }, { ...newCard('y', 'd', 'Qy', 'Answer 0', '2026-01-01') }]
+    expect(choicesFor(dupes[0], dupes)).toBeNull()
   })
 })

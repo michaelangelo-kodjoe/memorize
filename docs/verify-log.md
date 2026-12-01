@@ -71,3 +71,10 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - R31 + unit (planSteps) + e2e. Fail 1: R21 offline test still expected 9 decks; updated to 33.
 - Size: starter chunk 97.6 KB raw / 38.4 KB gzip (was 22.5 / 9.8). Precache 1.12 MB total. Still loaded only when library opens; precached for offline.
 - typecheck, unit 38/38, build, e2e 23/23: pass. Manual 375 px: study screen, then front-only quiz. R1–R31: all pass.
+
+## Iteration 10: 2026-11-30 (multiple-choice quiz; owner request)
+- R32: quiz cards show 4 choices (own answer + 3 from same deck, length-matched, shuffled). Pick: green ✓ right, red ✗ wrong pick, text + screen-reader announce, Next. Right = Good. Wrong = Again: learning card back 3 later (no lapse), learned card lapse + back at end. First pick sets accuracy → Memory Score. Decks with <4 distinct answers keep Show Answer.
+- `choicesFor()` in decks/logic.ts, unit +2. e2e R31 extended (wrong pick feedback, returns, accuracy between 0 and 1). Helper playDecks handles choices.
+- Fail 1: test read session before runner summary saved it; fixed by finishing via playCurrentGame + playRunner.
+- typecheck, unit 40/40, build, e2e 23/23: pass. Manual 375 px: long first-aid choices wrap, feedback visible; card shorter with choices so Next fits.
+- R1–R32: all pass.

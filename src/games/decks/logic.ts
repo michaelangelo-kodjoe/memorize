@@ -1,4 +1,5 @@
 import { needsStudy, type Card } from '../../engine/srs'
+import { shuffle } from '../../engine/util'
 
 /** New ready-made cards are learned in small batches: study all of them, then quiz all of them. */
 export const NEW_BATCH = 5
@@ -17,4 +18,30 @@ export function planSteps(cards: Card[]): Step[] {
     steps.push(...batch.map((c) => ({ id: c.id, mode: 'study' as const })), ...batch.map((c) => ({ id: c.id, mode: 'quiz' as const })))
   }
   return steps
+}
+
+/** Number of answer choices on a quiz card. */
+export const CHOICES = 4
+
+/**
+ * Answer choices for a card: its own answer plus CHOICES - 1 wrong answers from other cards in the same deck.
+ * Wrong answers close in length to the right one are preferred, so the right answer does not stand out by size.
+ * Returns null when the deck has too few distinct answers; the card then uses Show Answer instead.
+ */
+export function choicesFor(card: Card, pool: Card[], rand: () => number = Math.random): string[] | null {
+  const norm = (t: string) => t.trim().toLowerCase()
+  const seen = new Set([norm(card.back)])
+  const others: string[] = []
+  for (const c of pool) {
+    if (c.deckId !== card.deckId || c.id === card.id || seen.has(norm(c.back))) continue
+    seen.add(norm(c.back))
+    others.push(c.back)
+  }
+  if (others.length < CHOICES - 1) return null
+  const near = others
+    .map((t) => ({ t, d: Math.abs(t.length - card.back.length) + rand() * 8 }))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, Math.max(CHOICES - 1, 8))
+  const wrong = shuffle(near.map((x) => x.t), rand).slice(0, CHOICES - 1)
+  return shuffle([card.back, ...wrong], rand)
 }

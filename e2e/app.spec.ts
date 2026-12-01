@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { overflow, playRunner, readStore, runWorkout, setDayOffset, setup, smallTargets } from './helpers'
+import { overflow, playCurrentGame, playRunner, readStore, runWorkout, setDayOffset, setup, smallTargets } from './helpers'
 
 const errors: string[] = []
 test.beforeEach(async ({ page }) => {
@@ -394,7 +394,7 @@ test('R28 R29 decks guide and starter decks', async ({ page }) => {
   expect(await overflow(page)).toEqual([])
 })
 
-test('R31 new ready-made cards: study with answer first, then quiz until recalled', async ({ page }) => {
+test('R31 R32 new cards: study first, then multiple-choice quiz; misses return and count', async ({ page }) => {
   await setup(page, { onboarded: true })
   await page.goto('/')
   await page.getByTestId('tab-decks').click()
@@ -415,25 +415,35 @@ test('R31 new ready-made cards: study with answer first, then quiz until recalle
     studied.push((await page.getByTestId('card-front').textContent())!)
     await page.getByTestId('got-it').click()
   }
-  // Then the same 5 are quizzed front-only.
-  await expect(page.getByTestId('show-answer')).toBeVisible()
+  // Then the same 5 are quizzed front-only, with 4 answer choices (R32).
   await expect(page.getByTestId('card-back')).toHaveCount(0)
+  await expect(page.getByTestId('choice')).toHaveCount(4)
   const first = (await page.getByTestId('card-front').textContent())!
   expect(first).toBe(studied[0])
-  // Missing a learning card brings it back a few cards later, without counting as a lapse.
-  await page.getByTestId('show-answer').click()
-  await page.getByTestId('rate-again').click()
+  // A wrong pick shows the right answer, and the card comes back a few cards later without a lapse.
+  await page.locator('[data-testid="choice"][data-correct="false"]').first().click()
+  await expect(page.getByTestId('choice-feedback')).toContainText('come back later')
+  await expect(page.locator('[data-testid="choice"][data-correct="true"]')).toHaveClass(/bg-good/)
+  await page.getByTestId('choice-next').click()
   const seen: string[] = []
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const f = (await page.getByTestId('card-front').textContent())!
     seen.push(f)
     if (f === first) break
-    await page.getByTestId('show-answer').click()
-    await page.getByTestId('rate-good').click()
+    await page.locator('[data-testid="choice"][data-correct="true"]').click()
+    await expect(page.getByTestId('choice-feedback')).toHaveText('Correct!')
+    await page.getByTestId('choice-next').click()
   }
   expect(seen).toContain(first)
   const s = await readStore(page)
   const missed = s.cards.find((c: { front: string }) => c.front === first)
   expect(missed.lapses).toBe(0)
   expect(missed.studied).toBe(true)
+  // Finish the review; the first wrong pick lowers accuracy below 100%.
+  await playCurrentGame(page, 1)
+  await playRunner(page, 1)
+  const after = await readStore(page)
+  const acc = after.sessions.at(-1).results[0].accuracy
+  expect(acc).toBeGreaterThan(0)
+  expect(acc).toBeLessThan(1)
 })

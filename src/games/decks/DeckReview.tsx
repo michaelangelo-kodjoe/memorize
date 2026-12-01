@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '../../ui/ui'
+import { IconCheck, IconClose } from '../../ui/icons'
 import { dueCards, useStore } from '../../store/store'
 import { isLearning, type Rating } from '../../engine/srs'
-import { planSteps, type Step } from './logic'
+import { choicesFor, planSteps, type Step } from './logic'
+import { announce } from '../common'
 import type { GameProps } from '../common'
 
 const MAX_PER_SESSION = 20
@@ -36,6 +38,9 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
   // Reviews are capped at 20 cards per session; tell the user how many wait for the next one.
   const [capped] = useState(() => Math.max(0, dueCards(cards).filter((c) => !deckId || c.deckId === deckId).length - cardCount))
   const [showBack, setShowBack] = useState(false)
+  // Multiple choice: the answer the user tapped on this step, and a counter so choices reshuffle each step.
+  const [picked, setPicked] = useState<string | null>(null)
+  const [turn, setTurn] = useState(0)
   const firstLook = useRef(new Map<string, number>())
   const done = useRef(false)
 
@@ -49,6 +54,12 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
 
   const step = queue[0]
   const card = step && cards.find((c) => c.id === step.id)
+  const choices = useMemo(
+    () => (card && step.mode === 'quiz' ? choicesFor(card, cards) : null),
+    // New choices for each step only, not when a rating updates the store.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [turn, card?.id, step?.mode],
+  )
   // A card deleted mid-review (or an empty queue) ends the review.
   useEffect(() => { if (initial.length > 0 && !card) finish() })
   if (initial.length === 0) {
@@ -64,6 +75,8 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
 
   const advance = (nextQ: Step[]) => {
     setShowBack(false)
+    setPicked(null)
+    setTurn((t) => t + 1)
     if (nextQ.length === 0) { setQueue([]); finish() } else setQueue(nextQ)
   }
 
@@ -85,6 +98,14 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
     advance(r === 'again' ? [...rest, { id: card.id, mode: 'quiz' }] : rest)
   }
 
+  const pick = (choice: string) => {
+    if (picked !== null) return
+    setPicked(choice)
+    announce(choice === card.back ? 'Correct.' : `Not quite. The answer is ${card.back}`)
+  }
+  // A right pick counts as Good; a wrong pick counts as Again (the card comes back later and lowers accuracy).
+  const next = () => { if (picked !== null) rate(picked === card.back ? 'good' : 'again') }
+
   const deckName = decks.find((d) => d.id === card.deckId)?.name
   const remaining = new Set(queue.map((x) => x.id)).size
   const study = step.mode === 'study'
@@ -99,7 +120,7 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
           New card: read it and remember the answer. You will be asked in a moment.
         </p>
       )}
-      <div className="clay min-h-56 p-5 flex flex-col items-center justify-center text-center mb-4">
+      <div className={`clay ${choices && !study ? 'min-h-36' : 'min-h-56'} p-5 flex flex-col items-center justify-center text-center mb-4`}>
         <div className="font-display text-xl font-semibold break-words max-w-full" data-testid="card-front">{card.front}</div>
         {(showBack || study) && (
           <>
@@ -110,6 +131,31 @@ export function DeckReview({ onDone, deckId }: GameProps & { deckId?: string }) 
       </div>
       {study ? (
         <Button className="w-full h-14" onClick={gotIt} data-testid="got-it">Got It</Button>
+      ) : choices ? (
+        <div>
+          <div className="grid gap-2" role="group" aria-label="Choose the answer">
+            {choices.map((ch) => {
+              const right = ch === card.back
+              const state = picked === null ? '' : right ? '!bg-good text-on-accent' : ch === picked ? '!bg-bad text-on-accent' : 'opacity-60'
+              return (
+                <Button key={ch} variant="secondary" className={`w-full min-h-14 h-auto py-3 px-4 text-left justify-start whitespace-normal break-words flex items-center gap-2 ${state}`}
+                  onClick={() => pick(ch)} aria-disabled={picked !== null} data-testid="choice" data-correct={right}>
+                  <span className="flex-1">{ch}</span>
+                  {picked !== null && right && <IconCheck size={20} aria-label="Correct answer" />}
+                  {picked !== null && !right && ch === picked && <IconClose size={20} aria-label="Your answer" />}
+                </Button>
+              )
+            })}
+          </div>
+          {picked !== null && (
+            <>
+              <p className={`mt-3 font-extrabold ${picked === card.back ? 'text-good' : 'text-bad'}`} data-testid="choice-feedback">
+                {picked === card.back ? 'Correct!' : 'Not quite. This card will come back later.'}
+              </p>
+              <Button className="w-full h-14 mt-3" onClick={next} data-testid="choice-next">Next</Button>
+            </>
+          )}
+        </div>
       ) : !showBack ? (
         <Button className="w-full h-14" onClick={() => setShowBack(true)} data-testid="show-answer">Show Answer</Button>
       ) : (
