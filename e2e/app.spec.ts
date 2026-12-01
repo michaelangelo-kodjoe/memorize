@@ -387,7 +387,7 @@ test('R28 R29 decks guide and starter decks', async ({ page }) => {
   const perDay = new Map<string, number>()
   for (const c of s2.cards as { due: string }[]) perDay.set(c.due, (perDay.get(c.due) ?? 0) + 1)
   expect(Math.max(...perDay.values())).toBe(10)
-  expect(perDay.size).toBe(Math.ceil((37 + 31) / 10))
+  expect(perDay.size).toBe(Math.ceil((37 + 30) / 10))
   await page.getByTestId('starter-back').click()
   await expect(page.getByTestId('decks-due')).toHaveText('10 due')
   await page.getByTestId('decks-help').click()
@@ -406,7 +406,7 @@ test('R31 R32 R33 new cards: study first, think first, choose, sure or guess; mi
   await page.getByTestId('starter-deck').filter({ hasText: 'Money Basics' }).getByTestId('starter-add').click()
   await page.getByTestId('starter-open').first().click()
   // Deck view hides answers of cards not studied yet.
-  await expect(page.getByTestId('card-back-hidden')).toHaveCount(31)
+  await expect(page.getByTestId('card-back-hidden')).toHaveCount(30)
   await page.getByTestId('tab-decks').click()
   await page.getByTestId('review-due').click()
   const intro = page.getByRole('button', { name: /^(Start|Begin|Play)/ })

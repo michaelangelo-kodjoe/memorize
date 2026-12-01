@@ -19,3 +19,16 @@ describe('starter decks', () => {
     }
   })
 })
+
+describe('card sources', () => {
+  it('every starter card has a recorded source (docs/card-sources.json)', async () => {
+    const { readFileSync } = await import('node:fs')
+    const sources = JSON.parse(readFileSync('docs/card-sources.json', 'utf8')) as Record<string, { front: string; source: string }[]>
+    const missing: string[] = []
+    for (const d of STARTER_DECKS) {
+      const fronts = new Set((sources[d.id] ?? []).filter((s) => s.source).map((s) => s.front))
+      for (const [f] of d.cards) if (!fronts.has(f)) missing.push(`${d.id}: ${f}`)
+    }
+    expect(missing).toEqual([])
+  })
+})

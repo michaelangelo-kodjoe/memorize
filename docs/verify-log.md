@@ -93,3 +93,11 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Notable: 2025–2030 Dietary Guidelines (Jan 2026) → added sugar "none recommended", fruit/veg servings; USPSTF BP every 3–5 yrs (18–39); lung screening 20 pack-yr; HSA now also bronze/catastrophic (2026); Cooling-Off $25/$130 + workplace/dorm; COBRA 20+ employees, 102%; No Surprises scope; Electoral College DC 3; impeachment majority / 2/3 present; Missouri ~200 mi longer; at-will all states but Montana; texting ban 49 + DC; Model T 1908 vs assembly line 1913; DNA/Franklin + Darwin/Wallace credit; capitals notes (Netherlands, Malaysia, Tanzania, Sri Lanka).
 - Caveat: many gov sites blocked fetch (403: nhtsa, fsis, fbi, AHA earlier). Agents marked most OK cards [unverified] = checked from knowledge, not fetched.
 - typecheck, unit 45/45, build, e2e 24/24: pass. R1–R33: all pass.
+
+## Iteration 13: 2026-11-30 (sourcing pass; owner: remove unsourced)
+- Challenged first: "unverified" = not fetched, not doubted; removing all would cut ~800 correct cards. Owner chose sourcing pass.
+- 7 agents, 997 cards. Source = page opened or search snippet from it; no memory. 978 sourced, 19 null → removed (list + reasons in `docs/removed-cards.md`). Several nulls due to 403/404 and shared 200-search cap, not doubt.
+- 28 wording fixes to match sources (Mount McKinley 2025 rename, fever "above" 100.4°F, blood 1.3 gal, sleep 7+, caffeine 4–6 h, high beams 300 ft, WHO "characterized", NZ "self-governing", Tesla, egg dish vs casserole, mold <60%, ABS brakes, etc.).
+- `docs/card-sources.json`: per-card URL + note where partial. R34 + unit test: every starter card must have a source.
+- Caveat: many sources are Wikipedia (cited claims) or search snippets where gov sites 403'd; partial notes kept in file.
+- typecheck, unit 46/46, build, e2e 24/24: pass. R1–R34: all pass.

@@ -122,7 +122,7 @@ export const CIVICS_DECKS: StarterDeck[] = [
       ['Which ocean is on the East Coast? The West Coast?', 'East: the Atlantic. West: the Pacific.'],
       ['Longest river in the US?', 'The Missouri River (about 2,540 miles), roughly 200 miles longer than the Mississippi, per USGS.'],
       ['Which river was the western border of the US in 1783?', 'The Mississippi River.'],
-      ['Highest peak in the US?', 'Denali in Alaska, 20,310 feet.'],
+      ['Highest peak in the US?', 'Mount McKinley in Alaska, 20,310 feet. It was called Denali from 2015 until its federal name was changed back in 2025.'],
       ['Highest peak in the lower 48 states?', 'Mount Whitney in California, about 14,500 feet.'],
       ['Lowest point in North America?', 'Badwater Basin in Death Valley, California, 282 feet below sea level.'],
       ['Name the five Great Lakes.', 'Superior, Michigan, Huron, Erie and Ontario ("HOMES").'],

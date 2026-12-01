@@ -14,7 +14,6 @@ export const DIGITAL_DECKS: StarterDeck[] = [
       ['Which 2FA methods are strongest?', 'Passkeys and security keys are strongest, then authenticator apps. Text-message codes are better than nothing.'],
       ['What is a passkey?', 'A login that replaces your password with a key stored on your device, unlocked by fingerprint, face or PIN. It only works on the real site, so it resists phishing.'],
       ['Why save recovery codes?', 'They let you back into an account if you lose your phone or second factor.'],
-      ['Should you share a login code someone asks you to read back?', 'Never. A real company will not ask for the code it just sent you.'],
       ['Why install software updates promptly?', 'Updates fix security holes that attackers actively use.'],
       ['How do you check if your email was in a data breach?', 'Use a breach-check service such as Have I Been Pwned, then change any affected passwords.'],
       ['What should you do after a data breach notice?', 'Change that password and any reuse of it, turn on 2FA, watch statements, and consider a credit freeze.'],
@@ -30,8 +29,6 @@ export const DIGITAL_DECKS: StarterDeck[] = [
       ['What should you do before selling or recycling a phone?', 'Back it up, sign out of accounts, and do a full factory reset.'],
       ['What is malware?', 'Harmful software, such as viruses, spyware or ransomware.'],
       ['What is ransomware?', 'Malware that locks or encrypts your files and demands payment. Backups are the best defense.'],
-      ['Should you install apps from outside the official store?', 'Avoid it. Official app stores screen apps; outside apps are a common source of malware.'],
-      ['What should a child-safe device setup include?', 'Parental controls, app approval, screen-time limits, and talking about not sharing personal information.'],
     ],
   },
   {

@@ -1,0 +1,4361 @@
+{
+ "first-aid": [
+  {
+   "front": "You find someone collapsed. What are the first three things to do?",
+   "source": "https://www.redcross.org/take-a-class/cpr/performing-cpr/cpr-steps",
+   "note": "Search snippet (page 403): check scene for safety, check responsiveness, call 911."
+  },
+  {
+   "front": "What number do you call for an emergency in the US, and what if you cannot speak?",
+   "source": "https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911",
+   "note": "Search snippet (page 403): text-to-911 available only in certain locations; call when possible."
+  },
+  {
+   "front": "What is the Poison Control number?",
+   "source": "https://poisonhelp.hrsa.gov/the-poison-help-line/index.html",
+   "note": "Search snippet (page 403): free, confidential, 24/7."
+  },
+  {
+   "front": "Adult CPR: where do your hands go?",
+   "source": "https://louisville.edu/medicine/labs/patientsimulation/training-courses/aha-2020-bls-handout-packet",
+   "note": "Search snippet of AHA BLS handout: hands on lower half of sternum."
+  },
+  {
+   "front": "Adult CPR: how fast should you push?",
+   "source": "https://medlineplus.gov/ency/article/000013.htm"
+  },
+  {
+   "front": "Adult CPR: how deep should you push?",
+   "source": "https://www.mayoclinic.org/first-aid/first-aid-cpr/basics/art-20056600",
+   "note": "Search snippet: at least 2 in, no more than 2.4 in. Full recoil from MedlinePlus 000013."
+  },
+  {
+   "front": "CPR with rescue breaths: what is the ratio?",
+   "source": "https://medlineplus.gov/ency/article/000013.htm"
+  },
+  {
+   "front": "Not trained or not willing to give breaths?",
+   "source": "https://www.heart.org/-/media/Files/Nation-of-Lifesavers/How-to-Perform-CPR-Infographic.pdf",
+   "note": "Search snippet: call 911, push hard and fast in center of chest."
+  },
+  {
+   "front": "What is an AED, and who can use one?",
+   "source": "https://www.heart.org/en/news/2026/09/08/what-is-an-aed-how-to-use-one-during-a-cardiac-arrest"
+  },
+  {
+   "front": "Infant CPR: how do you give compressions?",
+   "source": "https://health.ucdavis.edu/cppn/documents/classes/cpr/Summary-of-CPR.pdf",
+   "note": "Search snippet: 2-thumb or heel of 1 hand, about 1.5 in. 4 cm conversion not stated."
+  },
+  {
+   "front": "What does FAST stand for in spotting a stroke?",
+   "source": "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+  },
+  {
+   "front": "What do B and E add in BE FAST?",
+   "source": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+   "note": "Page says balance loss/dizziness and trouble seeing; not 'double vision' or 'trouble walking' verbatim."
+  },
+  {
+   "front": "Common signs of a heart attack?",
+   "source": "https://www.cdc.gov/heart-disease/about/heart-attack.html"
+  },
+  {
+   "front": "A choking adult can still cough forcefully. What do you do?",
+   "source": "https://medlineplus.gov/ency/article/000049.htm"
+  },
+  {
+   "front": "A choking adult cannot cough, speak or breathe. What do you do?",
+   "source": "https://medlineplus.gov/ency/article/000049.htm"
+  },
+  {
+   "front": "A choking baby under 1 year: what do you do?",
+   "source": "https://medlineplus.gov/ency/article/000048.htm"
+  },
+  {
+   "front": "Severe bleeding: first step?",
+   "source": "https://medlineplus.gov/ency/article/000045.htm"
+  },
+  {
+   "front": "Blood soaks through the dressing. What now?",
+   "source": "https://medlineplus.gov/ency/article/000045.htm"
+  },
+  {
+   "front": "Life-threatening bleeding from an arm or leg that pressure will not stop?",
+   "source": "https://medlineplus.gov/ency/article/000045.htm",
+   "note": "Page backs 2-3 in above wound and noting time; says get emergency help, not 911 verbatim."
+  },
+  {
+   "front": "Burn: how do you cool it?",
+   "source": "https://www.mayoclinic.org/first-aid/first-aid-burns/basics/art-20056649",
+   "note": "Search snippet: cool water about 10 min, remove rings before swelling. 20 min upper bound not on US page."
+  },
+  {
+   "front": "What should you never put on a burn?",
+   "source": "https://medlineplus.gov/ency/article/000030.htm"
+  },
+  {
+   "front": "How do you cover a burn after cooling it?",
+   "source": "https://www.mayoclinic.org/first-aid/first-aid-burns/basics/art-20056649",
+   "note": "Search snippet: clean loose bandage. Plastic wrap not on US source found."
+  },
+  {
+   "front": "What is the recovery position for?",
+   "source": "https://my.clevelandclinic.org/health/treatments/recovery-position",
+   "note": "Search snippet: for unconscious breathing person; keeps airway clear of vomit."
+  },
+  {
+   "front": "Nosebleed: what do you do?",
+   "source": "https://www.mayoclinic.org/first-aid/first-aid-nosebleeds/basics/art-20056683",
+   "note": "Search snippet: lean forward, pinch 10 to 15 min."
+  },
+  {
+   "front": "Signs of shock?",
+   "source": "https://medlineplus.gov/ency/article/000039.htm"
+  },
+  {
+   "front": "Suspected poisoning: what should you do?",
+   "source": "https://www.poison.org/first-aid-for-poisonings",
+   "note": "Search snippet: do not induce vomiting; 911 if collapse, seizure, trouble breathing."
+  },
+  {
+   "front": "Someone may be overdosing on opioids. What do you do?",
+   "source": "https://www.dhs.wisconsin.gov/opioids/overdose-response.htm",
+   "note": "Search snippet: call 911, give naloxone, rescue breathing if breathing slow/stopped."
+  },
+  {
+   "front": "Sprain first aid: what does RICE stand for?",
+   "source": "https://www.mayoclinic.org/first-aid/first-aid-sprain/basics/art-20056622",
+   "note": "Search snippet."
+  },
+  {
+   "front": "Suspected broken bone?",
+   "source": "https://www.mayoclinic.org/first-aid/first-aid-fractures/basics/art-20056641",
+   "note": "Search snippet: keep injured area from moving; get help."
+  },
+  {
+   "front": "Signs of a severe allergic reaction (anaphylaxis)?",
+   "source": "https://my.clevelandclinic.org/health/diseases/8619-anaphylaxis"
+  },
+  {
+   "front": "Anaphylaxis: what do you do?",
+   "source": "https://my.clevelandclinic.org/health/diseases/8619-anaphylaxis"
+  },
+  {
+   "front": "Someone is having a seizure. What do you do?",
+   "source": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+   "note": "Page: clear objects, cushion head, time it, don't hold down or put anything in mouth."
+  },
+  {
+   "front": "When is a seizure an emergency?",
+   "source": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html"
+  },
+  {
+   "front": "Warning signs after a head injury?",
+   "source": "https://www.mayoclinic.org/first-aid/first-aid-head-trauma/basics/art-20056626",
+   "note": "Search snippet; CDC HEADS UP page backs all but fluid from nose/ears."
+  },
+  {
+   "front": "Signs of heat stroke?",
+   "source": "https://www.miamidade.gov/global/economy/environment/heat-related-illnesses.page",
+   "note": "Search snippet: 103°F or higher, hot skin, confusion, call 911. Rapid cooling per CDC NIOSH."
+  },
+  {
+   "front": "Hypothermia: what do you do?",
+   "source": "https://www.cdc.gov/winter-weather/prevention/index.html",
+   "note": "Page: warm room, remove wet clothes, warm center first, warm drinks; no 'fully alert' or 911 wording."
+  },
+  {
+   "front": "Low blood sugar in someone with diabetes who is awake?",
+   "source": "https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html"
+  }
+ ],
+ "home-safety": [
+  {
+   "front": "What are the three parts of the fire triangle?",
+   "source": "https://www.nps.gov/articles/wildlandfire-facts-fuel-heat-oxygen.htm",
+   "note": "Search snippet."
+  },
+  {
+   "front": "Your clothes catch fire. What do you do?",
+   "source": "https://www.ready.gov/home-fires"
+  },
+  {
+   "front": "A pan of oil catches fire. What do you do?",
+   "source": "https://www.usfa.fema.gov/gallery/pictographs/pictograph34.html",
+   "note": "Search snippet; no-water line from USFA cooking flyer."
+  },
+  {
+   "front": "Escaping a smoky room: how should you move?",
+   "source": "https://www.ready.gov/home-fires"
+  },
+  {
+   "front": "Before opening a door during a fire?",
+   "source": "https://www.usfa.fema.gov/gallery/pictographs/pictograph15.html",
+   "note": "Search snippet: feel door with back of hand."
+  },
+  {
+   "front": "Trapped in a room during a fire?",
+   "source": "https://www.ready.gov/home-fires"
+  },
+  {
+   "front": "How often should you test smoke alarms?",
+   "source": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/"
+  },
+  {
+   "front": "Where should smoke alarms go?",
+   "source": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+   "note": "Basement named on ready.gov/home-fires."
+  },
+  {
+   "front": "What does a good fire escape plan have?",
+   "source": "https://www.ready.gov/home-fire-escape-plan",
+   "note": "Search snippet: two ways out, practice twice a year; meeting place from same search (state agencies)."
+  },
+  {
+   "front": "How do you use a fire extinguisher (PASS)?",
+   "source": "https://www.osha.gov/etools/evacuation-plans-procedures/emergency-standards/portable-extinguishers/use",
+   "note": "Search snippet."
+  },
+  {
+   "front": "Electrical fire: what not to use?",
+   "source": "https://www.labce.com/spg981467_class_c_fires.aspx",
+   "note": "Search snippet: Class C = CO2 or ABC dry chemical. No-water/cut-power from non-.gov sites."
+  },
+  {
+   "front": "Why is carbon monoxide dangerous?",
+   "source": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+   "note": "Page says 'upset stomach' not nausea."
+  },
+  {
+   "front": "The carbon monoxide alarm goes off. What do you do?",
+   "source": "https://www.cityofmadison.com/fire/your-safety/carbon-monoxide-alarms",
+   "note": "Search snippet: evacuate and call 911 (if symptoms)."
+  },
+  {
+   "front": "You smell gas at home. What do you do?",
+   "source": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+   "note": "Search snippet."
+  },
+  {
+   "front": "Why never mix bleach with other cleaners?",
+   "source": "https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers",
+   "note": "Search snippet."
+  },
+  {
+   "front": "How should medicines be stored with children in the home?",
+   "source": "https://www.cdc.gov/patientsafety/features/medication-storage.html",
+   "note": "Search snippet: up, away, out of sight, original child-resistant packaging. 'Locked' not stated."
+  },
+  {
+   "front": "Earthquake: what do you do?",
+   "source": "https://www.ready.gov/earthquakes"
+  },
+  {
+   "front": "Thunderstorm: where is safe?",
+   "source": "https://www.weather.gov/media/twc/LightningSafety-OnePager-11-29-18.pdf",
+   "note": "Search snippet: building or hard-topped vehicle, wait 30 min. Slogan not confirmed on fetched page."
+  },
+  {
+   "front": "Why not drive through flood water?",
+   "source": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+  },
+  {
+   "front": "What does drowning usually look like?",
+   "source": "https://www.army.mil/article/109852/drowning_doesnt_look_like_drowning",
+   "note": "Search snippet (Coast Guard author): head low, mouth at water level, no waving/yelling."
+  },
+  {
+   "front": "Caught in a rip current?",
+   "source": "https://www.weather.gov/news/242205-rip-current-safety",
+   "note": "Search snippet."
+  },
+  {
+   "front": "What goes in a basic emergency kit?",
+   "source": "https://www.ready.gov/kit",
+   "note": "Page says water for 'several days', not 'at least 3'; meds and documents listed as additional items."
+  },
+  {
+   "front": "What is 988?",
+   "source": "https://988lifeline.org/"
+  }
+ ],
+ "mental-health": [
+  {
+   "front": "Who can you call or text in a mental health crisis?",
+   "source": "https://www.nimh.nih.gov/health/topics/suicide-prevention"
+  },
+  {
+   "front": "Warning signs someone may be considering suicide?",
+   "source": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide",
+   "note": "Page says researching ways to die, not 'getting means'."
+  },
+  {
+   "front": "How can you help someone who may be suicidal?",
+   "source": "https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide"
+  },
+  {
+   "front": "Does asking about suicide put the idea in someone's head?",
+   "source": "https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide"
+  },
+  {
+   "front": "Common signs of depression?",
+   "source": "https://www.nimh.nih.gov/health/publications/depression"
+  },
+  {
+   "front": "Common signs of an anxiety disorder?",
+   "source": "https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad",
+   "note": "Avoidance from NIMH anxiety-disorders topic page, not GAD page."
+  },
+  {
+   "front": "What can a panic attack feel like?",
+   "source": "https://www.nimh.nih.gov/health/publications/panic-disorder-when-fear-overwhelms",
+   "note": "Page backs symptoms; says attacks last minutes to an hour, not 'peaks within minutes'."
+  },
+  {
+   "front": "A simple breathing exercise to calm down?",
+   "source": "https://health.clevelandclinic.org/box-breathing-benefits"
+  },
+  {
+   "front": "What is the 5-4-3-2-1 grounding technique?",
+   "source": "https://www.urmc.rochester.edu/behavioral-health-partners/bhp-blog/april-2018/5-4-3-2-1-coping-technique-for-anxiety.aspx"
+  },
+  {
+   "front": "Which daily habits support mental health?",
+   "source": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health",
+   "note": "Page: sleep, exercise, nature, social connection, watch alcohol."
+  },
+  {
+   "front": "What is burnout?",
+   "source": "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases",
+   "note": "WHO limits burnout to workplace stress, not 'often'."
+  },
+  {
+   "front": "When should you seek professional help?",
+   "source": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health",
+   "note": "Page: 2+ weeks, trouble with daily tasks, thoughts of suicide (not 'self-harm')."
+  },
+  {
+   "front": "Therapist vs psychiatrist?",
+   "source": "https://www.psychiatry.org/patients-families/what-is-psychiatry",
+   "note": "Page: psychiatrist is MD/DO, prescribes; psychologists etc. do psychotherapy."
+  },
+  {
+   "front": "What is cognitive behavioral therapy (CBT)?",
+   "source": "https://www.nimh.nih.gov/health/topics/psychotherapies",
+   "note": "'Well-studied' not stated verbatim."
+  },
+  {
+   "front": "Signs of an alcohol problem?",
+   "source": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-alcohol-use-disorder"
+  },
+  {
+   "front": "Where can you find help for substance use?",
+   "source": "https://nida.nih.gov/research-topics/treatment"
+  },
+  {
+   "front": "How can you support a friend who is struggling?",
+   "source": "https://988lifeline.org/help-someone-else/",
+   "note": "Suicide-focused: ask, listen, follow up, connect to support; 'practical help' not stated."
+  },
+  {
+   "front": "What is loneliness linked to?",
+   "source": "https://www.cdc.gov/social-connectedness/risk-factors/index.html",
+   "note": "Page backs heart disease, depression, early death; no comparison to other major risks."
+  },
+  {
+   "front": "Is mental illness common?",
+   "source": "https://www.nimh.nih.gov/health/statistics/mental-illness",
+   "note": "Page: more than 1 in 5 (23.1%, 2022)."
+  }
+ ],
+ "emergency-prep": [
+  {
+   "front": "Tornado warning: where do you go?",
+   "source": "https://www.ready.gov/tornadoes"
+  },
+  {
+   "front": "Tornado watch vs tornado warning?",
+   "source": "https://www.weather.gov/safety/tornado-ww"
+  },
+  {
+   "front": "Why is a mobile home unsafe in a tornado?",
+   "source": "https://www.weather.gov/safety/tornado-during",
+   "note": "Page: mobile homes not safe; 'even weaker tornadoes' not stated."
+  },
+  {
+   "front": "Hurricane: what is the biggest killer?",
+   "source": "https://www.ready.gov/hurricanes",
+   "note": "Page: storm surge leading cause of US hurricane deaths."
+  },
+  {
+   "front": "If officials order an evacuation, what should you do?",
+   "source": "https://www.ready.gov/hurricanes"
+  },
+  {
+   "front": "Wildfire smoke: how do you protect yourself?",
+   "source": "https://www.ready.gov/wildfires"
+  },
+  {
+   "front": "Why never run a generator indoors or in a garage?",
+   "source": "https://www.ready.gov/power-outages",
+   "note": "Page: outdoors, 20 ft from windows/doors/attached garages. CO cause from CDC CO page."
+  },
+  {
+   "front": "Power outage: how long does food stay safe?",
+   "source": "https://www.ready.gov/power-outages",
+   "note": "Page backs 4 h fridge, 48 h full freezer; 24 h half-full not stated."
+  },
+  {
+   "front": "After a power outage, when do you throw out fridge food?",
+   "source": "https://www.ready.gov/power-outages"
+  },
+  {
+   "front": "Winter storm: what should you keep at home?",
+   "source": "https://www.ready.gov/winter-weather",
+   "note": "Page: blankets, warm clothes, flashlight, batteries, water, food (car kit); several days."
+  },
+  {
+   "front": "Signs of frostbite?",
+   "source": "https://www.cdc.gov/winter-weather/prevention/index.html"
+  },
+  {
+   "front": "What is a family emergency plan?",
+   "source": "https://www.ready.gov/plan",
+   "note": "Page: how to contact each other, meeting place; out-of-town contact not stated."
+  },
+  {
+   "front": "What are Wireless Emergency Alerts?",
+   "source": "https://www.ready.gov/alerts",
+   "note": "Page: free, sent to WEA phones in targeted area, NWS and AMBER senders."
+  },
+  {
+   "front": "Extreme heat: who is most at risk?",
+   "source": "https://www.cdc.gov/extreme-heat/risk-factors/index.html"
+  },
+  {
+   "front": "How do you stay safe in extreme heat?",
+   "source": "https://www.ready.gov/heat"
+  },
+  {
+   "front": "Flood warning: where do you go?",
+   "source": "https://www.ready.gov/floods"
+  },
+  {
+   "front": "Earthquake in bed: what should you do?",
+   "source": "https://www.ready.gov/earthquakes"
+  },
+  {
+   "front": "What should a go-bag contain?",
+   "source": "https://www.ready.gov/kit",
+   "note": "Page backs water, food, flashlight, meds, document copies; cash, charger, clothes not confirmed."
+  },
+  {
+   "front": "How much medicine should you keep for emergencies?",
+   "source": "https://www.ready.gov/disability",
+   "note": "Page: 'several days supply' and record of doses; not 'a week'."
+  },
+  {
+   "front": "Should you return home right after a disaster?",
+   "source": "https://www.ready.gov/evacuation",
+   "note": "Page: return when officials say, avoid downed lines; gas leaks/structures per wildfire page."
+  }
+ ],
+ "money-basics": [
+  {
+   "front": "Simple interest vs compound interest?",
+   "source": "https://www.capitalone.com/learn-grow/money-management/simple-interest-vs-compound-interest/"
+  },
+  {
+   "front": "What is the rule of 72?",
+   "source": "https://www.experian.com/blogs/ask-experian/what-is-the-rule-of-72/",
+   "note": "page gives formula; 6%->12 yr is arithmetic, not stated"
+  },
+  {
+   "front": "What is APR?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/",
+   "note": "mortgage context"
+  },
+  {
+   "front": "What is inflation?",
+   "source": "https://www.bls.gov/cpi/questions-and-answers.htm"
+  },
+  {
+   "front": "What is the 50/30/20 budgeting rule?",
+   "source": "https://www.experian.com/blogs/ask-experian/what-is-the-50-30-20-rule"
+  },
+  {
+   "front": "What is a budget?",
+   "source": "https://consumer.gov/your-money/making-budget"
+  },
+  {
+   "front": "How big is a typical emergency fund guideline?",
+   "source": "https://www.finra.org/investors/personal-finance/start-emergency-fund",
+   "note": "says \"living expenses\", not \"essential\""
+  },
+  {
+   "front": "What does \"pay yourself first\" mean?",
+   "source": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
+  },
+  {
+   "front": "What is net worth?",
+   "source": "https://www.finra.org/investors/personal-finance/know-your-net-worth"
+  },
+  {
+   "front": "What is the principal of a loan?",
+   "source": "https://www.law.cornell.edu/wex/principal"
+  },
+  {
+   "front": "Fixed vs variable interest rate?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-fixed-rate-and-adjustable-rate-mortgage-arm-loan-en-100/",
+   "note": "mortgage context"
+  },
+  {
+   "front": "What is a mortgage?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-mortgage-en-99/",
+   "note": "says lender can take property if unpaid; not word \"secures\""
+  },
+  {
+   "front": "What is collateral?",
+   "source": "https://www.law.cornell.edu/wex/collateral"
+  },
+  {
+   "front": "What happens if you only pay a credit card minimum?",
+   "source": "https://www.capitalone.com/learn-grow/money-management/credit-card-minimum-pay-explained/"
+  },
+  {
+   "front": "What affects a credit score most?",
+   "source": "https://www.myfico.com/credit-education/whats-in-your-credit-score"
+  },
+  {
+   "front": "What is credit utilization?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/"
+  },
+  {
+   "front": "Why are payday loans risky?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-payday-loan-en-1567/"
+  },
+  {
+   "front": "What is an overdraft?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-overdraft-en-1035/",
+   "note": "definition+fee stated; \"expensive way to borrow\" not stated"
+  },
+  {
+   "front": "Stock vs bond?",
+   "source": "https://www.finra.org/investors/investing/investment-products/bonds",
+   "note": "bond part; stock=ownership at finra.org/.../stocks"
+  },
+  {
+   "front": "What is an index fund?",
+   "source": "https://www.finra.org/investors/investing/investment-products/mutual-funds",
+   "note": "tracks benchmark, lower cost; \"many companies\" not explicit"
+  },
+  {
+   "front": "What is diversification?",
+   "source": "https://www.finra.org/investors/investing/investing-basics/asset-allocation-diversification"
+  },
+  {
+   "front": "Why do small yearly fees matter?",
+   "source": "https://www.investor.gov/news-alerts/investor-bulletins/investor-bulletin-how-fees-expenses-affect-your-investment-portfolio",
+   "note": "page 403; backed by search snippet (1% fee example, small fees big impact)"
+  },
+  {
+   "front": "What is liquidity?",
+   "source": "https://en.wikipedia.org/wiki/Market_liquidity",
+   "note": "cited: converts to cash quickly; \"without losing value\" only in market-liquidity sense"
+  },
+  {
+   "front": "What is depreciation?",
+   "source": "https://en.wikipedia.org/wiki/Depreciation",
+   "note": "decrease in value cited; car example uncited"
+  },
+  {
+   "front": "What is an insurance deductible?",
+   "source": "https://www.healthcare.gov/glossary/deductible/",
+   "note": "health insurance context only"
+  },
+  {
+   "front": "What is opportunity cost?",
+   "source": "https://en.wikipedia.org/wiki/Opportunity_cost",
+   "note": "cited lead"
+  },
+  {
+   "front": "What is phishing?",
+   "source": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+   "note": "phishing part; PIN/password part from ucbi.com/gone-phishing (ABA Banks Never Ask That)"
+  },
+  {
+   "front": "Common signs of a scam?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-are-some-classic-warning-signs-of-fraud-and-scams-en-2094/",
+   "note": "pressure + payment methods; \"too good to be true\" and secrecy not stated"
+  },
+  {
+   "front": "Is a tax refund free money?",
+   "source": "https://www.irs.gov/individuals/employees/tax-withholding",
+   "note": "too much withheld -> refund"
+  },
+  {
+   "front": "How much of your bank deposits does FDIC insurance cover?",
+   "source": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance"
+  }
+ ],
+ "retirement-investing": [
+  {
+   "front": "What is a 401(k)?",
+   "source": "https://www.irs.gov/retirement-plans/401k-plans"
+  },
+  {
+   "front": "What is an employer match?",
+   "source": "https://en.wikipedia.org/wiki/Employer_matching_program",
+   "note": "concept cited; example there is 100% of first 6%, not 50%"
+  },
+  {
+   "front": "What is vesting?",
+   "source": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-vesting"
+  },
+  {
+   "front": "What is an IRA?",
+   "source": "https://www.irs.gov/retirement-plans/individual-retirement-arrangements-iras"
+  },
+  {
+   "front": "Traditional vs Roth accounts?",
+   "source": "https://www.irs.gov/retirement-plans/traditional-and-roth-iras",
+   "note": "IRA page"
+  },
+  {
+   "front": "At what age can you usually withdraw retirement money without a penalty?",
+   "source": "https://www.irs.gov/taxtopics/tc557",
+   "note": "IRA page"
+  },
+  {
+   "front": "What are required minimum distributions (RMDs)?",
+   "source": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+   "note": "age 73"
+  },
+  {
+   "front": "At what age can you start Social Security retirement benefits?",
+   "source": "https://en.wikipedia.org/wiki/Social_Security_(United_States)",
+   "note": "ssa.gov 403; cited statements"
+  },
+  {
+   "front": "How do you check your future Social Security benefits?",
+   "source": "https://en.wikipedia.org/wiki/Social_Security_(United_States)",
+   "note": "ssa.gov 403; cited statement"
+  },
+  {
+   "front": "What is the 4% rule?",
+   "source": "https://en.wikipedia.org/wiki/Trinity_study",
+   "note": "study found high success rates at 3-4% over 30 yr, not guaranteed"
+  },
+  {
+   "front": "What is compound growth?",
+   "source": "https://www.capitalone.com/learn-grow/money-management/simple-interest-vs-compound-interest/",
+   "note": "compounding only; \"start early beats start big\" not stated"
+  },
+  {
+   "front": "What is dollar-cost averaging?",
+   "source": "https://www.finra.org/investors/insights/dollar-cost-averaging"
+  },
+  {
+   "front": "What is asset allocation?",
+   "source": "https://www.finra.org/investors/investing/investing-basics/asset-allocation-diversification"
+  },
+  {
+   "front": "What is a target-date fund?",
+   "source": "https://en.wikipedia.org/wiki/Target_date_fund",
+   "note": "cited; managers shift gradually, \"automatically\" not stated"
+  },
+  {
+   "front": "What is an expense ratio?",
+   "source": "https://www.finra.org/investors/investing/investment-products/mutual-funds"
+  },
+  {
+   "front": "What is a dividend?",
+   "source": "https://www.finra.org/investors/investing/investment-products/stocks"
+  },
+  {
+   "front": "What is a bear market? A bull market?",
+   "source": "https://en.wikipedia.org/wiki/Market_trend",
+   "note": "bear 20% cited (Investopedia); bull sentence uncited"
+  },
+  {
+   "front": "Why is trying to time the market risky?",
+   "source": "https://www.fool.com/investing/2019/04/11/what-happens-when-you-miss-the-best-days-in-the-st.aspx"
+  },
+  {
+   "front": "What is risk tolerance?",
+   "source": "https://www.finra.org/investors/insights/know-your-risk-tolerance"
+  },
+  {
+   "front": "What is a 529 plan?",
+   "source": "https://www.irs.gov/newsroom/529-plans-questions-and-answers"
+  },
+  {
+   "front": "What is an annuity?",
+   "source": "https://www.finra.org/investors/investing/investment-products/annuities"
+  },
+  {
+   "front": "What is a fiduciary financial adviser?",
+   "source": "https://en.wikipedia.org/wiki/Fiduciary",
+   "note": "advisers are fiduciaries (cited); \"best interest\" wording not stated"
+  },
+  {
+   "front": "What is SIPC protection?",
+   "source": "https://www.sipc.org/for-investors/what-sipc-protects"
+  }
+ ],
+ "credit-debt": [
+  {
+   "front": "What range do FICO scores cover?",
+   "source": "https://www.myfico.com/credit-education/what-is-a-fico-score"
+  },
+  {
+   "front": "What is a credit report?",
+   "source": "https://consumer.ftc.gov/articles/free-credit-reports"
+  },
+  {
+   "front": "Hard vs soft credit inquiry?",
+   "source": "https://en.wikipedia.org/wiki/Credit_score_in_the_United_States",
+   "note": "cites myFICO"
+  },
+  {
+   "front": "How can you build credit from scratch?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/",
+   "note": "secured card, low balances, on-time stated; authorized user not"
+  },
+  {
+   "front": "Why keep old credit cards open?",
+   "source": "https://www.myfico.com/credit-education/whats-in-your-credit-score",
+   "note": "longer history helps; available-credit part not stated"
+  },
+  {
+   "front": "What is a grace period on a credit card?",
+   "source": "https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms/",
+   "note": "end of billing cycle to due date; no interest if paid in full"
+  },
+  {
+   "front": "What is a balance transfer?",
+   "source": "https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms/",
+   "note": "fee is % of transfer; 3-5% not stated"
+  },
+  {
+   "front": "Debt avalanche vs debt snowball?",
+   "source": "https://en.wikipedia.org/wiki/Debt-snowball_method",
+   "note": "cited"
+  },
+  {
+   "front": "What is debt consolidation?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-do-i-need-to-know-about-consolidating-my-credit-card-debt-en-1861/"
+  },
+  {
+   "front": "Federal vs private student loans?",
+   "source": "https://en.wikipedia.org/wiki/Student_loans_in_the_United_States",
+   "note": "private not IBR-eligible; federal fixed rates not stated; studentaid.gov timed out"
+  },
+  {
+   "front": "What is income-driven repayment?",
+   "source": "https://en.wikipedia.org/wiki/Student_loans_in_the_United_States",
+   "note": "tied to income; family size not stated; studentaid.gov timed out"
+  },
+  {
+   "front": "What is a \"buy now, pay later\" plan?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-buy-now-pay-later-bnpl-loan-en-2119/"
+  },
+  {
+   "front": "What is a loan term?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-do-i-need-to-know-about-consolidating-my-credit-card-debt-en-1861/",
+   "note": "longer term lower payment, more paid overall"
+  },
+  {
+   "front": "What is the debt-to-income ratio?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/"
+  },
+  {
+   "front": "What happens if a debt goes to collections?",
+   "source": "https://consumer.ftc.gov/articles/debt-collection-faqs"
+  },
+  {
+   "front": "What is a statute of limitations on debt?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-statute-of-limitations-on-a-debt-en-1389/"
+  },
+  {
+   "front": "What is bankruptcy?",
+   "source": "https://www.uscourts.gov/court-programs/bankruptcy",
+   "note": "definition; credit report duration: CFPB en-323 says up to 10 yr, 7 not stated"
+  },
+  {
+   "front": "Should you pay a debt settlement company upfront?",
+   "source": "https://consumer.ftc.gov/articles/how-get-out-debt",
+   "note": "no fees before settling stated; \"by phone\" scope not stated"
+  }
+ ],
+ "taxes": [
+  {
+   "front": "When are federal income tax returns usually due?",
+   "source": "https://www.irs.gov/filing/individuals/when-to-file"
+  },
+  {
+   "front": "What does an extension (Form 4868) give you?",
+   "source": "https://www.irs.gov/filing/individuals/when-to-file"
+  },
+  {
+   "front": "What is Form W-2?",
+   "source": "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"
+  },
+  {
+   "front": "What is Form W-4?",
+   "source": "https://www.irs.gov/forms-pubs/about-form-w-4"
+  },
+  {
+   "front": "What is a Form 1099?",
+   "source": "https://www.irs.gov/businesses/small-businesses-self-employed/a-guide-to-information-returns"
+  },
+  {
+   "front": "What is Form 1040?",
+   "source": "https://www.irs.gov/forms-pubs/about-form-1040"
+  },
+  {
+   "front": "Deduction vs credit?",
+   "source": "https://www.irs.gov/newsroom/tax-credits-for-individuals-what-they-mean-and-how-they-can-help-refunds",
+   "note": "credit dollar-for-dollar stated; deduction part and \"worth more\" not"
+  },
+  {
+   "front": "Standard deduction vs itemizing?",
+   "source": "https://www.irs.gov/taxtopics/tc501"
+  },
+  {
+   "front": "What is a refundable tax credit?",
+   "source": "https://www.irs.gov/newsroom/tax-credits-for-individuals-what-they-mean-and-how-they-can-help-refunds"
+  },
+  {
+   "front": "What is adjusted gross income (AGI)?",
+   "source": "https://www.irs.gov/e-file-providers/definition-of-adjusted-gross-income",
+   "note": "\"many rules based on it\" only implied"
+  },
+  {
+   "front": "What is a marginal tax rate?",
+   "source": "https://en.wikipedia.org/wiki/Tax_rate",
+   "note": "bracket example cited to IRS; article flagged low inline citations"
+  },
+  {
+   "front": "What is an effective tax rate?",
+   "source": "https://en.wikipedia.org/wiki/Tax_rate",
+   "note": "average rate = total tax / tax base; not exactly total income"
+  },
+  {
+   "front": "What is FICA?",
+   "source": "https://www.irs.gov/taxtopics/tc751"
+  },
+  {
+   "front": "Who pays self-employment tax?",
+   "source": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes",
+   "note": "15.3% = both shares; \"employee/employer shares\" not literal"
+  },
+  {
+   "front": "When are quarterly estimated taxes due?",
+   "source": "https://www.irs.gov/faqs/estimated-tax/individuals/individuals-2",
+   "note": "dates stated; who-must-pay part not on page"
+  },
+  {
+   "front": "What are the federal filing statuses?",
+   "source": "https://www.irs.gov/filing/filing-status"
+  },
+  {
+   "front": "What is a dependent?",
+   "source": "https://www.irs.gov/credits-deductions/individuals/dependents"
+  },
+  {
+   "front": "What is the Earned Income Tax Credit (EITC)?",
+   "source": "https://www.irs.gov/tax-professionals/eitc-central/eitc-facts-to-share"
+  },
+  {
+   "front": "How long should you keep tax records?",
+   "source": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records"
+  },
+  {
+   "front": "Does the IRS call demanding payment by gift card?",
+   "source": "https://www.irs.gov/newsroom/ways-to-tell-if-the-irs-is-reaching-out-or-if-its-a-scammer",
+   "note": "mail first + no gift/prepaid cards stated; crypto/wire listed as scam methods at irs.gov/help/tax-scams"
+  },
+  {
+   "front": "What is IRS Free File?",
+   "source": "https://www.irs.gov/filing/irs-free-file-do-your-taxes-for-free"
+  },
+  {
+   "front": "What is a capital gain?",
+   "source": "https://www.irs.gov/taxtopics/tc409"
+  },
+  {
+   "front": "What is withholding?",
+   "source": "https://www.irs.gov/individuals/employees/tax-withholding"
+  },
+  {
+   "front": "Why might you owe tax at filing time?",
+   "source": "https://www.irs.gov/individuals/employees/tax-withholding"
+  },
+  {
+   "front": "What is a 1098-T?",
+   "source": "https://en.wikipedia.org/wiki/Form_1098-T",
+   "note": "credit-use sentence cited; IRS info-returns guide confirms tuition reporting"
+  },
+  {
+   "front": "Are state income taxes the same everywhere?",
+   "source": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/"
+  }
+ ],
+ "renting": [
+  {
+   "front": "What is a lease?",
+   "source": "https://ag.ny.gov/publications/residential-tenants-rights-guide",
+   "note": "NY AG: lease = contract with terms of rental; rent/length/repair split not itemized"
+  },
+  {
+   "front": "What is a security deposit?",
+   "source": "https://www.findlaw.com/realestate/landlord-tenant-law/security-deposit-laws.html"
+  },
+  {
+   "front": "What should you do on move-in day?",
+   "source": "https://www.findlaw.com/realestate/landlord-tenant-law/security-deposit-laws.html",
+   "note": "photos + landlord sign-off; 'dated' not stated"
+  },
+  {
+   "front": "Fixed-term lease vs month-to-month?",
+   "source": "https://texaslawhelp.org/article/leases-explained",
+   "note": "TX: month-to-month needs 30 days notice either side; '12 months' typical not stated"
+  },
+  {
+   "front": "What is \"normal wear and tear\"?",
+   "source": "https://www.ohiolegalhelp.org/detail/reasonable-wear-and-tear"
+  },
+  {
+   "front": "What is renters insurance for?",
+   "source": "https://www.iii.org/article/renters-insurance"
+  },
+  {
+   "front": "What is the \"implied warranty of habitability\"?",
+   "source": "https://www.findlaw.com/realestate/landlord-tenant-law/what-is-the-implied-warranty-of-habitability.html",
+   "note": "'most of the 50 states'; heat, water, building code; plumbing/structure via examples"
+  },
+  {
+   "front": "Can a landlord evict you by changing the locks?",
+   "source": "https://www.americanbar.org/groups/legal_aid_indigent_defense/sclaid-task-force-on-eviction-housing-stability-equity/guidelines-eviction/guideline-2/",
+   "note": "search snippet: substantially all states prohibit self-help eviction/lockouts"
+  },
+  {
+   "front": "What does the Fair Housing Act ban?",
+   "source": "https://www.justice.gov/crt/fair-housing-act-1"
+  },
+  {
+   "front": "How should you request repairs?",
+   "source": "https://landlordtenant.dre.ca.gov/resources/guidebook/gb09_dealingwith.html",
+   "note": "search snippet (CA guide): writing recommended, date it, keep a copy"
+  },
+  {
+   "front": "What is a common guideline for affordable rent?",
+   "source": "https://www.huduser.gov/archives/portal/glossary/glossary_a.html",
+   "note": "HUD says 30% of income incl. utilities; 'gross' not stated"
+  },
+  {
+   "front": "What is a co-signer or guarantor?",
+   "source": "https://www.experian.com/blogs/ask-experian/guarantor-vs-cosigner/"
+  },
+  {
+   "front": "What is subletting?",
+   "source": "https://texaslawhelp.org/article/subleases-and-subtenants",
+   "note": "TX: tenant may not sublet without landlord consent; tenant stays liable"
+  },
+  {
+   "front": "What is a down payment?",
+   "source": "https://www.bankrate.com/glossary/d/down-payment/"
+  },
+  {
+   "front": "What is PMI?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/"
+  },
+  {
+   "front": "What is home equity?",
+   "source": "https://files.consumerfinance.gov/f/documents/cfpb_heloc-booklet-web.pdf_202610.pdf",
+   "note": "search snippet: equity = home value minus mortgage owed"
+  },
+  {
+   "front": "What is escrow in a mortgage?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/"
+  },
+  {
+   "front": "What are closing costs?",
+   "source": "https://www.chase.com/personal/mortgage/education/financing-a-home/how-much-are-closing-costs",
+   "note": "search snippet: 2-5% of loan amount"
+  },
+  {
+   "front": "What is an HOA?",
+   "source": "https://myhome.freddiemac.com/blog/homebuying/what-are-hoas",
+   "note": "condos not mentioned"
+  },
+  {
+   "front": "Fixed-rate vs adjustable-rate mortgage (ARM)?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-fixed-rate-and-adjustable-rate-mortgage-arm-loan-en-100/"
+  }
+ ],
+ "driving": [
+  {
+   "front": "What does a solid red light mean?",
+   "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads/",
+   "note": "CA rule; 'most states' not stated"
+  },
+  {
+   "front": "What does a flashing red light mean?",
+   "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road/"
+  },
+  {
+   "front": "What does a flashing yellow light mean?",
+   "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road/"
+  },
+  {
+   "front": "Who goes first at a four-way stop?",
+   "source": "https://www.flhsmv.gov/pdf/handbooks/englishdriverhandbook.pdf",
+   "note": "search snippet: same-time arrival yield to right; first-arrival rule in CA handbook laws page"
+  },
+  {
+   "front": "What do you do when an emergency vehicle comes with lights and siren?",
+   "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/laws-and-rules-of-the-road-cont1/"
+  },
+  {
+   "front": "What is a \"move over\" law?",
+   "source": "https://www.nhtsa.gov/move-over-its-law",
+   "note": "search snippet (page 403): all states require move over/slow down for emergency vehicles with flashing lights"
+  },
+  {
+   "front": "When must you stop for a school bus?",
+   "source": "https://www.nhtsa.gov/node/34701",
+   "note": "search snippet (NHTSA): all states, both directions on undivided roads; divided highway rules vary"
+  },
+  {
+   "front": "What is the legal blood alcohol limit for adult drivers?",
+   "source": "https://www.nhtsa.gov/risky-driving/drunk-driving",
+   "note": "search snippet: .08 all states except Utah .05; lower commercial/under-21 limits not confirmed"
+  },
+  {
+   "front": "What is the 3-second rule?",
+   "source": "https://dmv.ri.gov/node/1321",
+   "note": "search snippet: add a second per imperfect condition; 3-second rule also CA handbook safe-driving"
+  },
+  {
+   "front": "What should you do if your car starts to skid?",
+   "source": "https://magazine.northeast.aaa.com/daily/life/cars-trucks/what-to-do-if-your-car-start-to-skid/"
+  },
+  {
+   "front": "What is hydroplaning, and what do you do?",
+   "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/",
+   "note": "CA: hydroplaning = riding on water, do not brake; 'ease off gas, steer straight' not stated"
+  },
+  {
+   "front": "What does a yellow diamond sign mean?",
+   "source": "https://mutcd.fhwa.dot.gov/htm/2009/part2/part2a.htm",
+   "note": "search snippet: yellow = warning; CA handbook: diamond warns of conditions ahead"
+  },
+  {
+   "front": "What color are regulatory signs like speed limits?",
+   "source": "https://mutcd.fhwa.dot.gov/htm/2009/part2/part2a.htm",
+   "note": "search snippet: regulatory signs black legend on white"
+  },
+  {
+   "front": "What does an orange sign mean?",
+   "source": "https://mutcd.fhwa.dot.gov/htm/2009/part6/part6f.htm",
+   "note": "search snippet: orange = temporary traffic control/work zone; higher fines per CA handbook laws-cont1 ($1,000+)"
+  },
+  {
+   "front": "What do you do after a crash?",
+   "source": "https://mwg.aaa.com/insurance/car/articles/what-to-do-after-car-accident"
+  },
+  {
+   "front": "What information should drivers exchange after a crash?",
+   "source": "https://mwg.aaa.com/insurance/car/articles/what-to-do-after-car-accident",
+   "note": "page lists name, license, insurer, policy number, plates; phone/make/model not in its exchange list"
+  },
+  {
+   "front": "Pulled over by police: what should you do?",
+   "source": "https://www.dmv.virginia.gov/sites/default/files/forms/dmv39d.pdf",
+   "note": "search snippet: engine off, interior lights at night, hands on wheel"
+  },
+  {
+   "front": "Is texting while driving legal?",
+   "source": "https://www.ghsa.org/state-laws/issues/distracted-driving",
+   "note": "49 states + DC ban texting; Montana local bans per search snippet (slashgear), not on page"
+  },
+  {
+   "front": "When can you use high beams?",
+   "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/introduction-to-driving/",
+   "note": "CA: dim within 500 ft oncoming, 300 ft following; '200' not stated"
+  },
+  {
+   "front": "How do children ride most safely?",
+   "source": "https://www.nhtsa.gov/press-releases/consumer-alert-nhtsa-reminds-parents-caregivers-find-right-seat-their-child",
+   "note": "search snippet (page 403): back seat safest under 13; boosters ages 8-12"
+  },
+  {
+   "front": "What is liability car insurance?",
+   "source": "https://www.iii.org/article/auto-insurance-basics",
+   "note": "page says 'most states' require liability"
+  },
+  {
+   "front": "Collision vs comprehensive coverage?",
+   "source": "https://www.iii.org/article/what-is-covered-by-collision-and-comprehensive-auto-insurance"
+  },
+  {
+   "front": "What is a blind spot?",
+   "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/safe-driving/"
+  },
+  {
+   "front": "What does a white line between lanes mean? A yellow line?",
+   "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads/"
+  },
+  {
+   "front": "What does a double solid yellow line mean?",
+   "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/navigating-the-roads/"
+  }
+ ],
+ "health-insurance": [
+  {
+   "front": "What is a premium?",
+   "source": "https://www.healthcare.gov/glossary/premium/",
+   "note": "'whether or not you use care' not stated"
+  },
+  {
+   "front": "What is a deductible?",
+   "source": "https://www.healthcare.gov/glossary/deductible/"
+  },
+  {
+   "front": "What is a copay?",
+   "source": "https://www.healthcare.gov/glossary/co-payment/"
+  },
+  {
+   "front": "What is coinsurance?",
+   "source": "https://www.healthcare.gov/glossary/co-insurance/"
+  },
+  {
+   "front": "What is the out-of-pocket maximum?",
+   "source": "https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/"
+  },
+  {
+   "front": "In-network vs out-of-network?",
+   "source": "https://www.healthcare.gov/choose-a-plan/plan-types/",
+   "note": "PPO pays less in-network; HMO won't cover out-of-network; 'agreed prices' not stated"
+  },
+  {
+   "front": "HMO vs PPO?",
+   "source": "https://www.healthcare.gov/choose-a-plan/plan-types/",
+   "note": "HMO in-network only, PPO out-of-network at added cost without referral; HMO PCP/referral and PPO higher premium not stated"
+  },
+  {
+   "front": "What is prior authorization?",
+   "source": "https://www.healthcare.gov/glossary/prior-authorization/"
+  },
+  {
+   "front": "What is an HSA?",
+   "source": "https://www.irs.gov/newsroom/treasury-irs-provide-guidance-on-new-tax-benefits-for-health-savings-account-participants-under-the-one-big-beautiful-bill",
+   "note": "IRS: bronze/catastrophic HSA-compatible from 2026; tax-free in/growth from healthcare.gov/glossary/health-savings-account-hsa/"
+  },
+  {
+   "front": "What is an FSA?",
+   "source": "https://www.healthcare.gov/glossary/flexible-spending-account-fsa/"
+  },
+  {
+   "front": "What is open enrollment?",
+   "source": "https://www.healthcare.gov/glossary/open-enrollment-period/",
+   "note": "Marketplace window; employer plans have own dates"
+  },
+  {
+   "front": "What is a special enrollment period?",
+   "source": "https://www.healthcare.gov/glossary/special-enrollment-period/"
+  },
+  {
+   "front": "What is COBRA?",
+   "source": "https://www.dol.gov/general/topic/health-plans/cobra",
+   "note": "102% and 20+ employees stated; 18 months not stated ('limited periods')"
+  },
+  {
+   "front": "Until what age can you stay on a parent's plan?",
+   "source": "https://www.healthcare.gov/young-adults/children-under-26/"
+  },
+  {
+   "front": "Can plans refuse you for a pre-existing condition?",
+   "source": "https://www.healthcare.gov/coverage/pre-existing-conditions/",
+   "note": "covers Marketplace + grandfathered exception; job-based and short-term plans not stated"
+  },
+  {
+   "front": "What is Medicare?",
+   "source": "https://www.healthcare.gov/glossary/medicare/"
+  },
+  {
+   "front": "What is Medicaid?",
+   "source": "https://www.medicaid.gov/medicaid"
+  },
+  {
+   "front": "What is a generic drug?",
+   "source": "https://www.fda.gov/drugs/generic-drugs/generic-drug-facts"
+  },
+  {
+   "front": "What does the No Surprises Act do?",
+   "source": "https://www.cms.gov/medical-bill-rights",
+   "note": "ER, air ambulance, in-network hospital/ASC stated; ground ambulance exclusion not stated"
+  }
+ ],
+ "consumer-rights": [
+  {
+   "front": "How often can you get your credit reports for free?",
+   "source": "https://consumer.ftc.gov/articles/free-credit-reports"
+  },
+  {
+   "front": "What is a credit freeze?",
+   "source": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts"
+  },
+  {
+   "front": "What is a fraud alert?",
+   "source": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts"
+  },
+  {
+   "front": "Where do you report identity theft?",
+   "source": "https://consumer.ftc.gov/articles/what-know-about-identity-theft"
+  },
+  {
+   "front": "Card fraud: how is your liability limited?",
+   "source": "https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards",
+   "note": "$50 cap and debit tiers stated; 'most cards charge $0' not stated"
+  },
+  {
+   "front": "How long do you have to dispute a credit card billing error?",
+   "source": "https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges"
+  },
+  {
+   "front": "What is the FTC Cooling-Off Rule?",
+   "source": "https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help"
+  },
+  {
+   "front": "What does the Fair Debt Collection Practices Act do?",
+   "source": "https://consumer.ftc.gov/articles/debt-collection-faqs"
+  },
+  {
+   "front": "How long can most negative items stay on a credit report?",
+   "source": "https://www.consumerfinance.gov/ask-cfpb/how-long-does-negative-information-remain-on-my-credit-report-en-323/"
+  },
+  {
+   "front": "Where can you complain about a bank or lender?",
+   "source": "https://www.consumerfinance.gov/complaint/"
+  },
+  {
+   "front": "How do you stop most telemarketing calls?",
+   "source": "https://consumer.ftc.gov/articles/national-do-not-call-registry-faqs"
+  },
+  {
+   "front": "What is a warranty?",
+   "source": "https://consumer.ftc.gov/articles/warranties",
+   "note": "FTC: 'promise to stand behind the product'; repair/replace/refund for limited time"
+  },
+  {
+   "front": "What are \"lemon laws\"?",
+   "source": "https://www.law.cornell.edu/wex/lemon_law"
+  },
+  {
+   "front": "What is a will?",
+   "source": "https://www.law.cornell.edu/wex/will",
+   "note": "guardians for minor children not stated"
+  },
+  {
+   "front": "What is a power of attorney?",
+   "source": "https://www.law.cornell.edu/wex/power_of_attorney",
+   "note": "agent acts for principal; 'if you cannot' = durable POA"
+  },
+  {
+   "front": "What is a health care proxy or advance directive?",
+   "source": "https://www.law.cornell.edu/wex/advance_directive"
+  },
+  {
+   "front": "What is a beneficiary?",
+   "source": "https://www.law.cornell.edu/wex/beneficiary",
+   "note": "'usually overrides a will' not stated"
+  },
+  {
+   "front": "Which documents should you keep safe and backed up?",
+   "source": "https://www.ready.gov/financial-preparedness",
+   "note": "lists birth cert, SS card, insurance, tax statements; passport, titles, wills not listed"
+  },
+  {
+   "front": "Why protect your Social Security number?",
+   "source": "https://consumer.ftc.gov/articles/what-know-about-identity-theft",
+   "note": "FTC: ask why needed, share only if satisfied; 'key to credit and tax identity' wording not stated"
+  },
+  {
+   "front": "What is a notary public?",
+   "source": "https://www.nationalnotary.org/knowledge-center/about-notaries/what-is-a-notary-public"
+  }
+ ],
+ "work-jobs": [
+  {
+   "front": "What is overtime pay under federal law?",
+   "source": "https://www.dol.gov/agencies/whd/overtime"
+  },
+  {
+   "front": "Exempt vs non-exempt employee?",
+   "source": "https://www.dol.gov/agencies/whd/fact-sheets/17a-overtime"
+  },
+  {
+   "front": "What is the federal minimum wage?",
+   "source": "https://www.dol.gov/agencies/whd/minimum-wage"
+  },
+  {
+   "front": "What is at-will employment?",
+   "source": "https://www.ncsl.org/labor-and-employment/at-will-employment-overview"
+  },
+  {
+   "front": "What is Form I-9?",
+   "source": "https://www.uscis.gov/i-9"
+  },
+  {
+   "front": "What is unemployment insurance?",
+   "source": "https://www.dol.gov/general/topic/unemployment-insurance"
+  },
+  {
+   "front": "What is FMLA leave?",
+   "source": "https://www.dol.gov/agencies/whd/fmla"
+  },
+  {
+   "front": "What does OSHA do?",
+   "source": "https://www.osha.gov/workers"
+  },
+  {
+   "front": "What does the EEOC handle?",
+   "source": "https://www.eeoc.gov/overview"
+  },
+  {
+   "front": "What is workers' compensation?",
+   "source": "https://www.dol.gov/general/topic/workcomp",
+   "note": "DOL page covers federal programs (wage replacement, medical); points private workers to state boards"
+  },
+  {
+   "front": "W-2 employee vs 1099 contractor?",
+   "source": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+   "note": "tax withholding vs self-employed stated; benefits/protections not stated"
+  },
+  {
+   "front": "What should a résumé include?",
+   "source": "https://capd.mit.edu/resources/resumes/",
+   "note": "contact, experience w/ results, skills, education, 1-2 pages; summary not stated"
+  },
+  {
+   "front": "What is the STAR method for interviews?",
+   "source": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+  },
+  {
+   "front": "Is it legal to discuss your pay with coworkers?",
+   "source": "https://www.nlrb.gov/about-nlrb/rights-we-protect/your-rights/your-rights-to-discuss-wages",
+   "note": "union or not stated; supervisor exclusion not on this page"
+  },
+  {
+   "front": "What is a non-compete agreement?",
+   "source": "https://www.law.cornell.edu/wex/covenant_not_to_compete"
+  },
+  {
+   "front": "What is PTO?",
+   "source": "https://www.dol.gov/general/topic/workhours/vacation_leave",
+   "note": "FLSA doesn't require; state sick leave per NCSL (13 states+DC, 2020) not on this page"
+  },
+  {
+   "front": "What is a severance package?",
+   "source": "https://www.dol.gov/general/topic/wages/severancepay",
+   "note": "'read before signing' is advice, not stated"
+  },
+  {
+   "front": "What is a union?",
+   "source": "https://www.law.cornell.edu/wex/collective_bargaining",
+   "note": "describes union-employer bargaining over pay, hours, conditions"
+  }
+ ],
+ "accounts-security": [
+  {
+   "front": "What makes a strong password?",
+   "source": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+   "note": "Partial: CISA says longer is stronger (16+ chars) and suggests 4-7 word passphrase; does not say passphrase 'beats' symbol password."
+  },
+  {
+   "front": "Why not reuse passwords?",
+   "source": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+   "note": "Partial: says use different password per account so one breach doesn't expose others; term 'credential stuffing' not used."
+  },
+  {
+   "front": "What is a password manager?",
+   "source": "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+  },
+  {
+   "front": "What is two-factor authentication (2FA)?",
+   "source": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+  },
+  {
+   "front": "Which 2FA methods are strongest?",
+   "source": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+   "note": "Partial: FTC says security keys strongest, authenticator apps safer than text, text 'better than nothing'; passkeys not mentioned."
+  },
+  {
+   "front": "What is a passkey?",
+   "source": "https://fidoalliance.org/passkeys/"
+  },
+  {
+   "front": "Why save recovery codes?",
+   "source": "https://support.google.com/accounts/answer/1187538",
+   "note": "Google backup codes page (sign in if you lose phone); vendor page, not general."
+  },
+  {
+   "front": "Why install software updates promptly?",
+   "source": "https://www.cisa.gov/secure-our-world/update-software"
+  },
+  {
+   "front": "How do you check if your email was in a data breach?",
+   "source": "https://haveibeenpwned.com/",
+   "note": "Partial: site states it checks if email is in a breach; 'then change passwords' not checked."
+  },
+  {
+   "front": "What should you do after a data breach notice?",
+   "source": "https://www.identitytheft.gov/databreach"
+  },
+  {
+   "front": "What is a screen lock for?",
+   "source": "https://consumer.ftc.gov/articles/how-protect-your-phone-and-data-it",
+   "note": "Partial: FTC says set phone to lock with passcode; 'reading messages/codes' wording not stated."
+  },
+  {
+   "front": "Why turn on \"Find My\" on your phone?",
+   "source": "https://consumer.ftc.gov/articles/how-protect-your-phone-and-data-it"
+  },
+  {
+   "front": "What is the 3-2-1 backup rule?",
+   "source": "https://www.backblaze.com/blog/the-3-2-1-backup-strategy/",
+   "note": "Backup vendor page; CISA PDF unreadable."
+  },
+  {
+   "front": "What is encryption?",
+   "source": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+   "note": "Partial: FTC says encryption scrambles data to protect it; 'right key' not stated."
+  },
+  {
+   "front": "What does the padlock or \"https\" in a browser mean?",
+   "source": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know"
+  },
+  {
+   "front": "Is public Wi-Fi safe?",
+   "source": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+   "note": "Partial: FTC says public Wi-Fi usually safe due to https; avoid-sensitive-tasks / phone data / VPN advice not stated."
+  },
+  {
+   "front": "What is a VPN?",
+   "source": "https://en.wikipedia.org/wiki/Virtual_private_network",
+   "note": "Partial: lead says VPNs encrypt traffic and keep ISP from seeing data; 'another server' / 'local network' not stated."
+  },
+  {
+   "front": "Why review app permissions?",
+   "source": "https://consumer.ftc.gov/articles/how-protect-your-privacy-apps",
+   "note": "Partial: covers location/contacts/photos; camera/microphone not named."
+  },
+  {
+   "front": "What is SIM swapping?",
+   "source": "https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself"
+  },
+  {
+   "front": "What should you do before selling or recycling a phone?",
+   "source": "https://support.apple.com/en-us/109511",
+   "note": "Apple iPhone page: back up, sign out, erase all content and settings."
+  },
+  {
+   "front": "What is malware?",
+   "source": "https://consumer.ftc.gov/articles/how-recognize-remove-avoid-malware"
+  },
+  {
+   "front": "What is ransomware?",
+   "source": "https://www.cisa.gov/stopransomware/ransomware-101",
+   "note": "Partial: defines ransomware (encrypts files, demands payment); 'backups best defense' not on page."
+  }
+ ],
+ "scams-privacy": [
+  {
+   "front": "What is phishing?",
+   "source": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+  },
+  {
+   "front": "What is smishing?",
+   "source": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+   "note": "Partial: FTC gives fake package delivery text example; toll example and term 'smishing' not stated."
+  },
+  {
+   "front": "What is vishing?",
+   "source": "https://consumer.ftc.gov/articles/phone-scams",
+   "note": "Partial: covers phone scams and caller ID spoofing; term 'vishing' not used."
+  },
+  {
+   "front": "How do you check if a message from your bank is real?",
+   "source": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+   "note": "FTC: don't click links; contact company via number/website you know is real. 'Number on your card' from FTC what-do-if-you-were-scammed."
+  },
+  {
+   "front": "How do you check where a link goes?",
+   "source": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+   "note": "Partial: CISA says watch for incorrect links (amazan.com); hover/long-press and 'first single slash' not stated."
+  },
+  {
+   "front": "What is the grandparent scam?",
+   "source": "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money"
+  },
+  {
+   "front": "What is a tech support scam?",
+   "source": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams"
+  },
+  {
+   "front": "What is a romance scam?",
+   "source": "https://consumer.ftc.gov/articles/what-know-about-romance-scams"
+  },
+  {
+   "front": "What is an investment or \"pig butchering\" scam?",
+   "source": "https://www.ic3.gov/PSA/2023/PSA230314",
+   "note": "FBI IC3 PSA describes the scheme; term 'pig butchering' not used."
+  },
+  {
+   "front": "What is a fake check or overpayment scam?",
+   "source": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+  },
+  {
+   "front": "Why do scammers ask for gift cards?",
+   "source": "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams",
+   "note": "Partial: 'Only scammers will tell you to buy a gift card'; fast/untraceable not stated (FTC phone-scams page says such payments are hard to recover)."
+  },
+  {
+   "front": "Are payment apps like Zelle or Venmo protected like credit cards?",
+   "source": "https://consumer.ftc.gov/articles/mobile-payment-apps-how-avoid-scam-when-you-use-one",
+   "note": "Partial: says hard to get money back, verify recipient; no comparison with credit card protections."
+  },
+  {
+   "front": "What is a deepfake voice scam?",
+   "source": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "note": "Partial: AI voice cloning and call-back supported; family code word not in FTC text."
+  },
+  {
+   "front": "Someone you do not know asks you to move money \"to keep it safe\". What is it?",
+   "source": "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam",
+   "note": "Partial: FTC says it will never tell you to transfer money to 'protect it'; banks/police not covered."
+  },
+  {
+   "front": "Where do you report fraud and scams in the US?",
+   "source": "https://www.ic3.gov/",
+   "note": "Partial: IC3 = FBI hub for reporting cyber crime; ReportFraud.ftc.gov stated on FTC phishing page."
+  },
+  {
+   "front": "What should you do right after falling for a scam?",
+   "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed",
+   "note": "Partial: contact bank immediately, change passwords, report; 'speed improves recovery' implied not stated."
+  },
+  {
+   "front": "Why limit what you post publicly?",
+   "source": "https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself",
+   "note": "Partial: FTC says limit personal details posted publicly since thieves use them to answer security questions; examples (pets, hometowns) not listed."
+  },
+  {
+   "front": "What is a cookie on a website?",
+   "source": "https://en.wikipedia.org/wiki/HTTP_cookie"
+  },
+  {
+   "front": "What is location sharing risk on photos?",
+   "source": "https://en.wikipedia.org/wiki/Geotagged_photograph",
+   "note": "Wikipedia: geotags stored in photo metadata, smartphones geotag by default, can be turned off."
+  },
+  {
+   "front": "What should you do with unexpected QR codes?",
+   "source": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information",
+   "note": "Partial: parking-meter QR codes supported; QR codes in postal mail not mentioned."
+  },
+  {
+   "front": "What is \"catfishing\"?",
+   "source": "https://en.wikipedia.org/wiki/Catfishing"
+  },
+  {
+   "front": "What is doxxing?",
+   "source": "https://en.wikipedia.org/wiki/Doxing"
+  },
+  {
+   "front": "Is a free prize that needs a fee real?",
+   "source": "https://consumer.ftc.gov/articles/fake-prize-sweepstakes-and-lottery-scams"
+  },
+  {
+   "front": "What is sextortion?",
+   "source": "https://www.missingkids.org/theissues/sextortion",
+   "note": "Partial: NCMEC page covers don't pay, keep messages, CyberTipline, Take It Down; FBI tips.fbi.gov not on page; page is minor-focused."
+  },
+  {
+   "front": "What are signs a website is fake?",
+   "source": "https://consumer.ftc.gov/articles/how-avoid-scam",
+   "note": "Partial: FTC lists pressure and wire/crypto/gift-card payment demands; odd domain, too-good prices, no contact details not stated."
+  }
+ ],
+ "tech-terms": [
+  {
+   "front": "What is the cloud?",
+   "source": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-cloud-computing",
+   "note": "Microsoft: delivery of computing services incl. storage and software over the internet."
+  },
+  {
+   "front": "What is the difference between RAM and storage?",
+   "source": "https://en.wikipedia.org/wiki/Random-access_memory"
+  },
+  {
+   "front": "What is a browser?",
+   "source": "https://en.wikipedia.org/wiki/Web_browser"
+  },
+  {
+   "front": "What is a URL?",
+   "source": "https://en.wikipedia.org/wiki/URL"
+  },
+  {
+   "front": "What is an IP address?",
+   "source": "https://en.wikipedia.org/wiki/IP_address"
+  },
+  {
+   "front": "What is Wi-Fi?",
+   "source": "https://en.wikipedia.org/wiki/Wi-Fi"
+  },
+  {
+   "front": "What is a router?",
+   "source": "https://en.wikipedia.org/wiki/Router_(computing)",
+   "note": "Partial: home routers forward traffic between home computers and the internet; device-to-device role only implied."
+  },
+  {
+   "front": "What is Bluetooth?",
+   "source": "https://en.wikipedia.org/wiki/Bluetooth"
+  },
+  {
+   "front": "What is bandwidth (or internet speed)?",
+   "source": "https://en.wikipedia.org/wiki/Bandwidth_(computing)"
+  },
+  {
+   "front": "What is latency?",
+   "source": "https://en.wikipedia.org/wiki/Latency_(engineering)",
+   "note": "Partial: latency = time delay; online games sensitive to latency; network ms unit and calls not stated."
+  },
+  {
+   "front": "What is a gigabyte (GB)?",
+   "source": "https://en.wikipedia.org/wiki/Gigabyte",
+   "note": "Partial: GB = one billion bytes; photo sizes not stated."
+  },
+  {
+   "front": "What is an operating system?",
+   "source": "https://en.wikipedia.org/wiki/Operating_system"
+  },
+  {
+   "front": "What is an app?",
+   "source": "https://en.wikipedia.org/wiki/Application_software"
+  },
+  {
+   "front": "What is a file extension?",
+   "source": "https://en.wikipedia.org/wiki/Filename_extension"
+  },
+  {
+   "front": "What is a PDF?",
+   "source": "https://en.wikipedia.org/wiki/PDF"
+  },
+  {
+   "front": "What is a screenshot?",
+   "source": "https://en.wikipedia.org/wiki/Screenshot"
+  },
+  {
+   "front": "What is a cache?",
+   "source": "https://en.wikipedia.org/wiki/Cache_(computing)",
+   "note": "Partial: cache stores data so later requests are faster; clearing cache to fix glitches not stated."
+  },
+  {
+   "front": "What is \"restart\" good for?",
+   "source": "https://en.wikipedia.org/wiki/Reboot",
+   "note": "Partial: reboot used to work around software bugs; finishing updates not stated."
+  },
+  {
+   "front": "What is an algorithm?",
+   "source": "https://en.wikipedia.org/wiki/Algorithm",
+   "note": "Partial: definition plus social media recommender 'algorithms' mentioned."
+  },
+  {
+   "front": "What is artificial intelligence (AI)?",
+   "source": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+  },
+  {
+   "front": "What is a chatbot?",
+   "source": "https://en.wikipedia.org/wiki/Chatbot"
+  },
+  {
+   "front": "What is two-way sync?",
+   "source": "https://en.wikipedia.org/wiki/File_synchronization"
+  },
+  {
+   "front": "What is streaming?",
+   "source": "https://en.wikipedia.org/wiki/Streaming_media"
+  },
+  {
+   "front": "What is an email attachment?",
+   "source": "https://www.cisa.gov/news-events/news/using-caution-email-attachments"
+  },
+  {
+   "front": "What is CC vs BCC in email?",
+   "source": "https://en.wikipedia.org/wiki/Blind_carbon_copy"
+  },
+  {
+   "front": "What is spam?",
+   "source": "https://en.wikipedia.org/wiki/Spamming"
+  },
+  {
+   "front": "What is a pop-up blocker?",
+   "source": "https://en.wikipedia.org/wiki/Pop-up_ad",
+   "note": "Partial: says most browsers provide pop-up blocking tools."
+  },
+  {
+   "front": "What is GPS?",
+   "source": "https://www.gps.gov/",
+   "note": "Partial: GPS.gov says GPS provides positioning, navigation, timing; satellites not mentioned on page."
+  },
+  {
+   "front": "What is 5G?",
+   "source": "https://en.wikipedia.org/wiki/5G"
+  },
+  {
+   "front": "What is a smart home device?",
+   "source": "https://consumer.ftc.gov/articles/securing-your-internet-connected-devices-home",
+   "note": "Partial: thermostat and IP cameras named (doorbell cam not); change default passwords, update supported."
+  }
+ ],
+ "kitchen-safety": [
+  {
+   "front": "Safe internal temperature for chicken and turkey?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart"
+  },
+  {
+   "front": "Safe internal temperature for ground beef or pork?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart"
+  },
+  {
+   "front": "Safe internal temperature for beef, pork or lamb steaks and roasts?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart"
+  },
+  {
+   "front": "Safe internal temperature for fish?",
+   "source": "https://www.fda.gov/media/107000/download",
+   "note": "FDA chart: fin fish 145F or opaque and separates easily with fork."
+  },
+  {
+   "front": "Safe temperature for reheating leftovers?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart"
+  },
+  {
+   "front": "Safe internal temperature for egg dishes like quiche?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+   "note": "Partial: egg dishes (frittata, quiche) 160F; casseroles listed at 165F, not 160F."
+  },
+  {
+   "front": "What is the only reliable way to tell meat is cooked safely?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-thermometers"
+  },
+  {
+   "front": "What temperature should your fridge be?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe"
+  },
+  {
+   "front": "What temperature should your freezer be?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe"
+  },
+  {
+   "front": "What are the four steps to food safety?",
+   "source": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety"
+  },
+  {
+   "front": "How long can perishable food sit out?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe"
+  },
+  {
+   "front": "Three safe ways to thaw food?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods"
+  },
+  {
+   "front": "Why not thaw meat on the counter?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods"
+  },
+  {
+   "front": "How long do most cooked leftovers last in the fridge?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+  },
+  {
+   "front": "Should you wash raw chicken?",
+   "source": "https://www.fsis.usda.gov/news-events/news-press-releases/washing-raw-poultry-our-science-your-choice"
+  },
+  {
+   "front": "Why use separate cutting boards?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe"
+  },
+  {
+   "front": "How long should you wash your hands before cooking?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe"
+  },
+  {
+   "front": "\"Use by\" vs \"best by\" dates?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating",
+   "note": "Partial: FSIS: best-by = quality not safety; use-by = last date for peak quality, safety date only for infant formula."
+  },
+  {
+   "front": "How do you cool a large pot of food safely?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+  },
+  {
+   "front": "Is it safe to refreeze thawed food?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods"
+  },
+  {
+   "front": "Why not eat raw cookie dough?",
+   "source": "https://www.cdc.gov/food-safety/foods/no-raw-dough.html"
+  },
+  {
+   "front": "What do you do with a can that is bulging or leaking?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/shelf-stable-food"
+  },
+  {
+   "front": "How do you put out a small microwave fire?",
+   "source": "https://content.nfpa.org/-/media/project/storefront/catalog/files/safety-tip-sheets/microwavesafetytips.pdf"
+  },
+  {
+   "front": "Why keep most metal out of a microwave?",
+   "source": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/cooking-microwave-ovens",
+   "note": "Partial: FSIS says metal causes arcing (sparks); takeout containers with metal can spark and catch fire."
+  },
+  {
+   "front": "How do you prevent cuts with knives?",
+   "source": "https://www.cedars-sinai.org/health-topics/be-careful-with-kitchen-knives",
+   "note": "Partial: says dull blade more dangerous, use plastic/wood board; 'cut away from yourself' and stable board not stated."
+  },
+  {
+   "front": "Which foods are high-risk for food poisoning?",
+   "source": "https://www.cdc.gov/food-safety/foods/safer-food-choices.html",
+   "note": "Partial: CDC flags raw/undercooked meat, poultry, eggs, seafood, raw milk, sprouts; deli meats advice is for at-risk groups."
+  },
+  {
+   "front": "Who should be extra careful with food safety?",
+   "source": "https://www.foodsafety.gov/people-at-risk",
+   "note": "foodsafety.gov lists 65+, children under 5, weakened immunity, pregnant women."
+  },
+  {
+   "front": "How do you keep cold food cold at a picnic?",
+   "source": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-food-safely-while-eating-outdoors"
+  },
+  {
+   "front": "Why keep raw meat on the bottom shelf of the fridge?",
+   "source": "https://www.cdc.gov/food-safety/foods/chicken.html",
+   "note": "Partial: CDC says keep raw chicken on bottom shelf so juices don't leak onto other foods (chicken only)."
+  },
+  {
+   "front": "How often should you replace a kitchen sponge?",
+   "source": "https://www.cidrap.umn.edu/foodborne-disease/microwave-dishwasher-best-cleaning-sponges",
+   "note": "Partial: USDA study: wet sponge 1 min microwave / dishwasher kills bacteria; replace every 1-2 wks per America's Test Kitchen; 'daily' not stated."
+  }
+ ],
+ "car-care": [
+  {
+   "front": "Where do you find the right tire pressure?",
+   "source": "https://www.ustires.org/tire-care-safety/tire-care-essentials",
+   "note": "Partial: USTMA says label on driver's door or manual; 'not the sidewall number' backed by NHTSA docs (sidewall = maximum)."
+  },
+  {
+   "front": "When should you check tire pressure?",
+   "source": "https://www.ustires.org/tire-care-safety/tire-care-essentials"
+  },
+  {
+   "front": "What is the penny test?",
+   "source": "https://www.ustires.org/tire-care-safety/tire-care-essentials"
+  },
+  {
+   "front": "What does a red warning light usually mean?",
+   "source": "https://info.oregon.aaa.com/whats-your-car-trying-to-tell-you-with-that-dashboard-light/"
+  },
+  {
+   "front": "What does a steady check engine light mean?",
+   "source": "https://www.consumerreports.org/cars/car-repair-maintenance/what-does-check-engine-light-mean-a2041364753/"
+  },
+  {
+   "front": "What does a flashing check engine light mean?",
+   "source": "https://www.consumerreports.org/cars/car-repair-maintenance/what-does-check-engine-light-mean-a2041364753/"
+  },
+  {
+   "front": "What does the oil can warning light mean?",
+   "source": "https://mwg.aaa.com/via/car/oil-pressure-light",
+   "note": "AAA: if low oil pressure light comes on, immediately pull over."
+  },
+  {
+   "front": "What does the thermometer warning light mean?",
+   "source": "https://mwg.aaa.com/via/car/prevent-overheating",
+   "note": "AAA: pull over when safe and turn vehicle off to cool."
+  },
+  {
+   "front": "Why never open a hot radiator cap?",
+   "source": "https://www.firestonecompleteautocare.com/blog/maintenance/when-car-overheats/"
+  },
+  {
+   "front": "How do you check engine oil?",
+   "source": "https://www.consumerreports.org/cars/car-repair-maintenance/how-to-check-car-engine-oil-a7618306432/"
+  },
+  {
+   "front": "How often should you change oil?",
+   "source": "https://www.aaa.com/autorepair/articles/how-often-should-you-change-your-oil",
+   "note": "AAA: follow manual; synthetic-oil cars often 7,500 or 10,000 mi, conventional ~5,000."
+  },
+  {
+   "front": "What are brake warning signs?",
+   "source": "https://cluballiance.aaa.com/the-extra-mile/advice/car/4-signs-that-your-brakes-need-service"
+  },
+  {
+   "front": "Why rotate tires?",
+   "source": "https://www.ustires.org/tire-care-safety/tire-care-essentials"
+  },
+  {
+   "front": "How do you jump-start a car?",
+   "source": "https://www.consumerreports.org/cars/car-batteries/jump-start-car-with-dead-battery-a1028630350/"
+  },
+  {
+   "front": "What should a car emergency kit have?",
+   "source": "https://mwg.aaa.com/via/car/car-emergency-kit-essentials"
+  },
+  {
+   "front": "What do you do if a tire blows out?",
+   "source": "https://www.acg.aaa.com/connect/blogs/4c/auto/tire-blowout-tips"
+  },
+  {
+   "front": "What do you do if your brakes fail?",
+   "source": "https://www.dmv.ca.gov/portal/driver-education-and-safety/special-interest-driver-guides/teen-drivers/",
+   "note": "Partial: CA DMV: downshift, pump pedal only if no ABS (press firmly with ABS), parking brake, keep steering; 'gradually' via AAA."
+  },
+  {
+   "front": "Where should you change a flat tire?",
+   "source": "https://www.aaa.com/autorepair/articles/how-to-change-a-tire-in-11-easy-steps"
+  },
+  {
+   "front": "How often should wiper blades be replaced?",
+   "source": "https://www.acg.aaa.com/connect/blogs/6c/auto/when-to-replace-your-windshield-wipers-and-why-it-matters"
+  },
+  {
+   "front": "Why keep at least half a tank in winter?",
+   "source": "https://info.oregon.aaa.com/ice-isnt-nice-tips-for-fighting-the-freeze/",
+   "note": "AAA: half tank prevents fuel line freeze, reserve to run engine for heat."
+  },
+  {
+   "front": "Why never run a car in a closed garage?",
+   "source": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers?language=en"
+  },
+  {
+   "front": "What does a car's VIN identify?",
+   "source": "https://www.nhtsa.gov/recalls",
+   "note": "Partial: NHTSA references 17-character VIN for recall lookups; 'unique', records/insurance use not stated."
+  },
+  {
+   "front": "How do you check for recalls?",
+   "source": "https://www.nhtsa.gov/recalls"
+  },
+  {
+   "front": "What is the purpose of coolant (antifreeze)?",
+   "source": "https://www.aaa.com/autorepair/articles/car-fluids-how-to-check-and-maintain-them-for-peak-performance"
+  },
+  {
+   "front": "Why replace the cabin air filter?",
+   "source": "https://www.aaa.com/autorepair/articles/the-importance-of-cabin-air-filter-replacement-for-your-vehicle"
+  }
+ ],
+ "home-care": [
+  {
+   "front": "Why should you know where the main water shut-off valve is?",
+   "source": "https://www.ready.gov/safety-skills",
+   "note": "Partial: Ready.gov says locate and tag main water valve; CR frozen-pipes page says turn off main if a pipe breaks."
+  },
+  {
+   "front": "What is a circuit breaker?",
+   "source": "https://www.cpsc.gov/s3fs-public/518.pdf",
+   "note": "Partial: CPSC: breakers trip from overload; some reset by moving to OFF then ON."
+  },
+  {
+   "front": "What is a GFCI outlet?",
+   "source": "https://en.wikipedia.org/wiki/Residual-current_device"
+  },
+  {
+   "front": "How often should you change an HVAC air filter?",
+   "source": "https://www.consumerreports.org/home-garden/home-maintenance-repairs/filters-you-should-be-changing-at-home-a7259829473/",
+   "note": "Partial: CR says about every 3 months, more often with pets/allergies; EPA says 60-90 days. '1 month' lower bound not stated."
+  },
+  {
+   "front": "How often should you replace smoke alarm batteries?",
+   "source": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html",
+   "note": "Batteries yearly, sealed 10-yr exception (Red Cross); replace alarm >10 yrs per CPSC."
+  },
+  {
+   "front": "How often should you clean the dryer lint trap?",
+   "source": "https://www.cpsc.gov/s3fs-public/5022.pdf",
+   "note": "CPSC: clean lint screen before/after each load; NFPA: failure to clean = leading cause of dryer fires."
+  },
+  {
+   "front": "How do you unclog a toilet?",
+   "source": "https://www.thisoldhouse.com/bathrooms/how-to-unclog-a-toilet",
+   "note": "Partial: flange plunger and avoid chemical cleaners supported; push vs pull technique differs by source."
+  },
+  {
+   "front": "Why not pour grease down the drain?",
+   "source": "https://www.epa.gov/septic/how-care-your-septic-system",
+   "note": "Partial: EPA says never pour cooking oil/grease down drain; 'let cool, trash' not stated on this page."
+  },
+  {
+   "front": "What should you do if a pipe freezes?",
+   "source": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html",
+   "note": "Red Cross: keep faucet open, hair dryer / hot towels; no open flame per Consumer Reports frozen-pipes page."
+  },
+  {
+   "front": "How do you prevent frozen pipes?",
+   "source": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html",
+   "note": "Drip faucets, open cabinets per Red Cross; 55F from NWS ExtremeCold PSA (weather.gov)."
+  },
+  {
+   "front": "Why clean gutters?",
+   "source": "https://en.wikipedia.org/wiki/Rain_gutter",
+   "note": "Partial: gutters protect walls/foundations; clogged gutters overflow into building; roof not named."
+  },
+  {
+   "front": "What causes most mold indoors?",
+   "source": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+   "note": "Partial: EPA: moisture control is key, fix leaks; humidity below 60%, ideally 30-50% (card says ~50%)."
+  },
+  {
+   "front": "Why test your home for radon?",
+   "source": "https://www.epa.gov/radon/health-risk-radon",
+   "note": "Partial: EPA: second leading cause of lung cancer; epa.gov/radon says can't see or smell it; 'kits cheap' not stated."
+  },
+  {
+   "front": "Which way should a ceiling fan spin in summer?",
+   "source": "https://en.wikipedia.org/wiki/Ceiling_fan"
+  },
+  {
+   "front": "Why caulk around tubs and windows?",
+   "source": "https://en.wikipedia.org/wiki/Caulk",
+   "note": "Partial: caulk seals gaps against water and air; tubs/windows not named."
+  },
+  {
+   "front": "How do you find a stud in a wall?",
+   "source": "https://en.wikipedia.org/wiki/Stud_finder",
+   "note": "Partial: stud finder and 16-inch spacing supported; knock method not stated."
+  },
+  {
+   "front": "What is a sump pump?",
+   "source": "https://en.wikipedia.org/wiki/Sump_pump"
+  },
+  {
+   "front": "What is a water heater pressure relief valve?",
+   "source": "https://en.wikipedia.org/wiki/Water_heating"
+  },
+  {
+   "front": "How do you shut off gas to a home?",
+   "source": "https://www.ready.gov/safety-skills",
+   "note": "Partial: turn off at outside main valve; only professional turns it back on; quarter-turn/crosswise detail not stated."
+  },
+  {
+   "front": "Why should furniture be anchored to the wall?",
+   "source": "https://www.anchorit.gov/",
+   "note": "Partial: anchoring prevents tip-over injuries and deaths; children not singled out in fetched text."
+  },
+  {
+   "front": "What should you do with old paint, batteries and electronics?",
+   "source": "https://www.epa.gov/hw/household-hazardous-waste-hhw",
+   "note": "Partial: paints and batteries are HHW, keep out of trash; electronics recycling per epa.gov/recycle/electronics-donation-and-recycling."
+  },
+  {
+   "front": "Why seal up drafts around doors and windows?",
+   "source": "https://en.wikipedia.org/wiki/Weatherstripping",
+   "note": "Wikipedia: weatherstripping saves heating/AC energy, improves comfort; page flagged needs citations."
+  },
+  {
+   "front": "How do you reset a tripped GFCI outlet?",
+   "source": "https://www.esfi.org/how-to-use-gfcis/",
+   "note": "Partial: ESFI: press RESET to restore; contact electrician if it doesn't work; 'fix cause first' not stated."
+  }
+ ],
+ "us-civics": [
+  {
+   "front": "What is the supreme law of the land?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What does the Constitution do?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "The idea of self-government is in the first three words of the Constitution. What are they?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What is an amendment?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What are the first ten amendments called?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "How many amendments does the Constitution have?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "When was the Constitution written?",
+   "source": "https://www.archives.gov/founding-docs/more-perfect-union"
+  },
+  {
+   "front": "What did the Declaration of Independence do?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who wrote most of the Declaration of Independence?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Name two rights in the Declaration of Independence.",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What are the five freedoms of the First Amendment?",
+   "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+  },
+  {
+   "front": "What does the Second Amendment protect?",
+   "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+  },
+  {
+   "front": "What does the Fourth Amendment protect against?",
+   "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+  },
+  {
+   "front": "What does the Fifth Amendment let you do?",
+   "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+  },
+  {
+   "front": "What does the Sixth Amendment guarantee?",
+   "source": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+  },
+  {
+   "front": "What did the 13th Amendment do?",
+   "source": "https://www.archives.gov/founding-docs/amendments-11-27"
+  },
+  {
+   "front": "What did the 14th Amendment do?",
+   "source": "https://www.archives.gov/founding-docs/amendments-11-27"
+  },
+  {
+   "front": "What did the 15th Amendment do?",
+   "source": "https://www.archives.gov/founding-docs/amendments-11-27"
+  },
+  {
+   "front": "What did the 19th Amendment do?",
+   "source": "https://www.archives.gov/founding-docs/amendments-11-27"
+  },
+  {
+   "front": "What did the 26th Amendment do?",
+   "source": "https://www.archives.gov/founding-docs/amendments-11-27"
+  },
+  {
+   "front": "What economic system does the US have?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What is the \"rule of law\"?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What are the three branches of government?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What stops one branch from becoming too powerful?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who is in charge of the executive branch?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who makes federal laws?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What are the two parts of Congress?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "How many US senators are there?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "note": "Art. I sec. 3: two Senators per state; 100 total in USCIS Q18"
+  },
+  {
+   "front": "How long is a senator's term?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+  },
+  {
+   "front": "How many voting members are in the House of Representatives?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "How long is a representative's term?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Why do some states have more representatives than others?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "note": "Art. I sec. 2: apportioned by numbers, enumeration every ten years"
+  },
+  {
+   "front": "How long is a President's term, and how many can they serve?",
+   "source": "https://www.archives.gov/founding-docs/amendments-11-27",
+   "note": "22nd Am. (no more than twice) here; 4-year term in Art. II / USCIS Q26"
+  },
+  {
+   "front": "In what month do we vote for President?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who becomes President if the President can no longer serve?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who is next after the Vice President in the line of succession?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who is Commander in Chief of the military?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who signs bills to become laws?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who vetoes bills?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "note": "Art. I sec. 7: two-thirds of each House override; President vetoes per USCIS Q34"
+  },
+  {
+   "front": "What does the President's Cabinet do?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What does the judicial branch do?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What is the highest court in the US?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "How many justices are on the Supreme Court?",
+   "source": "https://www.supremecourt.gov/about/justices.aspx"
+  },
+  {
+   "front": "How long do federal judges serve?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "note": "Art. III: 'during good Behaviour' (life tenure implied, not stated)"
+  },
+  {
+   "front": "Who nominates and who confirms Supreme Court justices?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "note": "Art. II sec. 2: President nominates, Senate advice and consent"
+  },
+  {
+   "front": "What is the Electoral College?",
+   "source": "https://www.archives.gov/electoral-college/about"
+  },
+  {
+   "front": "Name one power of the federal government.",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Name one power of the states.",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What are the two major political parties?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who can vote in federal elections?",
+   "source": "https://www.usa.gov/who-can-vote"
+  },
+  {
+   "front": "Name one responsibility only for US citizens.",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Name two ways Americans can take part in democracy.",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "When is the last day to file federal income tax returns?",
+   "source": "https://www.irs.gov/filing/individuals/when-to-file",
+   "note": "April 15 + weekend/holiday shift to next business day stated"
+  },
+  {
+   "front": "What is the capital of the United States?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Where is the Statue of Liberty?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Why does the flag have 13 stripes?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Why does the flag have 50 stars?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What is the national anthem?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "When do we celebrate Independence Day?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What war did the Americans fight to win independence?",
+   "source": "https://www.battlefields.org/learn/revolutionary-war"
+  },
+  {
+   "front": "Who is the \"Father of Our Country\"?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who was President during the Civil War?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt",
+   "note": "USCIS Q75 (Lincoln, Civil War)"
+  },
+  {
+   "front": "What did the Emancipation Proclamation do?",
+   "source": "https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation"
+  },
+  {
+   "front": "When was the Civil War?",
+   "source": "https://www.battlefields.org/learn/civil-war"
+  },
+  {
+   "front": "What territory did the US buy from France in 1803?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What did Martin Luther King Jr. do?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt",
+   "note": "partial: USCIS says fought for civil rights / equality; 'led the movement' not stated"
+  },
+  {
+   "front": "What did Susan B. Anthony do?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who was President during the Great Depression and most of World War II?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "What major event happened on September 11, 2001?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Who did the US fight in World War II?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt",
+   "note": "partial: lists Japan, Germany, Italy; 'Axis' label not stated"
+  },
+  {
+   "front": "What was the main concern of the US during the Cold War?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt",
+   "note": "partial: USCIS says Communism; Soviet Union not named"
+  },
+  {
+   "front": "What are the 3 branches' main buildings?",
+   "source": "https://www.supremecourt.gov/about/courtbuilding.aspx",
+   "note": "partial: this page backs Supreme Court Building only; Capitol at aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building, White House at whitehouse.gov"
+  },
+  {
+   "front": "What is a filibuster?",
+   "source": "https://www.senate.gov/about/powers-procedures/filibusters-cloture.htm",
+   "note": "cloture = 60 votes stated; 'most bills' not stated"
+  },
+  {
+   "front": "How does a bill become a law?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript",
+   "note": "Art. I sec. 7; 'same form' not stated verbatim"
+  },
+  {
+   "front": "What is the minimum age to be President?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+  },
+  {
+   "front": "Minimum ages for senators and representatives?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+  },
+  {
+   "front": "What is impeachment?",
+   "source": "https://www.senate.gov/about/powers-procedures/impeachment.htm"
+  },
+  {
+   "front": "How is the Constitution amended?",
+   "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+  },
+  {
+   "front": "What is the Miranda warning?",
+   "source": "https://www.uscourts.gov/educational-resources/educational-activities/facts-and-case-summary-jdb-v-north-carolina"
+  },
+  {
+   "front": "What is jury duty?",
+   "source": "https://www.uscourts.gov/services-forms/jury-service",
+   "note": "states jury service is a civic duty"
+  }
+ ],
+ "us-states": [
+  {
+   "front": "Capital of Alabama?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Alaska?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Arizona?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Arkansas?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of California?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Colorado?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Connecticut?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Delaware?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Florida?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Georgia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Hawaii?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Idaho?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Illinois?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Indiana?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Iowa?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Kansas?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Kentucky?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Louisiana?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Maine?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Maryland?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Massachusetts?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Michigan?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Minnesota?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Mississippi?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Missouri?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Montana?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Nebraska?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Nevada?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of New Hampshire?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of New Jersey?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of New Mexico?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of New York?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of North Carolina?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of North Dakota?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Ohio?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Oklahoma?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Oregon?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Pennsylvania?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Rhode Island?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of South Carolina?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of South Dakota?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Tennessee?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Texas?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Utah?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Vermont?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Virginia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Washington?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of West Virginia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Wisconsin?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  },
+  {
+   "front": "Capital of Wyoming?",
+   "source": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+   "note": "Wikipedia list table (Britannica list 403)"
+  }
+ ],
+ "us-geography": [
+  {
+   "front": "How many states are there?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt",
+   "note": "Q97: 50 states"
+  },
+  {
+   "front": "Largest state by area?",
+   "source": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
+   "note": "area table: Alaska largest"
+  },
+  {
+   "front": "Smallest state by area?",
+   "source": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
+   "note": "area table: Rhode Island smallest"
+  },
+  {
+   "front": "Most populous state?",
+   "source": "https://www.census.gov/library/stories/state-by-state/california.html"
+  },
+  {
+   "front": "Which two countries border the US?",
+   "source": "https://en.wikipedia.org/wiki/Borders_of_the_United_States"
+  },
+  {
+   "front": "Which ocean is on the East Coast? The West Coast?",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Longest river in the US?",
+   "source": "https://www.usgs.gov/water-science-school/science/rivers-world-worlds-longest-rivers",
+   "note": "Missouri 2,540 mi, Mississippi 2,340 mi; other USGS pages give ~2,300 mi for both"
+  },
+  {
+   "front": "Which river was the western border of the US in 1783?",
+   "source": "https://www.archives.gov/milestone-documents/treaty-of-paris"
+  },
+  {
+   "front": "Highest peak in the US?",
+   "source": "https://www.usgs.gov/news/national-news-release/new-elevation-nations-highest-peak",
+   "note": "2015 release calls it Denali; NPS now uses Mount McKinley (renamed 2025)"
+  },
+  {
+   "front": "Highest peak in the lower 48 states?",
+   "source": "https://www.fs.usda.gov/r05/inyo/about-area",
+   "note": "14,494 ft"
+  },
+  {
+   "front": "Lowest point in North America?",
+   "source": "https://www.nps.gov/places/badwater-basin.htm"
+  },
+  {
+   "front": "Name the five Great Lakes.",
+   "source": "https://archive.epa.gov/airquality/gr8water/web/html/lakes.html",
+   "note": "names stated; HOMES mnemonic not"
+  },
+  {
+   "front": "Largest Great Lake?",
+   "source": "https://archive.epa.gov/airquality/gr8water/web/html/lakes.html",
+   "note": "states largest by volume"
+  },
+  {
+   "front": "Which Great Lake is entirely in the US?",
+   "source": "https://ecowatch.noaa.gov/regions/great-lakes/lake-michigan"
+  },
+  {
+   "front": "Main mountain range in the East?",
+   "source": "https://en.wikipedia.org/wiki/Appalachian_Mountains",
+   "note": "partial: 'range in eastern North America'; 'main' not stated"
+  },
+  {
+   "front": "Main mountain range in the West?",
+   "source": "https://en.wikipedia.org/wiki/Rocky_Mountains",
+   "note": "partial: 'major range in western North America'"
+  },
+  {
+   "front": "Name one US territory.",
+   "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.txt"
+  },
+  {
+   "front": "Which state is made up only of islands?",
+   "source": "https://budget.hawaii.gov/budget/state-of-hawaii-background-information/",
+   "note": "partial: archipelago of islands; 'only such state' not stated"
+  },
+  {
+   "front": "How many time zones do the 50 states span?",
+   "source": "https://www.nist.gov/pml/time-and-frequency-division/local-time-faqs",
+   "note": "partial: lists 9 US zones incl. territory zones; 6 for 50 states inferred"
+  },
+  {
+   "front": "Which state borders only one other state?",
+   "source": "https://www.maine.gov/sos/maineatlas/explore-the-atlas/maine-only-state-bordering-just-one-state"
+  },
+  {
+   "front": "Where do four states meet at one point?",
+   "source": "https://navajonationparks.org/navajo-tribal-parks/four-corners-monument/"
+  },
+  {
+   "front": "What was the first US national park?",
+   "source": "https://www.nps.gov/yell/learn/historyculture/index.htm"
+  },
+  {
+   "front": "Which canyon did the Colorado River carve in Arizona?",
+   "source": "https://www.nps.gov/grca/learn/nature/geologicformations.htm"
+  },
+  {
+   "front": "Which state was the last to join the union?",
+   "source": "https://www.archives.gov/legislative/features/hawaii",
+   "note": "Hawaii 50th, Aug 21 1959; Alaska Jan 3 1959 per senate.gov/states/AK/timeline.htm"
+  },
+  {
+   "front": "Which were the first and the original number of states?",
+   "source": "https://delaware.gov/topics/facts/"
+  }
+ ],
+ "world-capitals": [
+  {
+   "front": "Capital of France?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Germany?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Italy?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Spain?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Portugal?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of the United Kingdom?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Ireland?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of the Netherlands?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Belgium?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Switzerland?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Austria?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Poland?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Sweden?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Norway?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Denmark?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Finland?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Greece?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Turkey?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Russia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Ukraine?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Hungary?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Czechia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Egypt?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Nigeria?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Ghana?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Kenya?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Ethiopia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Morocco?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Tanzania?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals",
+   "note": "Page lists Dodoma; says Dar es Salaam is former capital hosting ministries, does not state 'largest city'."
+  },
+  {
+   "front": "Capital of Senegal?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of South Africa?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of the United States?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Canada?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Mexico?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Cuba?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Jamaica?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Brazil?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Argentina?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Chile?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Peru?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Colombia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Venezuela?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of China?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Japan?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of South Korea?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of India?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Pakistan?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Bangladesh?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Thailand?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Vietnam?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of the Philippines?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Malaysia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Saudi Arabia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Iran?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of the United Arab Emirates?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Australia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of New Zealand?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Iceland?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Romania?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Bulgaria?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Serbia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Croatia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Slovakia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Slovenia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Estonia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Latvia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Lithuania?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Belarus?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Luxembourg?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Algeria?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Tunisia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Libya?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Sudan?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Uganda?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Rwanda?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Zimbabwe?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Zambia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Angola?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Mali?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Cameroon?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of the Democratic Republic of the Congo?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Guatemala?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Honduras?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of El Salvador?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Nicaragua?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Costa Rica?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Panama?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of the Dominican Republic?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Haiti?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Ecuador?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Uruguay?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Paraguay?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Afghanistan?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Nepal?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Sri Lanka?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals",
+   "note": "Page lists Kotte legislative; Colombo as executive/judicial capital, not 'commercial'."
+  },
+  {
+   "front": "Capital of Singapore?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Mongolia?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Jordan?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Lebanon?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Syria?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Qatar?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Kazakhstan?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of Fiji?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
+   "front": "Capital of North Korea?",
+   "source": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  }
+ ],
+ "earth-space": [
+  {
+   "front": "The 8 planets in order from the Sun?",
+   "source": "https://science.nasa.gov/solar-system/planets/",
+   "note": "Order confirmed; mnemonic not sourced."
+  },
+  {
+   "front": "Largest planet?",
+   "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+   "front": "Hottest planet?",
+   "source": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  {
+   "front": "Planet closest to the Sun?",
+   "source": "https://science.nasa.gov/mercury/"
+  },
+  {
+   "front": "How long does sunlight take to reach Earth?",
+   "source": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
+  },
+  {
+   "front": "Distance from Earth to the Sun?",
+   "source": "https://science.nasa.gov/solar-system/solar-system-facts/"
+  },
+  {
+   "front": "Distance from Earth to the Moon?",
+   "source": "https://science.nasa.gov/moon/facts/",
+   "note": "NASA gives 238,855 mi (384,400 km) average."
+  },
+  {
+   "front": "Speed of light?",
+   "source": "https://spaceplace.nasa.gov/light-year/en/"
+  },
+  {
+   "front": "Age of the Earth?",
+   "source": "https://pubs.usgs.gov/gip/geotime/age.html",
+   "note": "USGS: 4.54 billion years."
+  },
+  {
+   "front": "Why does Earth have seasons?",
+   "source": "https://science.nasa.gov/earth/facts/",
+   "note": "Tilt 23.4 deg stated here; seasons-from-tilt explained at spaceplace.nasa.gov/seasons/en/."
+  },
+  {
+   "front": "Why is there a leap year?",
+   "source": "https://spaceplace.nasa.gov/leap-year/en/"
+  },
+  {
+   "front": "What mostly causes ocean tides?",
+   "source": "https://www.noaa.gov/education/resource-collections/ocean-coasts/tides"
+  },
+  {
+   "front": "What is the air mostly made of?",
+   "source": "https://www.noaa.gov/jetstream/atmosphere"
+  },
+  {
+   "front": "The 7 continents?",
+   "source": "https://education.nationalgeographic.org/resource/Continent/",
+   "note": "Lists Australia (not 'Oceania')."
+  },
+  {
+   "front": "Largest continent?",
+   "source": "https://education.nationalgeographic.org/resource/Continent/"
+  },
+  {
+   "front": "The 5 oceans?",
+   "source": "https://oceanservice.noaa.gov/facts/howmanyoceans.html"
+  },
+  {
+   "front": "Largest ocean?",
+   "source": "https://oceanservice.noaa.gov/facts/howmanyoceans.html"
+  },
+  {
+   "front": "Deepest point in the ocean?",
+   "source": "https://oceanservice.noaa.gov/facts/oceandepth.html",
+   "note": "NOAA: 10,935 m (35,876 ft)."
+  },
+  {
+   "front": "Highest mountain above sea level?",
+   "source": "https://www.britannica.com/place/Mount-Everest"
+  },
+  {
+   "front": "Longest river?",
+   "source": "https://www.britannica.com/summary/Nile-River",
+   "note": "Amazon debate at britannica.com/place/Which-river-is-longer-the-Nile-River-or-the-Amazon-River."
+  },
+  {
+   "front": "Largest hot desert?",
+   "source": "https://education.nationalgeographic.org/resource/desert/"
+  },
+  {
+   "front": "Largest country by area?",
+   "source": "https://www.britannica.com/topic/list-of-the-total-areas-of-the-worlds-countries-dependencies-and-territories-2130540"
+  },
+  {
+   "front": "Most populous country?",
+   "source": "https://www.un.org/development/desa/pd/content/india-overtakes-china-world%E2%80%99s-most-populous-country"
+  },
+  {
+   "front": "World population?",
+   "source": "https://www.un.org/en/dayof8billion"
+  },
+  {
+   "front": "Smallest country?",
+   "source": "https://www.britannica.com/topic/list-of-the-smallest-countries-by-area"
+  },
+  {
+   "front": "Length of the equator?",
+   "source": "https://sealevel.jpl.nasa.gov/ocean-observation/understanding-climate/the-earth/",
+   "note": "JPL: ~24,900 mi (40,100 km)."
+  }
+ ],
+ "history-dates": [
+  {
+   "front": "When was the Magna Carta sealed?",
+   "source": "https://www.archives.gov/exhibits/featured-documents/magna-carta"
+  },
+  {
+   "front": "When did the Western Roman Empire fall?",
+   "source": "https://www.britannica.com/topic/Who-deposed-Romulus-Augustulus-in-476"
+  },
+  {
+   "front": "When did Gutenberg develop the printing press?",
+   "source": "https://www.britannica.com/topic/publishing",
+   "note": "Britannica: about 1440-50."
+  },
+  {
+   "front": "When did Columbus reach the Americas?",
+   "source": "https://www.loc.gov/item/today-in-history/august-03/"
+  },
+  {
+   "front": "Where and when did the Industrial Revolution begin?",
+   "source": "https://www.britannica.com/event/Industrial-Revolution"
+  },
+  {
+   "front": "When was the US Declaration of Independence adopted?",
+   "source": "https://www.archives.gov/milestone-documents/declaration-of-independence"
+  },
+  {
+   "front": "When did the French Revolution begin?",
+   "source": "https://www.britannica.com/event/French-Revolution",
+   "note": "Britannica spans it 1787-1799; 'Revolution of 1789', first climax 1789."
+  },
+  {
+   "front": "When did Britain pass the act abolishing slavery in most of its empire?",
+   "source": "https://www.britannica.com/topic/Slavery-Abolition-Act"
+  },
+  {
+   "front": "When did the US abolish slavery (13th Amendment)?",
+   "source": "https://www.archives.gov/milestone-documents/13th-amendment"
+  },
+  {
+   "front": "First self-governing country where women won the vote in national elections?",
+   "source": "https://nzhistory.govt.nz/politics/womens-suffrage",
+   "note": "Source says first self-governing country; some territories earlier (e.g., Isle of Man)."
+  },
+  {
+   "front": "When was the first powered airplane flight?",
+   "source": "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000"
+  },
+  {
+   "front": "When did the Titanic sink?",
+   "source": "https://www.britannica.com/topic/Titanic"
+  },
+  {
+   "front": "When was World War I?",
+   "source": "https://www.britannica.com/facts/World-War-I"
+  },
+  {
+   "front": "When did Alexander Fleming discover penicillin?",
+   "source": "https://www.acs.org/education/whatischemistry/landmarks/flemingpenicillin.html"
+  },
+  {
+   "front": "When was World War II?",
+   "source": "https://www.britannica.com/facts/World-War-II"
+  },
+  {
+   "front": "When was the United Nations founded?",
+   "source": "https://www.un.org/en/about-us/un-charter"
+  },
+  {
+   "front": "When was the Universal Declaration of Human Rights adopted?",
+   "source": "https://www.un.org/en/about-us/udhr/history-of-the-declaration"
+  },
+  {
+   "front": "When did Ghana become independent?",
+   "source": "https://www.britannica.com/topic/What-Is-the-First-Sub-Saharan-African-Country-to-Gain-Independence"
+  },
+  {
+   "front": "When was the first satellite, Sputnik 1, launched?",
+   "source": "https://www.nasa.gov/history/65-years-ago-sputnik-ushers-in-the-space-age/"
+  },
+  {
+   "front": "When did humans first land on the Moon?",
+   "source": "https://www.nasa.gov/mission/apollo-11/"
+  },
+  {
+   "front": "When did the Berlin Wall fall?",
+   "source": "https://www.britannica.com/question/When-did-the-Berlin-Wall-fall"
+  },
+  {
+   "front": "When was the World Wide Web invented?",
+   "source": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+  },
+  {
+   "front": "When did the Soviet Union dissolve?",
+   "source": "https://history.state.gov/departmenthistory/short-history/berlinwall"
+  },
+  {
+   "front": "When did Nelson Mandela become president of South Africa?",
+   "source": "https://www.un.org/en/exhibits/page/building-legacy-nelson-mandela"
+  },
+  {
+   "front": "When were euro notes and coins introduced?",
+   "source": "https://www.ecb.europa.eu/euro/changeover/2002/html/index.en.html"
+  },
+  {
+   "front": "When did the WHO characterize COVID-19 as a pandemic?",
+   "source": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/Events-as-they-happen",
+   "note": "WHO 'characterized' it as a pandemic; says pandemics are not formally declared."
+  }
+ ],
+ "spanish-basics": [
+  {
+   "front": "In Spanish: \"Hello\"",
+   "source": "https://www.spanishdict.com/translate/hola"
+  },
+  {
+   "front": "In Spanish: \"Good morning\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"Good afternoon\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"Good night\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"Goodbye\"",
+   "source": "https://www.spanishdict.com/translate/adi%C3%B3s"
+  },
+  {
+   "front": "In Spanish: \"See you later\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"Please\"",
+   "source": "https://www.spanishdict.com/translate/por%20favor"
+  },
+  {
+   "front": "In Spanish: \"Thank you\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"You're welcome\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"Excuse me (to get attention)\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"I'm sorry\"",
+   "source": "https://www.spanishdict.com/translate/lo%20siento"
+  },
+  {
+   "front": "In Spanish: \"Yes / No\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away",
+   "note": "Guide gives Si=yes; No=no at spanishdict.com/translate/no."
+  },
+  {
+   "front": "In Spanish: \"How are you?\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"What is your name?\"",
+   "source": "https://www.spanishdict.com/translate/c%C3%B3mo%20te%20llamas"
+  },
+  {
+   "front": "In Spanish: \"My name is…\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"Nice to meet you\"",
+   "source": "https://www.spanishdict.com/translate/mucho%20gusto"
+  },
+  {
+   "front": "In Spanish: \"Do you speak English?\"",
+   "source": "https://www.spanishdict.com/translate/hablas%20ingl%C3%A9s"
+  },
+  {
+   "front": "In Spanish: \"I don't understand\"",
+   "source": "https://www.spanishdict.com/translate/no%20entiendo"
+  },
+  {
+   "front": "In Spanish: \"Can you repeat that?\"",
+   "source": "https://www.spanishdict.com/translate/puede%20repetir",
+   "note": "Gives 'can you repeat' (formal)."
+  },
+  {
+   "front": "In Spanish: \"Where is the bathroom?\"",
+   "source": "https://www.spanishdict.com/translate/d%C3%B3nde%20est%C3%A1%20el%20ba%C3%B1o"
+  },
+  {
+   "front": "In Spanish: \"How much does it cost?\"",
+   "source": "https://www.spanishdict.com/guide/fundamental-spanish-phrases-to-learn-right-away"
+  },
+  {
+   "front": "In Spanish: \"Help!\"",
+   "source": "https://www.spanishdict.com/translate/ayuda",
+   "note": "Only partial: ayuda=help (noun); SpanishDict gives auxilio/socorro for interjection 'help!'."
+  },
+  {
+   "front": "In Spanish: \"I need a doctor\"",
+   "source": "https://www.spanishdict.com/translate/necesito%20un%20m%C3%A9dico",
+   "note": "Partial: word-by-word only (necesitar=need, medico=doctor); full sentence hidden."
+  },
+  {
+   "front": "In Spanish: \"Call 911\"",
+   "source": "https://www.spanishdict.com/translate/llame",
+   "note": "Partial: llame = usted command of llamar (call); full phrase not shown."
+  },
+  {
+   "front": "In Spanish: \"Water\"",
+   "source": "https://www.spanishdict.com/translate/agua"
+  },
+  {
+   "front": "In Spanish: \"Food\"",
+   "source": "https://www.spanishdict.com/translate/comida"
+  },
+  {
+   "front": "In Spanish: \"Today / Tomorrow / Yesterday\"",
+   "source": "https://www.spanishdict.com/translate/hoy",
+   "note": "hoy=today here; manana=tomorrow and ayer=yesterday on their own SpanishDict pages."
+  },
+  {
+   "front": "In Spanish: \"Left / Right / Straight ahead\"",
+   "source": "https://www.spanishdict.com/translate/todo%20derecho",
+   "note": "izquierda/derecha on own pages; todo recto=straight ahead but no Spain label."
+  },
+  {
+   "front": "In Spanish: \"One, two, three, four, five\"",
+   "source": "https://www.spanishdict.com/translate/ten"
+  },
+  {
+   "front": "In Spanish: \"Six, seven, eight, nine, ten\"",
+   "source": "https://www.spanishdict.com/translate/ten"
+  },
+  {
+   "front": "In Spanish: \"Monday, Tuesday, Wednesday\"",
+   "source": "https://www.spanishdict.com/guide/days-of-the-week-in-spanish"
+  },
+  {
+   "front": "In Spanish: \"Thursday, Friday, Saturday, Sunday\"",
+   "source": "https://www.spanishdict.com/guide/days-of-the-week-in-spanish"
+  },
+  {
+   "front": "In Spanish: \"Friend\"",
+   "source": "https://www.spanishdict.com/translate/amigo"
+  },
+  {
+   "front": "In Spanish: \"Family\"",
+   "source": "https://www.spanishdict.com/translate/familia"
+  },
+  {
+   "front": "In Spanish: \"House\"",
+   "source": "https://www.spanishdict.com/translate/casa"
+  },
+  {
+   "front": "In Spanish: \"Work\"",
+   "source": "https://www.spanishdict.com/translate/trabajo"
+  },
+  {
+   "front": "In Spanish: \"I would like…\"",
+   "source": "https://www.spanishdict.com/translate/quisiera"
+  },
+  {
+   "front": "In Spanish: \"The check, please\"",
+   "source": "https://www.spanishdict.com/translate/la%20cuenta%20por%20favor"
+  },
+  {
+   "front": "In Spanish: \"Where is…?\"",
+   "source": "https://www.spanishdict.com/translate/d%C3%B3nde%20est%C3%A1"
+  },
+  {
+   "front": "In Spanish: \"What time is it?\"",
+   "source": "https://www.spanishdict.com/translate/qu%C3%A9%20hora%20es"
+  }
+ ],
+ "inventions-people": [
+  {
+   "front": "Who developed the theory of relativity?",
+   "source": "https://en.wikipedia.org/wiki/Albert_Einstein",
+   "note": "Lead sentence on relativity is uncited."
+  },
+  {
+   "front": "Who described the laws of motion and universal gravitation?",
+   "source": "https://en.wikipedia.org/wiki/Isaac_Newton",
+   "note": "Lead confirms laws in Principia; 1687 date not checked on page."
+  },
+  {
+   "front": "Who proposed evolution by natural selection?",
+   "source": "https://en.wikipedia.org/wiki/Charles_Darwin",
+   "note": "Wallace sent essay with same idea; 'independently' implied."
+  },
+  {
+   "front": "Who did pioneering research on radioactivity and won two Nobel Prizes?",
+   "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+   "front": "Who helped prove germ theory and developed pasteurization?",
+   "source": "https://en.wikipedia.org/wiki/Louis_Pasteur"
+  },
+  {
+   "front": "Who created the first successful vaccine (smallpox)?",
+   "source": "https://en.wikipedia.org/wiki/Edward_Jenner",
+   "note": "First test 14 May 1796."
+  },
+  {
+   "front": "Who developed the polio vaccine, released in 1955?",
+   "source": "https://en.wikipedia.org/wiki/Jonas_Salk",
+   "note": "Announced safe April 12, 1955."
+  },
+  {
+   "front": "Who is credited with inventing the telephone?",
+   "source": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell"
+  },
+  {
+   "front": "Who developed a practical, long-lasting light bulb?",
+   "source": "https://www.nps.gov/edis/learn/kidsyouth/the-electric-light-system-phonograph-motion-pictures.htm"
+  },
+  {
+   "front": "Who designed the AC induction motor and key parts of alternating current (AC) power systems?",
+   "source": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+   "note": "Says contributions to AC system design, not 'championed'."
+  },
+  {
+   "front": "Who made the first powered airplane flight?",
+   "source": "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000"
+  },
+  {
+   "front": "Who proposed the double-helix structure of DNA?",
+   "source": "https://en.wikipedia.org/wiki/Nucleic_acid_double_helix",
+   "note": "Franklin's X-ray data stated; Wilkins named but not tied to X-ray data."
+  },
+  {
+   "front": "Who proposed that the Earth orbits the Sun?",
+   "source": "https://en.wikipedia.org/wiki/Nicolaus_Copernicus"
+  },
+  {
+   "front": "Who used a telescope to discover Jupiter's moons?",
+   "source": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+   "front": "Who invented the World Wide Web?",
+   "source": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+  },
+  {
+   "front": "Who created the first mass-produced affordable car, the Model T?",
+   "source": "https://en.wikipedia.org/wiki/Ford_Model_T"
+  },
+  {
+   "front": "Who wrote what is often called the first computer program?",
+   "source": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+   "note": "Published 1843."
+  },
+  {
+   "front": "Who greatly improved the steam engine in the 1760s and 1770s?",
+   "source": "https://en.wikipedia.org/wiki/James_Watt",
+   "note": "Condenser idea 1765; Watt engine 1776."
+  },
+  {
+   "front": "Who was the first person to walk on the Moon?",
+   "source": "https://www.nasa.gov/mission/apollo-11/"
+  },
+  {
+   "front": "Who was the first person in space?",
+   "source": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+   "front": "Who was the first American woman in space?",
+   "source": "https://en.wikipedia.org/wiki/Sally_Ride"
+  },
+  {
+   "front": "What did Gregor Mendel discover?",
+   "source": "https://en.wikipedia.org/wiki/Gregor_Mendel"
+  },
+  {
+   "front": "What did Johannes Gutenberg invent?",
+   "source": "https://www.britannica.com/topic/publishing",
+   "note": "Britannica: about 1440-50."
+  },
+  {
+   "front": "Who developed the periodic table?",
+   "source": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+   "note": "1869 in body (6 March 1869)."
+  },
+  {
+   "front": "What did Katherine Johnson do at NASA?",
+   "source": "https://en.wikipedia.org/wiki/Katherine_Johnson",
+   "note": "Glenn named in lead; Apollo 11 in body."
+  }
+ ],
+ "human-body": [
+  {
+   "front": "How many bones in an adult body?",
+   "source": "https://my.clevelandclinic.org/health/body/25176-bones",
+   "note": "Source says 206 to 213 depending on counting; 206 is standard figure"
+  },
+  {
+   "front": "Largest organ?",
+   "source": "https://my.clevelandclinic.org/health/body/10978-skin"
+  },
+  {
+   "front": "Longest bone?",
+   "source": "https://my.clevelandclinic.org/health/body/25176-bones"
+  },
+  {
+   "front": "Smallest bone?",
+   "source": "https://my.clevelandclinic.org/health/body/25176-bones"
+  },
+  {
+   "front": "How many muscles in the body?",
+   "source": "https://my.clevelandclinic.org/health/body/21887-muscle"
+  },
+  {
+   "front": "How many chambers does the heart have?",
+   "source": "https://www.nhlbi.nih.gov/health/heart/anatomy"
+  },
+  {
+   "front": "Normal adult resting heart rate?",
+   "source": "https://medlineplus.gov/ency/article/003399.htm"
+  },
+  {
+   "front": "Normal adult breathing rate at rest?",
+   "source": "https://www.lung.org/blog/respiratory-rate-vital-signs"
+  },
+  {
+   "front": "Healthy blood pressure for most adults?",
+   "source": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings"
+  },
+  {
+   "front": "Normal body temperature?",
+   "source": "https://medlineplus.gov/ency/article/002341.htm"
+  },
+  {
+   "front": "What temperature counts as a fever in adults?",
+   "source": "https://my.clevelandclinic.org/health/articles/10881-vital-signs",
+   "note": "Source says higher than 100.4F (38C); MedlinePlus uses lower oral cutoffs"
+  },
+  {
+   "front": "How much blood does an adult have?",
+   "source": "https://ourbloodinstitute.org/blood-matters/blood-pints-human-body/",
+   "note": "Source: ~10.5 pints (~5 L, ~1.3 gal); 1.5 gal is high end"
+  },
+  {
+   "front": "What do red blood cells do?",
+   "source": "https://medlineplus.gov/lab-tests/hemoglobin-test/"
+  },
+  {
+   "front": "What do white blood cells do?",
+   "source": "https://medlineplus.gov/blood.html"
+  },
+  {
+   "front": "What do platelets do?",
+   "source": "https://medlineplus.gov/blood.html"
+  },
+  {
+   "front": "The main blood groups?",
+   "source": "https://health.clevelandclinic.org/universal-blood-donor-type"
+  },
+  {
+   "front": "Universal red blood cell donor type?",
+   "source": "https://health.clevelandclinic.org/universal-blood-donor-type"
+  },
+  {
+   "front": "What does the liver do?",
+   "source": "https://columbiasurgery.org/liver/liver-and-its-functions"
+  },
+  {
+   "front": "What do the kidneys do?",
+   "source": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
+  },
+  {
+   "front": "What do the lungs exchange?",
+   "source": "https://my.clevelandclinic.org/health/body/8960-lungs"
+  },
+  {
+   "front": "What does the pancreas make that controls blood sugar?",
+   "source": "https://medlineplus.gov/pancreaticdiseases.html"
+  },
+  {
+   "front": "Which vitamin does skin make in sunlight?",
+   "source": "https://my.clevelandclinic.org/health/articles/15050-vitamin-d-vitamin-d-deficiency"
+  },
+  {
+   "front": "How much of an adult body is water?",
+   "source": "https://www.usgs.gov/special-topics/water-science-school/science/water-you-water-and-human-body",
+   "note": "Source: 'up to 60%'; men ~60%, women ~55%"
+  },
+  {
+   "front": "How many teeth do adults and children have?",
+   "source": "https://www.merckmanuals.com/home/mouth-and-dental-disorders/biology-of-the-mouth-and-teeth/biology-of-the-teeth",
+   "note": "Supported via search snippet (32 permanent incl wisdom); 20 baby teeth per Colgate snippet"
+  },
+  {
+   "front": "Do antibiotics work on colds and flu?",
+   "source": "https://www.cdc.gov/antibiotic-use/about/index.html"
+  },
+  {
+   "front": "How long should you wash your hands?",
+   "source": "https://www.cdc.gov/clean-hands/about/index.html"
+  }
+ ],
+ "nutrition-sleep": [
+  {
+   "front": "How much sleep do adults need?",
+   "source": "https://www.cdc.gov/sleep/about/index.html",
+   "note": "CDC: 7 or more hours (18-60); 7-9 listed only for 61-64"
+  },
+  {
+   "front": "How much sleep do teenagers need?",
+   "source": "https://www.cdc.gov/sleep/about/index.html",
+   "note": "CDC lists 8-10 hours for ages 13-17"
+  },
+  {
+   "front": "How does sleep help memory?",
+   "source": "https://www.nhlbi.nih.gov/health/sleep/why-sleep-important",
+   "note": "Source: sleep helps learning and long-term memory formation"
+  },
+  {
+   "front": "How does alcohol affect sleep?",
+   "source": "https://www.sleepfoundation.org/nutrition/alcohol-and-sleep"
+  },
+  {
+   "front": "How long does caffeine stay in your system?",
+   "source": "https://www.houstonmethodist.org/blog/articles/2021/oct/caffeine-sleep-how-long-does-caffeine-keep-you-awake/",
+   "note": "Source gives half-life 4-6 hours (citing FDA)"
+  },
+  {
+   "front": "Why stop screens before bed?",
+   "source": "https://kidshealth.org/en/teens/blue-light.html",
+   "note": "Search snippet: blue light delays melatonin; avoid screens 1-2 h before bed. Stimulation part not stated"
+  },
+  {
+   "front": "Calories per gram of carbohydrate, protein, fat and alcohol?",
+   "source": "https://medlineplus.gov/ency/patientinstructions/000104.htm",
+   "note": "Carb/protein 4, fat 9 confirmed; alcohol 7 not on page"
+  },
+  {
+   "front": "How many servings of fruit and vegetables a day (US Dietary Guidelines)?",
+   "source": "https://www.aafp.org/pubs/afp/issues/2026/0700/practice-guidelines-dietary-guidelines.html",
+   "note": "AAFP DGA 2025-2030 summary: 3 veg, 2 fruit; frozen/dried/canned OK if no or limited added sugar; 2,000-cal framing stated for dairy"
+  },
+  {
+   "front": "How much sodium a day at most (US Dietary Guidelines)?",
+   "source": "https://www.fda.gov/food/nutrition-education-resources-materials/sodium-your-diet",
+   "note": "FDA: <2,300 mg ~1 tsp salt; 14+ age cutoff from DGA text per search snippet"
+  },
+  {
+   "front": "How much added sugar (US Dietary Guidelines 2025–2030)?",
+   "source": "https://www.aafp.org/pubs/afp/issues/2026/0700/practice-guidelines-dietary-guidelines.html",
+   "note": "AAFP: avoid added sugar, max 10 g per meal; older 10%-of-calories limit not on this page"
+  },
+  {
+   "front": "How much fiber a day?",
+   "source": "https://en.wikipedia.org/wiki/Dietary_fiber",
+   "note": "Cites National Academies AI: 38 g men/25 g women (19-50), 30/21 (51+); 14 g/1,000 kcal is basis, not stated as rec; 22-34 range not stated"
+  },
+  {
+   "front": "How much activity a week for adults (US guidelines)?",
+   "source": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html"
+  },
+  {
+   "front": "What does protein do?",
+   "source": "https://medlineplus.gov/ency/article/002467.htm",
+   "note": "Source: repair cells and make new ones; muscles not named"
+  },
+  {
+   "front": "Good sources of vitamin C?",
+   "source": "https://medlineplus.gov/ency/article/002404.htm"
+  },
+  {
+   "front": "Good sources of iron, and what helps absorb it?",
+   "source": "https://medlineplus.gov/ency/article/002422.htm",
+   "note": "Red meat, beans, vitamin C absorption confirmed; lentils/leafy greens not listed"
+  },
+  {
+   "front": "What is calcium for, and where is it found?",
+   "source": "https://medlineplus.gov/ency/article/002412.htm",
+   "note": "Source notes leafy greens not adequate alone"
+  },
+  {
+   "front": "Good sources of omega-3 fats?",
+   "source": "https://my.clevelandclinic.org/health/articles/17290-omega-3-fatty-acids"
+  },
+  {
+   "front": "Who needs to watch vitamin B12?",
+   "source": "https://medlineplus.gov/ency/article/002403.htm"
+  },
+  {
+   "front": "A quick sign you are drinking enough?",
+   "source": "https://my.clevelandclinic.org/health/diseases/9013-dehydration",
+   "note": "Source: clear, pale or straw-colored urine is OK"
+  },
+  {
+   "front": "What is the food \"danger zone\"?",
+   "source": "https://www.cdc.gov/food-safety/prevention/index.html",
+   "note": "Celsius values not stated"
+  }
+ ],
+ "units": [
+  {
+   "front": "1 inch in centimeters?",
+   "source": "https://www.nist.gov/pml/owm/si-units-length"
+  },
+  {
+   "front": "1 foot in centimeters?",
+   "source": "https://www.nist.gov/pml/weights-and-measures/approximate-conversions-us-customary-measures-metric"
+  },
+  {
+   "front": "1 meter in feet?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+   "note": "Derived: 1 ft = 0.3048 m"
+  },
+  {
+   "front": "1 mile in kilometers?",
+   "source": "https://www.nist.gov/pml/weights-and-measures/approximate-conversions-us-customary-measures-metric"
+  },
+  {
+   "front": "1 kilometer in miles?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+   "note": "Derived from 1 mi = 1.609344 km"
+  },
+  {
+   "front": "100 km/h in miles per hour?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+   "note": "Derived from 1 mi = 1.609344 km"
+  },
+  {
+   "front": "1 kilogram in pounds?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+   "note": "Derived from 1 lb = 0.4536 kg"
+  },
+  {
+   "front": "1 pound in grams?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+   "note": "1 lb = 0.4535924 kg"
+  },
+  {
+   "front": "1 ounce in grams?",
+   "source": "https://www.nist.gov/pml/weights-and-measures/approximate-conversions-us-customary-measures-metric"
+  },
+  {
+   "front": "1 stone in pounds?",
+   "source": "https://en.wikipedia.org/wiki/Stone_(unit)"
+  },
+  {
+   "front": "1 metric ton in kilograms?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+   "note": "1 t = 1,000 kg; 2,205 lb derived from lb factor"
+  },
+  {
+   "front": "1 liter in milliliters?",
+   "source": "https://www.nist.gov/pml/owm/si-units-volume",
+   "note": "1 L = 1,000 mL = 1,000 cm3; 1.06 qt derived from NIST B9 quart factor"
+  },
+  {
+   "front": "1 US gallon and 1 UK gallon in liters?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+  },
+  {
+   "front": "1 teaspoon and 1 tablespoon in milliliters?",
+   "source": "https://en.wikipedia.org/wiki/United_States_customary_units"
+  },
+  {
+   "front": "1 US cup in milliliters?",
+   "source": "https://en.wikipedia.org/wiki/United_States_customary_units",
+   "note": "Cup ~236.6 mL"
+  },
+  {
+   "front": "1 hectare in acres?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+   "note": "1 ha = 10,000 m2; acre factor gives ~2.47 acres (derived)"
+  },
+  {
+   "front": "Celsius to Fahrenheit formula?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+   "note": "B9 gives F to C formula; C to F is its inverse"
+  },
+  {
+   "front": "Fahrenheit to Celsius formula?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+  },
+  {
+   "front": "Freezing and boiling point of water at sea level?",
+   "source": "https://www.usgs.gov/special-topics/water-science-school/science/water-density",
+   "note": "Density table lists 32F/0C and 212F/100C; 'sea level' not stated"
+  },
+  {
+   "front": "What do kilo, mega and giga mean?",
+   "source": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+  },
+  {
+   "front": "What do milli, micro and nano mean?",
+   "source": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+  },
+  {
+   "front": "How many bits in a byte?",
+   "source": "https://en.wikipedia.org/wiki/Byte"
+  },
+  {
+   "front": "1 knot in miles per hour?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+   "note": "1 kn = 1.852 km/h; mph derived"
+  },
+  {
+   "front": "How many seconds in a day?",
+   "source": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+  },
+  {
+   "front": "Which years are leap years?",
+   "source": "https://en.wikipedia.org/wiki/Leap_year"
+  },
+  {
+   "front": "Roman numerals I, V, X, L, C, D, M?",
+   "source": "https://en.wikipedia.org/wiki/Roman_numerals"
+  }
+ ],
+ "everyday-science": [
+  {
+   "front": "What are the three common states of matter?",
+   "source": "https://www.grc.nasa.gov/www/k-12/airplane/state.html"
+  },
+  {
+   "front": "What is water's chemical formula?",
+   "source": "https://www.usgs.gov/special-topics/water-science-school/science/water-density",
+   "note": "Page names H2O only in passing; atom count not spelled out"
+  },
+  {
+   "front": "What gas do plants take in, and what do they release?",
+   "source": "https://education.nationalgeographic.org/resource/photosynthesis/"
+  },
+  {
+   "front": "Why is the sky blue?",
+   "source": "https://spaceplace.nasa.gov/blue-sky/"
+  },
+  {
+   "front": "Why do we see lightning before we hear thunder?",
+   "source": "https://en.wikipedia.org/wiki/Thunder"
+  },
+  {
+   "front": "How do you estimate how far away a storm is?",
+   "source": "https://www.weather.gov/safety/lightning-science-thunder"
+  },
+  {
+   "front": "What is the pH of pure water?",
+   "source": "https://www.usgs.gov/special-topics/water-science-school/science/ph-and-water",
+   "note": "Page: 7 neutral, <7 acidic, >7 basic; does not say pure water is 7"
+  },
+  {
+   "front": "What causes rust?",
+   "source": "https://en.wikipedia.org/wiki/Rust"
+  },
+  {
+   "front": "Why does ice float?",
+   "source": "https://www.usgs.gov/special-topics/water-science-school/science/water-density"
+  },
+  {
+   "front": "Why do things fall?",
+   "source": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/weight-equation/",
+   "note": "NASA gives 9.8 m/s2 or 32.2 ft/s2"
+  },
+  {
+   "front": "What is friction?",
+   "source": "https://en.wikipedia.org/wiki/Friction"
+  },
+  {
+   "front": "What is the difference between weight and mass?",
+   "source": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/weight-equation/",
+   "note": "Weight = gravitational force; mass as amount of matter not stated"
+  },
+  {
+   "front": "What is a conductor? An insulator?",
+   "source": "https://en.wikipedia.org/wiki/Electrical_conductor",
+   "note": "Copper conductor, insulator resists; rubber and heat not mentioned"
+  },
+  {
+   "front": "Voltage, current, resistance: what do they mean?",
+   "source": "https://en.wikipedia.org/wiki/Ohm%27s_law"
+  },
+  {
+   "front": "What is DNA?",
+   "source": "https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid"
+  },
+  {
+   "front": "What is a virus vs a bacterium?",
+   "source": "https://en.wikipedia.org/wiki/Virus",
+   "note": "Virus part only; bacteria single cells, many harmless per medlineplus.gov/bacterialinfections.html"
+  },
+  {
+   "front": "How do vaccines work?",
+   "source": "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html"
+  },
+  {
+   "front": "What is the greenhouse effect?",
+   "source": "https://science.nasa.gov/climate-change/faq/what-is-the-greenhouse-effect/"
+  },
+  {
+   "front": "What causes the phases of the Moon?",
+   "source": "https://science.nasa.gov/moon/moon-phases/"
+  },
+  {
+   "front": "What causes a solar eclipse?",
+   "source": "https://science.nasa.gov/eclipses/types/"
+  },
+  {
+   "front": "What causes a lunar eclipse?",
+   "source": "https://science.nasa.gov/eclipses/types/"
+  },
+  {
+   "front": "What is the water cycle?",
+   "source": "https://www.noaa.gov/education/resource-collections/freshwater/water-cycle",
+   "note": "NOAA: evaporation, condensation, precipitation; 'collection' not used"
+  },
+  {
+   "front": "What is an atom made of?",
+   "source": "https://en.wikipedia.org/wiki/Atom"
+  },
+  {
+   "front": "What is the speed of sound in air?",
+   "source": "https://en.wikipedia.org/wiki/Speed_of_sound"
+  },
+  {
+   "front": "What is the boiling point of water at high altitude?",
+   "source": "https://en.wikipedia.org/wiki/High-altitude_cooking"
+  },
+  {
+   "front": "What are the primary colors of light?",
+   "source": "https://en.wikipedia.org/wiki/Additive_color"
+  },
+  {
+   "front": "What is static electricity?",
+   "source": "https://en.wikipedia.org/wiki/Static_electricity",
+   "note": "Doorknob example not on page"
+  },
+  {
+   "front": "Why does salt melt ice on roads?",
+   "source": "https://en.wikipedia.org/wiki/Freezing-point_depression"
+  },
+  {
+   "front": "What is an ecosystem?",
+   "source": "https://education.nationalgeographic.org/resource/ecosystem/"
+  },
+  {
+   "front": "What is a calorie?",
+   "source": "https://en.wikipedia.org/wiki/Food_energy"
+  }
+ ],
+ "elements": [
+  {
+   "front": "Chemical symbol for hydrogen?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for helium?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for carbon?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for nitrogen?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for oxygen?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for sodium?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for magnesium?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for aluminum?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for silicon?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for phosphorus?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for sulfur?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for chlorine?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for potassium?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for calcium?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for iron?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for copper?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for zinc?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for silver?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for tin?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for iodine?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for gold?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for mercury?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for lead?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for uranium?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for neon?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for fluorine?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for lithium?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for nickel?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for platinum?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  },
+  {
+   "front": "Chemical symbol for titanium?",
+   "source": "https://pubchem.ncbi.nlm.nih.gov/ptable/"
+  }
+ ],
+ "health-checkups": [
+  {
+   "front": "How often do adults need a tetanus booster?",
+   "source": "https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-age.html"
+  },
+  {
+   "front": "Who should get a flu shot?",
+   "source": "https://www.cdc.gov/flu/vaccines/keyfacts.html"
+  },
+  {
+   "front": "At what age should average-risk adults start colorectal cancer screening?",
+   "source": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening"
+  },
+  {
+   "front": "At what age should women start regular mammograms (USPSTF)?",
+   "source": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening"
+  },
+  {
+   "front": "When does cervical cancer screening usually start?",
+   "source": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cervical-cancer-screening"
+  },
+  {
+   "front": "How often should adults have their blood pressure checked?",
+   "source": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hypertension-in-adults-screening"
+  },
+  {
+   "front": "Why check cholesterol?",
+   "source": "https://medlineplus.gov/cholesterol.html"
+  },
+  {
+   "front": "Who should be screened for type 2 diabetes?",
+   "source": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes"
+  },
+  {
+   "front": "Who should get a shingles vaccine?",
+   "source": "https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-age.html"
+  },
+  {
+   "front": "What does HPV vaccine prevent?",
+   "source": "https://www.cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/hpv-vaccine-fact-sheet"
+  },
+  {
+   "front": "Who should be screened for lung cancer?",
+   "source": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening"
+  },
+  {
+   "front": "When should adults get a hearing check?",
+   "source": "https://helpingyoucommunicate.org/article/hearing-screening-and-hearing-evaluation-whats-the-difference",
+   "note": "ASHA: screen if new concerns or risk; baseline at 50 not stated"
+  },
+  {
+   "front": "What sunscreen strength is recommended?",
+   "source": "https://www.aad.org/media/stats-sunscreen"
+  },
+  {
+   "front": "What does a skin check look for (ABCDE)?",
+   "source": "https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes"
+  },
+  {
+   "front": "What is BMI?",
+   "source": "https://www.cdc.gov/bmi/about/index.html",
+   "note": "Screening measure of weight vs height; 'not full measure of health' implied only"
+  },
+  {
+   "front": "How should you dispose of unused medicines?",
+   "source": "https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know"
+  },
+  {
+   "front": "What should you bring to a doctor visit?",
+   "source": "https://www.ahrq.gov/questions/resources/prepare.html",
+   "note": "'Symptoms with dates' detail not stated"
+  }
+ ]
+}
