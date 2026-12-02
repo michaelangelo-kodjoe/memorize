@@ -91,5 +91,9 @@ export function App() {
     )
   }
 
-  return <MotionConfig reducedMotion={motionPref === 'on' ? 'always' : motionPref === 'off' ? 'never' : 'user'}>{body}</MotionConfig>
+  return <MotionConfig reducedMotion={motionPref === 'on' ? 'always' : motionPref === 'off' ? 'never' : 'user'}>
+    {/* Solid strip behind the status bar: scrolled content stops under it instead of showing, cut off and blurred, behind the clock. */}
+    <div aria-hidden="true" data-testid="status-cover" className="fixed top-0 inset-x-0 z-40 bg-bg pointer-events-none" style={{ height: 'env(safe-area-inset-top)' }} />
+    {body}
+  </MotionConfig>
 }

@@ -132,3 +132,9 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Copied Lift Log: body min-height calc(100lvh + 1px) so every screen scrolls (short page = iOS resizes viewport); nav plain bottom:0; --edge 20px top clearance in standalone (+ ios-standalone class); BackBar uses --edge.
 - verify: typecheck ok, Vitest 47/47, build ok, Playwright 27/27 (R37 rewritten: scrollHeight > inner on 3 tabs, nav bottom = 812).
 - Open: real-iPhone check.
+
+## Iteration 19: status bar cover (R37)
+- Owner: bottom fixed; top content shows cut off + blurred behind status bar when scrolled.
+- Fix: fixed solid strip (height env(safe-area-inset-top), bg-bg, z-40) like Lift Log's sticky bg header. Sheets (z-50) stay above.
+- verify: typecheck ok, Vitest 47/47, build ok, Playwright 27/27.
+- Open: real-iPhone check of top edge.
