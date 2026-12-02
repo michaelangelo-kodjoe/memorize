@@ -8,11 +8,10 @@ import { execSync } from 'node:child_process'
 // BASE is set by the GitHub Pages workflow (e.g. "/Memorize/"); local dev uses "/".
 const base = process.env.BASE ?? '/'
 
-// Shown at the bottom of Settings so a screenshot says which build a phone is running.
+// Version number shown at the bottom of Settings: the number of commits, so it goes up with every change
+// and a screenshot says which build a phone is running. CI must fetch full history (fetch-depth: 0).
 function buildLabel(): string {
-  let commit = 'dev'
-  try { commit = execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() } catch { /* not a git checkout */ }
-  return `${commit} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`
+  try { return execSync('git rev-list --count HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() } catch { return 'dev' }
 }
 
 export default defineConfig({

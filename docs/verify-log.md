@@ -141,5 +141,5 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 
 ## Iteration 20: version label (R38)
 - Owner: same problem after iter 19; can't tell which build the phone runs.
-- Vite define __BUILD__ = short commit + UTC build time; shown at bottom of Settings (testid build-label).
+- Vite define __BUILD__ = commit count (no date; CI fetch-depth 0); shown at bottom of Settings (testid build-label).
 - verify: typecheck ok, Vitest 47/47, build ok, Playwright 28/28 (R38 new).
