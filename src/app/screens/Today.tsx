@@ -81,7 +81,7 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
     <div data-testid="screen-today">
       <ScreenHeader className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-dim font-bold">{greeting()}{profile.name ? `, ${profile.name}` : ''}</p>
+          <p className="text-dim font-bold leading-none -mb-0.5">{greeting()}{profile.name ? `, ${profile.name}` : ''}</p>
           <h1 className="font-display text-3xl font-bold">Today</h1>
         </div>
         <button type="button" className="press clay-raised px-3 min-h-11 min-w-11 flex items-center gap-1.5 font-extrabold" data-testid="streak"

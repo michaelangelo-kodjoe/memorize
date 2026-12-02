@@ -150,3 +150,7 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Fix: ScreenHeader (sticky, solid bg, border, padding = safe area + edge) on Today/Games/Decks/Progress/Settings; BackBar same clearance, no negative margin; main has no top padding.
 - verify: typecheck ok, Vitest 47/47, build ok, Playwright 29/29 (R39 new). Browser pane 390x700: Settings scrolled, bar stays, content under it.
 - Open: real-iPhone check.
+
+## Iteration 22: greeting closer to Today title
+- Owner: greeting closer to "Today". Greeting line-height none, -2px margin. Cosmetic, no R change.
+- verify: typecheck ok, Vitest 47/47, build ok, Playwright 29/29. Browser pane 390px: checked.
