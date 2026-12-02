@@ -73,6 +73,7 @@ export function Settings({ onAbout }: { onAbout: () => void }) {
       </Card>
 
       <Button variant="danger" className="w-full mt-6" onClick={() => setResetOpen(true)} data-testid="reset">Reset All Data</Button>
+      <p className="mt-6 text-center text-xs text-dim font-semibold" data-testid="build-label">Version {typeof __BUILD__ === 'string' ? __BUILD__ : 'dev'}</p>
 
       <Sheet open={pending !== null} title="Replace Your Data?" onClose={() => setPending(null)}>
         <p className="text-dim font-semibold mb-5">

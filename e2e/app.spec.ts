@@ -569,3 +569,10 @@ test('R37 every screen can scroll and the tab bar sits at the bottom', async ({ 
   }
   expect(await page.locator('nav[aria-label="Main"]').evaluate((n) => n.getBoundingClientRect().bottom)).toBe(812)
 })
+
+test('R38 Settings shows the build version', async ({ page }) => {
+  await setup(page, { onboarded: true })
+  await page.goto('./')
+  await page.locator('nav[aria-label="Main"]').getByText('Settings', { exact: true }).click()
+  await expect(page.getByTestId('build-label')).toHaveText(/^Version \S+ · \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC$/)
+})

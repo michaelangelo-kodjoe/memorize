@@ -138,3 +138,8 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Fix: fixed solid strip (height env(safe-area-inset-top), bg-bg, z-40) like Lift Log's sticky bg header. Sheets (z-50) stay above.
 - verify: typecheck ok, Vitest 47/47, build ok, Playwright 27/27.
 - Open: real-iPhone check of top edge.
+
+## Iteration 20: version label (R38)
+- Owner: same problem after iter 19; can't tell which build the phone runs.
+- Vite define __BUILD__ = short commit + UTC build time; shown at bottom of Settings (testid build-label).
+- verify: typecheck ok, Vitest 47/47, build ok, Playwright 28/28 (R38 new).
