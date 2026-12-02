@@ -8,7 +8,7 @@ import { daysBetween, today } from '../../engine/dates'
 import { currentStreak } from '../../engine/streak'
 import { overallScore } from '../../engine/scoring'
 import { GAMES, GAMES_BY_AREA } from '../../games/registry'
-import { Button, Card, ProgressBar, SectionLabel } from '../../ui/ui'
+import { Button, Card, ProgressBar, ScreenHeader, SectionLabel } from '../../ui/ui'
 import { IconFlame, IconPlay } from '../../ui/icons'
 
 export function useWorkoutPlan(): GameId[] {
@@ -79,7 +79,7 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
 
   return (
     <div data-testid="screen-today">
-      <div className="flex items-start justify-between gap-3">
+      <ScreenHeader className="flex items-start justify-between gap-3">
         <div>
           <p className="text-dim font-bold">{greeting()}{profile.name ? `, ${profile.name}` : ''}</p>
           <h1 className="font-display text-3xl font-bold">Today</h1>
@@ -89,7 +89,7 @@ export function Today({ onStart, onDecks }: { onStart: (plan: GameId[]) => void;
           <IconFlame size={20} className={streak > 0 ? 'text-accent' : 'text-dim'} /> {streak}
         </button>
         <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />
-      </div>
+      </ScreenHeader>
 
       <Card className="mt-5">
         <div className="text-xs font-extrabold tracking-[0.12em] uppercase text-dim">Memory Score</div>

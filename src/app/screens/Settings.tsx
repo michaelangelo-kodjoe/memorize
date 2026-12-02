@@ -2,7 +2,7 @@ import type React from 'react'
 import { useRef, useState } from 'react'
 import { pickData, TEXT_SIZES, textSizeIndex, useStore, type Data, type Settings as SettingsT } from '../../store/store'
 import { downloadBackup, parseBackup } from '../../lib/backup'
-import { Button, Card, SectionLabel, Sheet } from '../../ui/ui'
+import { Button, Card, ScreenHeader, SectionLabel, Sheet } from '../../ui/ui'
 import { Field } from './Decks'
 
 export function Settings({ onAbout }: { onAbout: () => void }) {
@@ -27,7 +27,7 @@ export function Settings({ onAbout }: { onAbout: () => void }) {
 
   return (
     <div data-testid="screen-settings">
-      <h1 className="font-display text-3xl font-bold">Settings</h1>
+      <ScreenHeader><h1 className="font-display text-3xl font-bold">Settings</h1></ScreenHeader>
 
       <SectionLabel>Profile</SectionLabel>
       <Card>

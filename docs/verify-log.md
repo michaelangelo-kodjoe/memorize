@@ -143,3 +143,10 @@ Loop: `npm run verify` (typecheck + Vitest + build + Playwright) plus manual bro
 - Owner: same problem after iter 19; can't tell which build the phone runs.
 - Vite define __BUILD__ = commit count (no date; CI fetch-depth 0); shown at bottom of Settings (testid build-label).
 - verify: typecheck ok, Vitest 47/47, build ok, Playwright 28/28 (R38 new).
+
+## Iteration 21: sticky title bars (R39)
+- Owner: top still cuts over; wants headings as a bar at top like Lift Log, content scrolls between bar and tab bar.
+- Found: main had `pt-4 safe-top`; utility pt-4 beat safe-top, so content began 16px from top, under the status bar.
+- Fix: ScreenHeader (sticky, solid bg, border, padding = safe area + edge) on Today/Games/Decks/Progress/Settings; BackBar same clearance, no negative margin; main has no top padding.
+- verify: typecheck ok, Vitest 47/47, build ok, Playwright 29/29 (R39 new). Browser pane 390x700: Settings scrolled, bar stays, content under it.
+- Open: real-iPhone check.

@@ -576,3 +576,16 @@ test('R38 Settings shows the build version', async ({ page }) => {
   await page.locator('nav[aria-label="Main"]').getByText('Settings', { exact: true }).click()
   await expect(page.getByTestId('build-label')).toHaveText(/^Version (\d+|dev)$/)
 })
+
+test('R39 title bar stays at the top while the content scrolls', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 600 })
+  await setup(page, { onboarded: true })
+  await page.goto('./')
+  for (const tab of ['Today', 'Games', 'Settings']) {
+    await page.locator('nav[aria-label="Main"]').getByText(tab, { exact: true }).click()
+    await page.evaluate(() => window.scrollTo(0, 400))
+    const header = page.getByTestId('screen-header')
+    expect((await header.boundingBox())!.y, tab).toBe(0)
+    await expect(header.locator('h1'), tab).toBeInViewport()
+  }
+})

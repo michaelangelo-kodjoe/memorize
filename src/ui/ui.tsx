@@ -90,15 +90,26 @@ export function ProgressBar({ value, color = 'var(--color-accent)', label }: { v
   )
 }
 
+/** Space the top bars reserve above their content: the status bar (or 12px), plus the blurred strip iOS draws under it in Home Screen mode. */
+const BAR_TOP = 'calc(max(12px, env(safe-area-inset-top)) + var(--edge))'
+
 /**
- * Back button that stays at the top of the screen while a long page scrolls.
- * It covers the notch area when stuck (padding) without adding space at the top of the page (matching negative margin).
+ * Screen title bar, as in Lift Log: it stays at the top while the content scrolls underneath, and its own
+ * solid background covers the status bar area so nothing shows cut off behind the clock.
  */
+export function ScreenHeader({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <header className={`sticky top-0 z-30 -mx-4 px-4 pb-3 bg-bg border-b border-line/60 ${className}`}
+      style={{ paddingTop: BAR_TOP }} data-testid="screen-header">
+      {children}
+    </header>
+  )
+}
+
+/** Back button bar. Stays at the top while a long page scrolls, with the same status bar clearance as ScreenHeader. */
 export function BackBar({ label, onBack, testId }: { label: string; onBack: () => void; testId?: string }) {
   return (
-    <div className="sticky top-0 z-20 -mx-4 px-4 bg-bg/95 backdrop-blur-sm"
-      style={{ paddingTop: 'calc(env(safe-area-inset-top) + var(--edge))', marginTop: 'calc(-1 * (env(safe-area-inset-top) + var(--edge)))' }}
-      data-testid="back-bar">
+    <div className="sticky top-0 z-30 -mx-4 px-4 pb-1 bg-bg border-b border-line/60" style={{ paddingTop: BAR_TOP }} data-testid="back-bar">
       <button className="press min-h-11 -ml-2 pr-3 flex items-center gap-1 text-dim font-extrabold" onClick={onBack} data-testid={testId}>
         <IconBack size={20} /> {label}
       </button>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useStore, dueCards } from '../../store/store'
 import { today } from '../../engine/dates'
 import { needsStudy, type Card as CardT } from '../../engine/srs'
-import { BackBar, Button, Card, SectionLabel, Sheet } from '../../ui/ui'
+import { BackBar, Button, Card, ScreenHeader, SectionLabel, Sheet } from '../../ui/ui'
 import { IconCards, IconEdit, IconInfo, IconPlus, IconTrash } from '../../ui/icons'
 import { StarterDecks } from './StarterDecks'
 
@@ -31,8 +31,8 @@ export function Decks({ onReview, resetKey }: { onReview: () => void; resetKey?:
 
   return (
     <div data-testid="screen-decks">
-      <h1 className="font-display text-3xl font-bold">Decks</h1>
-      <p className="text-dim font-bold mt-1">Flashcards for real-life facts, spaced out so you review just before you forget.</p>
+      <ScreenHeader><h1 className="font-display text-3xl font-bold">Decks</h1></ScreenHeader>
+      <p className="text-dim font-bold mt-3">Flashcards for real-life facts, spaced out so you review just before you forget.</p>
       {decks.length > 0 && (
         <button className="press min-h-11 -mb-2 flex items-center gap-1.5 text-sm font-extrabold text-facts" onClick={() => setHelpOpen(true)} data-testid="decks-help">
           <IconInfo size={18} /> How Decks Work

@@ -63,7 +63,7 @@ export function App() {
   } else {
     body = (
       <>
-        <main className="max-w-md mx-auto px-4 pt-4 safe-top pb-28">
+        <main className="max-w-md mx-auto px-4 pb-28">
           {tab === 'today' && <Today onStart={(plan) => setRun({ plan, kind: 'workout' })} onDecks={() => setTab('decks')} />}
           {tab === 'games' && <Games onPlay={(id) => setRun({ plan: [id], kind: 'free' })} onDecks={() => setTab('decks')} />}
           {tab === 'decks' && <Decks resetKey={decksReset} onReview={() => setRun({ plan: ['decks'], kind: 'free' })} />}

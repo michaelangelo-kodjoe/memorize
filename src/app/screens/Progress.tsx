@@ -3,7 +3,7 @@ import { useStore } from '../../store/store'
 import { AREAS, AREA_INFO } from '../../engine/types'
 import { addDays, today } from '../../engine/dates'
 import { GAME_LIST } from '../../games/registry'
-import { Card, ProgressBar, SectionLabel } from '../../ui/ui'
+import { Card, ProgressBar, ScreenHeader, SectionLabel } from '../../ui/ui'
 
 const WEEKS = 12
 
@@ -16,7 +16,7 @@ export function Progress() {
   if (sessions.length === 0) {
     return (
       <div data-testid="screen-progress">
-        <h1 className="font-display text-3xl font-bold">Progress</h1>
+        <ScreenHeader><h1 className="font-display text-3xl font-bold">Progress</h1></ScreenHeader>
         <Card className="mt-5 text-center !py-10" data-testid="progress-empty">
           <p className="font-extrabold mb-1">No training yet</p>
           <p className="text-sm text-dim font-semibold">Finish your first workout and your scores and trends show up here.</p>
@@ -34,7 +34,7 @@ export function Progress() {
 
   return (
     <div data-testid="screen-progress">
-      <h1 className="font-display text-3xl font-bold">Progress</h1>
+      <ScreenHeader><h1 className="font-display text-3xl font-bold">Progress</h1></ScreenHeader>
 
       <SectionLabel>Memory Score</SectionLabel>
       <Card className="!pl-1" data-testid="trend-chart">

@@ -1,15 +1,15 @@
 import { useStore } from '../../store/store'
 import { AREAS, AREA_INFO, type GameId } from '../../engine/types'
 import { GAMES, GAMES_BY_AREA } from '../../games/registry'
-import { Card, SectionLabel } from '../../ui/ui'
+import { Card, ScreenHeader, SectionLabel } from '../../ui/ui'
 import { IconPlay } from '../../ui/icons'
 
 export function Games({ onPlay, onDecks }: { onPlay: (id: GameId) => void; onDecks: () => void }) {
   const games = useStore((s) => s.games)
   return (
     <div data-testid="screen-games">
-      <h1 className="font-display text-3xl font-bold">Games</h1>
-      <p className="text-dim font-bold mt-1">Free play. Results count toward your scores.</p>
+      <ScreenHeader><h1 className="font-display text-3xl font-bold">Games</h1></ScreenHeader>
+      <p className="text-dim font-bold mt-3">Free play. Results count toward your scores.</p>
       {AREAS.map((a) => (
         <section key={a}>
           <SectionLabel>{AREA_INFO[a].name}</SectionLabel>
